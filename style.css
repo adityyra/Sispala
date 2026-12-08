@@ -460,6 +460,28 @@ header#navbar.scrolled {
   box-shadow: 0 0 24px rgba(252, 209, 22, 0.45);
 }
 
+/* ---------- Expandable Compact Tahap Cards (Mekanisme Organisasi) ---------- */
+.tahap-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.32s ease;
+}
+.tahap-body > div {
+  overflow: hidden;
+}
+.tahap-card.open .tahap-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.tahap-chevron {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tahap-card.open .tahap-chevron {
+  transform: rotate(180deg);
+}
+
 @keyframes mainPhotoSwapPop {
   0% { transform: scale(0.84); opacity: 0.4; }
   70% { transform: scale(1.03); opacity: 1; }
@@ -481,23 +503,25 @@ header#navbar.scrolled {
   transform: translateX(0);
 }
 
-/* ---------- Sejarah Top Photo Strip (Animasi Kanan ke Kiri Berulang) ---------- */
+/* ---------- Sejarah Top Photo Strip (Auto-Scroll Halus + Bisa Digulir Manual Tanpa Berhenti saat Hover) ---------- */
 .sejarah-strip-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   width: 100%;
+  cursor: grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-@keyframes scrollRightToLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.sejarah-strip-viewport::-webkit-scrollbar {
+  display: none;
+}
+.sejarah-strip-viewport:active {
+  cursor: grabbing;
 }
 .sejarah-strip-track {
   display: flex;
   gap: 20px;
   width: max-content;
-  animation: scrollRightToLeft 50s linear infinite;
-}
-.sejarah-strip-viewport:hover .sejarah-strip-track {
-  animation-play-state: paused;
 }
 
 /* ---------- Floating Sejarah Modal (Kiri: Foto Gerak Atas-Bawah Otomatis, Kanan: Teks Putih Tanpa Kolom) ---------- */
@@ -651,6 +675,15 @@ button, a, [onclick] {
 
 #galeriGrid {
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+#galeriGrid::-webkit-scrollbar {
+  display: none;
+}
+#galeriGrid:active {
+  cursor: grabbing;
 }
 
 #aksiOverlay,

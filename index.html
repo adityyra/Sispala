@@ -87,10 +87,6 @@
 
         <!-- KANAN: TOMBOL CTA & HAMBURGER MOBILE -->
         <div class="flex items-center gap-2.5">
-          <a href="admin.html" title="Buka Panel AdminLTE" class="hidden lg:inline-flex items-center gap-1.5 bg-white/90 hover:bg-brandYellow text-inkBlack border border-inkBlack font-bold text-xs px-4 py-2.5 rounded-full transition">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span>Admin</span>
-          </a>
           <a href="#kontak" class="btn-arrow-slide hidden sm:inline-flex items-center gap-2 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-6 py-2.5 rounded-full transition">
             <span>Hubungi Kami</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -108,10 +104,6 @@
       <a href="#sejarah" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Sejarah</a>
       <a href="#mekanisme" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Mekanisme Organisasi</a>
       <a href="#kegiatan" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Aksi SPECTA</a>
-      <a href="admin.html" class="mobile-link flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">
-        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-        <span>Admin Panel (AdminLTE)</span>
-      </a>
       <a href="#kontak" class="mobile-link block text-center mt-3 bg-inkBlack text-brandYellow font-bold py-3.5 rounded-full">Hubungi Kami & Sosmed</a>
     </div>
   </header>
@@ -271,8 +263,8 @@
   <section id="sejarah" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Deretan Foto Animasi Kanan ke Kiri (Custom di AdminLTE) -->
-      <div class="sejarah-strip-viewport reveal">
+      <!-- Deretan Foto Animasi Kanan ke Kiri (Terus Bergerak + Bisa Digulir Manual) -->
+      <div id="sejarahStripViewport" class="sejarah-strip-viewport reveal">
         <div id="sejarahTopStrip" class="sejarah-strip-track">
           <!-- Dirender melalui JavaScript -->
         </div>
@@ -313,114 +305,141 @@
         </h2>
       </div>
 
-      <!-- 3 Kartu Kolom Editorial -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+      <!-- 3 Kartu Kolom Editorial (Kecil saat Awal, Memanjang ke Bawah saat Ditekan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12 items-start">
 
         <!-- TAHAP 1 -->
-        <div class="reveal delay-100 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-wider text-inkBlack">
-              TAHAP 1
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-100 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+                TAHAP 1
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+                LATIHAN SEBELUM PENGUKUHAN
+              </h3>
             </div>
-            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
-              LATIHAN SEBELUM PENGUKUHAN
-            </h3>
-            <p class="mt-3 text-sm text-inkBlack/80 leading-relaxed">
-              Pembekalan materi dasar kepecintaalaman serta pemantapan fisik dan mental di lingkungan SMA Negeri 6 Pontianak Timur sebagai syarat menuju pelantikan.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
-                <span>Latihan Fisik, Mental & Kedisiplinan</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
-                <span>Navigasi Darat (Peta & Kompas)</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
-                <span>P3K Lapangan & Teknik Survival</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
-                <span>Pengenalan Kode Etik Pencinta Alam</span>
-              </li>
-            </ul>
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/30 flex items-center justify-center shrink-0 text-inkBlack">
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </span>
           </div>
-          <div class="mt-8 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
-            Wajib Calon Anggota
+          <div class="tahap-body">
+            <div>
+              <p class="mt-4 text-sm text-inkBlack/80 leading-relaxed">
+                Pembekalan materi dasar kepecintaalaman serta pemantapan fisik dan mental di lingkungan SMA Negeri 6 Pontianak Timur sebagai syarat menuju pelantikan.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <span>Latihan Fisik, Mental & Kedisiplinan</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <span>Navigasi Darat (Peta & Kompas)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <span>P3K Lapangan & Teknik Survival</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <span>Pengenalan Kode Etik Pencinta Alam</span>
+                </li>
+              </ul>
+              <div class="mt-6 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+                Wajib Calon Anggota
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- TAHAP 2 (Sorotan Hijau Logo) -->
-        <div class="reveal delay-200 card-interactive bg-brandGreen border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkBlack text-brandYellow text-xs font-extrabold uppercase tracking-wider">
-              TAHAP 2
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-200 card-interactive bg-brandGreen border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkBlack text-brandYellow text-xs font-extrabold uppercase tracking-wider">
+                TAHAP 2
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+                PENGUKUHAN
+              </h3>
             </div>
-            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
-              PENGUKUHAN
-            </h3>
-            <p class="mt-3 text-sm text-inkBlack/85 leading-relaxed font-medium">
-              Pelantikan resmi di alam terbuka sebagai momen sakral pengesahan keanggotaan penuh dalam keluarga besar SPECTA SMA Negeri 6 Pontianak Timur.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-inkBlack/20 space-y-2.5 text-sm font-bold text-inkBlack">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Aplikasi Langsung Materi di Alam Terbuka</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Manajemen Camp & Kerja Sama Regu</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Pengucapan Janji & Penyematan Atribut</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Resmi Menjadi Anggota Penuh SPECTA</span>
-              </li>
-            </ul>
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/40 flex items-center justify-center shrink-0 text-inkBlack">
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </span>
           </div>
-          <div class="mt-8 pt-4 border-t border-inkBlack/20 text-xs font-extrabold uppercase tracking-wider text-inkBlack">
-            Pelantikan Resmi Anggota
+          <div class="tahap-body">
+            <div>
+              <p class="mt-4 text-sm text-inkBlack/85 leading-relaxed font-medium">
+                Pelantikan resmi di alam terbuka sebagai momen sakral pengesahan keanggotaan penuh dalam keluarga besar SPECTA SMA Negeri 6 Pontianak Timur.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-inkBlack/20 space-y-2.5 text-sm font-bold text-inkBlack">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <span>Aplikasi Langsung Materi di Alam Terbuka</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <span>Manajemen Camp & Kerja Sama Regu</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <span>Pengucapan Janji & Penyematan Atribut</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <span>Resmi Menjadi Anggota Penuh SPECTA</span>
+                </li>
+              </ul>
+              <div class="mt-6 pt-4 border-t border-inkBlack/20 text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+                Pelantikan Resmi Anggota
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- TAHAP 3 -->
-        <div class="reveal delay-300 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white border border-inkBlack text-xs font-extrabold uppercase tracking-wider">
-              TAHAP 3
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-300 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white border border-inkBlack text-xs font-extrabold uppercase tracking-wider">
+                TAHAP 3
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+                AKSI & EKSPEDISI
+              </h3>
             </div>
-            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
-              AKSI & EKSPEDISI
-            </h3>
-            <p class="mt-3 text-sm text-inkBlack/80 leading-relaxed">
-              Kegiatan lanjutan bagi anggota yang telah dikukuhkan untuk berkontribusi nyata bagi alam Kalimantan Barat dan masyarakat sekitar.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
-                <span>Jelajah Alam & Gunung Kalimantan Barat</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
-                <span>Konservasi & Penanaman Pohon</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
-                <span>Aksi Bersih Lingkungan & Sekolah</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
-                <span>Pengabdian Sosial & Kesiapsiagaan</span>
-              </li>
-            </ul>
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/30 flex items-center justify-center shrink-0 text-inkBlack">
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </span>
           </div>
-          <div class="mt-8 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
-            Program Anggota Resmi
+          <div class="tahap-body">
+            <div>
+              <p class="mt-4 text-sm text-inkBlack/80 leading-relaxed">
+                Kegiatan lanjutan bagi anggota yang telah dikukuhkan untuk berkontribusi nyata bagi alam Kalimantan Barat dan masyarakat sekitar.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <span>Jelajah Alam & Gunung Kalimantan Barat</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <span>Konservasi & Penanaman Pohon</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <span>Aksi Bersih Lingkungan & Sekolah</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <span>Pengabdian Sosial & Kesiapsiagaan</span>
+                </li>
+              </ul>
+              <div class="mt-6 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+                Program Anggota Resmi
+              </div>
+            </div>
           </div>
         </div>
 
@@ -428,47 +447,36 @@
     </div>
   </section>
 
-  <!-- ==================== 5. SPECTA DALAM AKSI & STATISTIK ==================== -->
+  <!-- ==================== 5. AKSI SPECTA ==================== -->
   <section id="kegiatan" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Statistik Editorial Besar -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-14 border-b border-inkBlack/15">
-        <div class="reveal-scale delay-100 card-interactive bg-white border-2 border-inkBlack rounded-3xl p-7">
-          <p class="font-display text-5xl sm:text-6xl text-brandGreenDark" data-count-target="2" data-count-pad="true">02</p>
-          <p class="mt-2 font-bold text-base text-inkBlack">Tahap Pembinaan Resmi</p>
-          <p class="text-xs text-inkBlack/65 mt-1">Latihan Sebelum Pengukuhan & Pengukuhan Anggota</p>
-        </div>
-        <div class="reveal-scale delay-200 card-interactive bg-brandYellow border-2 border-inkBlack rounded-3xl p-7">
-          <p class="font-display text-5xl sm:text-6xl text-inkBlack" data-count-target="100" data-count-suffix="%" data-count-duration="2800">0%</p>
-          <p class="mt-2 font-bold text-base text-inkBlack">Solidaritas & Konservasi</p>
-          <p class="text-xs text-inkBlack/75 mt-1">Berpegang teguh pada Kode Etik Pencinta Alam</p>
-        </div>
-        <div class="reveal-scale delay-300 card-interactive bg-white border-2 border-inkBlack rounded-3xl p-7">
-          <p class="font-display text-5xl sm:text-6xl text-brandRed">SMAN 6</p>
-          <p class="mt-2 font-bold text-base text-inkBlack">Pontianak Timur</p>
-          <p class="text-xs text-inkBlack/65 mt-1">Basecamp resmi di Kalimantan Barat</p>
-        </div>
-      </div>
-
       <!-- Judul Showcase Kegiatan -->
-      <div class="mt-14 flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
-        <div>
-          <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
-            Aksi SPECTA
-          </h2>
-          <p class="mt-2 text-inkBlack/75 text-base">
-            Dokumentasi kegiatan unggulan kami. Klik salah satu kartu kegiatan untuk melihat detail & galeri foto kecil.
-          </p>
-        </div>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-inkBlack/60">
-          Klik Kartu • Detail Aksi
-        </span>
+      <div class="reveal">
+        <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
+          Aksi SPECTA
+        </h2>
+        <p class="mt-2 text-inkBlack/75 text-base">
+          Dokumentasi kegiatan unggulan kami. Geser ke kanan/kiri atau klik kartu untuk melihat detail.
+        </p>
       </div>
 
-      <!-- Baris Horizontal Aksi SPECTA (Bertambah ke Kanan saat Aksi Baru Ditambahkan) -->
-      <div id="galeriGrid" class="flex flex-nowrap gap-6 mt-10 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
-        <!-- Dirender melalui JavaScript -->
+      <!-- Baris Horizontal Aksi SPECTA + Tombol Panah di Sisi Kiri & Kanan -->
+      <div class="relative mt-10">
+        <!-- Tombol Kiri -->
+        <button type="button" onclick="scrollGaleriBy(-1)" aria-label="Geser Kiri" class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-inkBlack hover:text-brandYellow border-2 border-inkBlack text-inkBlack flex items-center justify-center shadow-lg transition cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Baris Kartu -->
+        <div id="galeriGrid" class="flex flex-nowrap gap-6 overflow-x-auto pb-4 select-none">
+          <!-- Dirender melalui JavaScript -->
+        </div>
+
+        <!-- Tombol Kanan -->
+        <button type="button" onclick="scrollGaleriBy(1)" aria-label="Geser Kanan" class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-inkBlack hover:text-brandYellow border-2 border-inkBlack text-inkBlack flex items-center justify-center shadow-lg transition cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -598,24 +606,6 @@
               <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brandYellow mt-1">15 Februari 2010</p>
             </div>
           </a>
-          <p class="text-sm text-white/65 leading-relaxed max-w-md">
-            Siswa Pecinta Alam Khatulistiwa SMA Negeri 6 Pontianak Timur. Wadah pembinaan karakter, petualangan alam bebas, dan aksi konservasi lingkungan.
-          </p>
-          <!-- Social Media Icon Pills -->
-          <div class="flex items-center gap-2.5 pt-1">
-            <a data-cms-href="instagramUrl" href="https://instagram.com/specta.sman6ptk" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandGreen hover:text-inkBlack text-white flex items-center justify-center transition">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-            </a>
-            <a data-cms-href="tiktokUrl" href="https://tiktok.com/@specta.sman6ptk" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandYellow hover:text-inkBlack text-white flex items-center justify-center transition">
-              <i data-lucide="music-2" class="w-4 h-4"></i>
-            </a>
-            <a data-cms-href="whatsappUrl" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandGreen hover:text-inkBlack text-white flex items-center justify-center transition">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-            </a>
-            <a data-cms-href="emailUrl" href="mailto:specta.sman6ptk@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandRed hover:text-white text-white flex items-center justify-center transition">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-            </a>
-          </div>
         </div>
 
         <!-- Kolom 2: Basecamp & Kontak Ringkas (5 Kolom) -->
@@ -640,22 +630,8 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-          <span>&copy; 2026 <strong class="text-white">SPECTA</strong> — Sispala SMA Negeri 6 Pontianak Timur.</span>
-          <span class="hidden sm:inline text-white/25">|</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-white/80">
-            <span class="w-2 h-2 rounded-full bg-brandGreen"></span>
-            <span class="w-2 h-2 rounded-full bg-brandYellow"></span>
-            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
-            <span>Khatulistiwa</span>
-          </span>
-        </div>
-
-        <a href="#beranda" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-brandYellow hover:text-inkBlack text-white font-bold uppercase tracking-wider transition">
-          <span>Ke Atas</span>
-          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-        </a>
+      <div class="pt-7 flex items-center justify-center sm:justify-between text-xs text-white/55">
+        <span>&copy; 2026 <strong class="text-white">SPECTA</strong> — Sispala SMA Negeri 6 Pontianak Timur.</span>
       </div>
     </div>
   </footer>
@@ -1005,16 +981,66 @@
       // Duplikasi 2x agar loop animasi kanan-ke-kiri mulus tanpa putus
       const items = [...photos, ...photos];
       track.innerHTML = items.map((item, i) => `
-        <div class="w-[290px] sm:w-[420px] aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shrink-0 shadow-[4px_4px_0_#0A0A0A]">
+        <div class="w-[290px] sm:w-[420px] aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shrink-0 shadow-[4px_4px_0_#0A0A0A] select-none">
           <img
             src="${item.src}"
             alt="Dokumentasi Sejarah SPECTA ${i + 1}"
+            draggable="false"
             style="object-position: ${item.pos};"
-            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500 pointer-events-none"
             onerror="this.src='https://placehold.co/900x675/F4FAF5/0A0A0A?text=SEJARAH+SPECTA'"
           />
         </div>
       `).join('');
+      initSejarahAutoScroll();
+    }
+
+    let sejarahAutoScrollStarted = false;
+    function initSejarahAutoScroll() {
+      const vp = document.getElementById('sejarahStripViewport');
+      if (!vp || sejarahAutoScrollStarted) return;
+      sejarahAutoScrollStarted = true;
+
+      let isDragging = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let fractionalScroll = 0;
+      const speedPxPerFrame = 0.65; // Pelan & halus, tidak berhenti saat hover
+
+      // Drag dengan mouse di desktop
+      vp.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.pageX;
+        startScrollLeft = vp.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const walk = (e.pageX - startX) * 1.25;
+        vp.scrollLeft = startScrollLeft - walk;
+      });
+
+      // Loop auto-scroll terus berjalan sambil tetap bisa digulir manual (wheel/touch/drag)
+      function tick() {
+        const half = vp.scrollWidth / 2;
+        if (half > 0) {
+          if (!isDragging) {
+            fractionalScroll += speedPxPerFrame;
+            if (fractionalScroll >= 1) {
+              const step = Math.floor(fractionalScroll);
+              vp.scrollLeft += step;
+              fractionalScroll -= step;
+            }
+          }
+          if (vp.scrollLeft >= half) {
+            vp.scrollLeft -= half;
+          } else if (vp.scrollLeft < 0) {
+            vp.scrollLeft += half;
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     }
 
     // ---------- RENDER SHOWCASE GALERI ----------
@@ -1026,7 +1052,7 @@
       galeriData.forEach((item, index) => {
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'reveal visible card-interactive group text-left bg-inkBlack text-white border-2 border-inkBlack rounded-3xl overflow-hidden flex flex-col justify-between shrink-0 snap-start w-[82vw] sm:w-[340px] lg:w-[380px] focus:outline-none focus:ring-2 focus:ring-brandGreen';
+        card.className = 'reveal visible card-interactive group text-left bg-inkBlack text-white border-2 border-inkBlack rounded-3xl overflow-hidden flex flex-col justify-between shrink-0 w-[82vw] sm:w-[340px] lg:w-[380px] select-none focus:outline-none focus:ring-2 focus:ring-brandGreen';
         const fallback = item.fallback || 'https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA';
         card.innerHTML = `
           <div class="p-3 bg-inkBlack border-b border-white/15">
@@ -1034,8 +1060,9 @@
               <img
                 src="${item.img}"
                 alt="${item.judul}"
+                draggable="false"
                 style="object-position: ${item.pos || '50% 50%'};"
-                class="aksi-card-img w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                class="aksi-card-img w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none"
                 onerror="this.src='${fallback}'"
               />
             </div>
@@ -1046,8 +1073,48 @@
             <p class="mt-2 text-sm text-white/75 leading-relaxed">${item.caption}</p>
           </div>
         `;
-        card.addEventListener('click', () => openAksiDetail(index, card));
+        card.addEventListener('click', (e) => {
+          if (galeriDragged) {
+            e.preventDefault();
+            return;
+          }
+          openAksiDetail(index, card);
+        });
         galeriGrid.appendChild(card);
+      });
+      initGaleriDragScroll();
+    }
+
+    function scrollGaleriBy(direction) {
+      if (!galeriGrid) return;
+      const step = Math.min(galeriGrid.clientWidth * 0.85, 420);
+      galeriGrid.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    let galeriDragInited = false;
+    let galeriDragged = false;
+    function initGaleriDragScroll() {
+      if (!galeriGrid || galeriDragInited) return;
+      galeriDragInited = true;
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      galeriGrid.addEventListener('mousedown', (e) => {
+        isDown = true;
+        galeriDragged = false;
+        startX = e.pageX;
+        startScroll = galeriGrid.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => {
+        isDown = false;
+        setTimeout(() => { galeriDragged = false; }, 50);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) galeriDragged = true;
+        galeriGrid.scrollLeft = startScroll - dx * 1.25;
       });
     }
 
@@ -1413,6 +1480,8 @@
 
       sejarahModal.classList.add('active');
       sejarahModalOpen = true;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
       lucide.createIcons();
     }
 
@@ -1420,6 +1489,8 @@
       if (!sejarahModalOpen) return;
       sejarahModalOpen = false;
       sejarahModal.classList.remove('active');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1472,6 +1543,11 @@
       berandaSection.addEventListener('mouseleave', () => {
         heroTopoLayer.style.transform = 'translate3d(0, 0, 0)';
       });
+    }
+
+    // ---------- TOGGLE KARTU TAHAP 1, 2, 3 (MEMANJANG KE BAWAH SAAT DITEKAN) ----------
+    function toggleTahapCard(cardEl) {
+      cardEl.classList.toggle('open');
     }
 
     // ---------- SALIN KONTAK KE CLIPBOARD + TOAST ----------
