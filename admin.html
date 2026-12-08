@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
   <title>SPECTA AdminLTE — Panel Kelola Web Sispala SMAN 6 Pontianak Timur</title>
   <link id="adminFavicon" rel="icon" type="image/webp" href="images/logo sispala.webp" />
 
@@ -282,6 +285,13 @@
           </li>
 
           <li class="nav-header text-uppercase mt-2" style="font-size: 11px; letter-spacing: 0.1em;">Kelola Foto & Aksi</li>
+
+          <li class="nav-item">
+            <a href="#letter-photos" class="nav-link" data-section="letter-photos" onclick="switchSection('letter-photos'); return false;">
+              <i class="nav-icon fas fa-font"></i>
+              <p>Foto Teks SPECTA</p>
+            </a>
+          </li>
 
           <li class="nav-item">
             <a href="#foto" class="nav-link" data-section="foto" onclick="switchSection('foto'); return false;">
@@ -565,6 +575,65 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2B. KELOLA FOTO TEKS SPECTA (S-P-E-C-T-A + LIVE PREVIEW) ==================== -->
+    <section id="sec-letter-photos" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Foto Teks SPECTA (Beranda)</h1>
+          <p class="text-muted mb-0">Atur foto & tata letak posisi di dalam setiap huruf <strong>S - P - E - C - T - A</strong> yang muncul saat kursor/sentuhan diarahkan.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <!-- Live Preview Teks SPECTA -->
+          <div class="card mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h3 class="card-title font-weight-bold"><i class="fas fa-eye text-success mr-2"></i>Live Preview Teks SPECTA</h3>
+              <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-3" onclick="resetAllLetterPhotos()">Reset Semua Huruf</button>
+            </div>
+            <div class="card-body text-center" style="background: #15B830; border-radius: 0 0 14px 14px;">
+              <svg viewBox="0 0 1100 230" style="width: 100%; max-width: 820px; height: auto;">
+                <defs>
+                  <pattern id="admPatS" patternUnits="userSpaceOnUse" x="0" y="10" width="210" height="215">
+                    <image id="admLetterImgS" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                  <pattern id="admPatP" patternUnits="userSpaceOnUse" x="180" y="10" width="210" height="215">
+                    <image id="admLetterImgP" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                  <pattern id="admPatE" patternUnits="userSpaceOnUse" x="360" y="10" width="210" height="215">
+                    <image id="admLetterImgE" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                  <pattern id="admPatC" patternUnits="userSpaceOnUse" x="540" y="10" width="210" height="215">
+                    <image id="admLetterImgC" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                  <pattern id="admPatT" patternUnits="userSpaceOnUse" x="720" y="10" width="210" height="215">
+                    <image id="admLetterImgT" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                  <pattern id="admPatA" patternUnits="userSpaceOnUse" x="895" y="10" width="210" height="215">
+                    <image id="admLetterImgA" href="" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+                  </pattern>
+                </defs>
+                <g font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif" font-size="242" font-weight="900" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round" text-anchor="middle">
+                  <text x="105" y="198" fill="url(#admPatS)">S</text>
+                  <text x="285" y="198" fill="url(#admPatP)">P</text>
+                  <text x="462" y="198" fill="url(#admPatE)">E</text>
+                  <text x="642" y="198" fill="url(#admPatC)">C</text>
+                  <text x="822" y="198" fill="url(#admPatT)">T</text>
+                  <text x="996" y="198" fill="url(#admPatA)">A</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 6 Kartu Pengaturan Huruf S-P-E-C-T-A -->
+          <div id="letterPhotosGrid" class="row">
+            <!-- Dirender via JS -->
           </div>
         </div>
       </div>
@@ -987,10 +1056,11 @@
   <span id="adminToastMsg">Berhasil disimpan!</span>
 </div>
 
-<!-- Scripts: jQuery, Bootstrap 4, AdminLTE 3.2 -->
+<!-- Scripts: jQuery, Bootstrap 4, AdminLTE 3.2, IndexedDB CMS Storage -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="cms-storage.js"></script>
 
 <script>
   const CMS_STORAGE_KEY = 'specta_cms_config_v1';
@@ -1010,6 +1080,14 @@
       hero2: 'center center',
       hero3: 'center center',
       banner: 'center center'
+    },
+    letterPhotos: {
+      S: { src: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+      P: { src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+      E: { src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+      C: { src: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+      T: { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+      A: { src: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' }
     },
     imagePositions: {
       hero1: '50% 50%',
@@ -1135,17 +1213,17 @@
     { key: 'banner', title: 'Banner Penuh (Latar Gelap)', badge: 'Banner CTA', desc: 'Background layar penuh sebelum bagian Hubungi Kami.' },
   ];
 
-  let config = loadConfig();
+  let config = structuredClone(defaultConfig);
 
-  function loadConfig() {
+  async function loadConfig() {
     try {
-      const raw = localStorage.getItem(CMS_STORAGE_KEY);
-      if (!raw) return structuredClone(defaultConfig);
-      const parsed = JSON.parse(raw);
+      const parsed = await SpectaStorage.getConfig();
+      if (!parsed) return structuredClone(defaultConfig);
       return {
         logo: parsed.logo || defaultConfig.logo,
         images: { ...defaultConfig.images, ...(parsed.images || {}) },
         imagePositions: { ...defaultConfig.imagePositions, ...(parsed.imagePositions || {}) },
+        letterPhotos: { ...defaultConfig.letterPhotos, ...(parsed.letterPhotos || {}) },
         sejarahStripPhotos: Array.isArray(parsed.sejarahStripPhotos) && parsed.sejarahStripPhotos.length > 0 ? parsed.sejarahStripPhotos : structuredClone(defaultConfig.sejarahStripPhotos),
         sejarahModalPhotos: Array.isArray(parsed.sejarahModalPhotos) && parsed.sejarahModalPhotos.length > 0 ? parsed.sejarahModalPhotos : structuredClone(defaultConfig.sejarahModalPhotos),
         contact: { ...defaultConfig.contact, ...(parsed.contact || {}) },
@@ -1157,13 +1235,14 @@
     }
   }
 
-  function saveConfig(toastMessage = 'Perubahan disimpan & aktif di website!') {
+  async function saveConfig(toastMessage = 'Perubahan disimpan & aktif di website!') {
     try {
-      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(config));
+      await SpectaStorage.setConfig(config, true);
       refreshAllUI();
       showAdminToast(toastMessage);
     } catch (err) {
-      alert('Penyimpanan lokal penuh! Coba gunakan gambar berukuran lebih kecil atau gunakan URL gambar.');
+      console.error(err);
+      alert('Gagal menyimpan data ke penyimpanan browser. Coba refresh halaman.');
     }
   }
 
@@ -1240,12 +1319,13 @@
     // 2. Dashboard stats
     document.getElementById('statGalleryCount').textContent = config.gallery.length;
     document.getElementById('statLogoStatus').textContent = config.logo === defaultConfig.logo ? 'Default' : 'Kustom';
-    const rawStr = localStorage.getItem(CMS_STORAGE_KEY) || '';
-    const kb = Math.max(1, Math.round((rawStr.length * 2) / 1024));
+    const bytes = SpectaStorage.estimateSizeBytes(config);
+    const kb = Math.max(1, Math.round(bytes / 1024));
     document.getElementById('statStorageUsage').textContent = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB';
 
-    // 3. Render Photo Slots & Sejarah Photos
+    // 3. Render Photo Slots, Letter Photos & Sejarah Photos
     renderPhotoSlots();
+    renderLetterPhotosManager();
     renderSejarahPhotoGrids();
 
     // 4. Render Gallery List & Dedicated Orbit Manager
@@ -1423,6 +1503,152 @@
     if (!config.imagePositions) config.imagePositions = {};
     config.imagePositions[key] = '50% 50%';
     saveConfig('Foto & posisi dikembalikan ke default!');
+  }
+
+  // ---------- FOTO TEKS SPECTA (S-P-E-C-T-A) ----------
+  const spectaLetters = ['S', 'P', 'E', 'C', 'T', 'A'];
+
+  function updateAdminLetterSvgPreview() {
+    spectaLetters.forEach((ch) => {
+      const el = document.getElementById('admLetterImg' + ch);
+      const data = (config.letterPhotos && config.letterPhotos[ch]) || defaultConfig.letterPhotos[ch];
+      if (!el || !data) return;
+      const entry = normalizePhotoEntry(data);
+      const { x, y } = parsePosXY(entry.pos);
+      if (entry.src) el.setAttribute('href', entry.src);
+      el.setAttribute('x', (-x).toString());
+      el.setAttribute('y', (-y).toString());
+    });
+  }
+
+  function renderLetterPhotosManager() {
+    const grid = document.getElementById('letterPhotosGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    updateAdminLetterSvgPreview();
+
+    spectaLetters.forEach((ch) => {
+      const entry = normalizePhotoEntry((config.letterPhotos && config.letterPhotos[ch]) || defaultConfig.letterPhotos[ch]);
+      const { x, y } = parsePosXY(entry.pos);
+      const isDataUrl = entry.src.startsWith('data:');
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-xl-4 mb-4';
+      col.innerHTML = `
+        <div class="card h-100 mb-0">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="font-weight-bold text-dark">Huruf <span class="badge badge-dark text-warning px-2 py-1 ml-1" style="font-size: 13px;">${ch}</span></span>
+            <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill" onclick="resetSingleLetterPhoto('${ch}')">Reset</button>
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="photo-preview-box mb-3">
+                <img id="letterCardPrev-${ch}" src="${entry.src}" alt="Huruf ${ch}" style="object-position: ${entry.pos};" onerror="this.src='https://placehold.co/600x450/0A0A0A/15B830?text=HURUF+${ch}'" />
+              </div>
+
+              <!-- Pengatur Tata Letak Custom + Preset -->
+              <div class="p-2 px-3 mb-3 rounded-lg bg-light border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <small class="font-weight-bold"><i class="fas fa-crosshairs text-success mr-1"></i> Tata Letak Foto</small>
+                  <span id="letterPosLbl-${ch}" class="badge badge-dark text-warning">${x}% , ${y}%</span>
+                </div>
+                <div class="btn-group btn-group-xs d-flex mb-2" role="group">
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setLetterPosPreset('${ch}', 50, 0)">Atas</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setLetterPosPreset('${ch}', 50, 50)">Tengah</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setLetterPosPreset('${ch}', 50, 100)">Bawah</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setLetterPosPreset('${ch}', 0, 50)">Kiri</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setLetterPosPreset('${ch}', 100, 50)">Kanan</button>
+                </div>
+                <div class="row no-gutters align-items-center mb-1">
+                  <div class="col-4"><small class="text-muted font-weight-bold">Kiri–Kanan</small></div>
+                  <div class="col-8"><input type="range" id="letterX-${ch}" min="0" max="100" value="${x}" class="custom-range" oninput="previewLetterPos('${ch}')" onchange="saveLetterPos('${ch}')" /></div>
+                </div>
+                <div class="row no-gutters align-items-center">
+                  <div class="col-4"><small class="text-muted font-weight-bold">Atas–Bawah</small></div>
+                  <div class="col-8"><input type="range" id="letterY-${ch}" min="0" max="100" value="${y}" class="custom-range" oninput="previewLetterPos('${ch}')" onchange="saveLetterPos('${ch}')" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="input-group input-group-sm mb-2">
+                <input type="text" id="letterUrl-${ch}" class="form-control" placeholder="Tempel URL foto..." value="${isDataUrl ? '' : entry.src}" />
+                <div class="input-group-append">
+                  <button type="button" class="btn btn-dark" onclick="setLetterPhotoUrl('${ch}')">Set URL</button>
+                </div>
+              </div>
+              <label class="btn btn-sm btn-specta-green btn-block mb-0" style="cursor:pointer;">
+                <i class="fas fa-upload mr-1"></i> Upload Foto Huruf ${ch}
+                <input type="file" accept="image/*" class="d-none" onchange="uploadLetterPhoto(event, '${ch}')" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(col);
+    });
+  }
+
+  function previewLetterPos(ch) {
+    const x = document.getElementById('letterX-' + ch).value;
+    const y = document.getElementById('letterY-' + ch).value;
+    const prevImg = document.getElementById('letterCardPrev-' + ch);
+    if (prevImg) prevImg.style.objectPosition = `${x}% ${y}%`;
+    document.getElementById('letterPosLbl-' + ch).textContent = `${x}% , ${y}%`;
+    const svgImg = document.getElementById('admLetterImg' + ch);
+    if (svgImg) {
+      svgImg.setAttribute('x', (-x).toString());
+      svgImg.setAttribute('y', (-y).toString());
+    }
+  }
+
+  function saveLetterPos(ch) {
+    const x = document.getElementById('letterX-' + ch).value;
+    const y = document.getElementById('letterY-' + ch).value;
+    if (!config.letterPhotos) config.letterPhotos = structuredClone(defaultConfig.letterPhotos);
+    const entry = normalizePhotoEntry(config.letterPhotos[ch] || defaultConfig.letterPhotos[ch]);
+    entry.pos = `${x}% ${y}%`;
+    config.letterPhotos[ch] = entry;
+    saveConfig(`Tata letak foto Huruf ${ch} disimpan!`);
+  }
+
+  function setLetterPosPreset(ch, x, y) {
+    document.getElementById('letterX-' + ch).value = x;
+    document.getElementById('letterY-' + ch).value = y;
+    previewLetterPos(ch);
+    saveLetterPos(ch);
+  }
+
+  async function uploadLetterPhoto(event, ch) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 700, false);
+    if (!config.letterPhotos) config.letterPhotos = structuredClone(defaultConfig.letterPhotos);
+    const entry = normalizePhotoEntry(config.letterPhotos[ch] || defaultConfig.letterPhotos[ch]);
+    entry.src = dataUrl;
+    config.letterPhotos[ch] = entry;
+    event.target.value = '';
+    saveConfig(`Foto Huruf ${ch} berhasil diupload!`);
+  }
+
+  function setLetterPhotoUrl(ch) {
+    const url = document.getElementById('letterUrl-' + ch).value.trim();
+    if (!url) return alert('Masukkan URL foto terlebih dahulu.');
+    if (!config.letterPhotos) config.letterPhotos = structuredClone(defaultConfig.letterPhotos);
+    const entry = normalizePhotoEntry(config.letterPhotos[ch] || defaultConfig.letterPhotos[ch]);
+    entry.src = url;
+    config.letterPhotos[ch] = entry;
+    saveConfig(`URL foto Huruf ${ch} berhasil diterapkan!`);
+  }
+
+  function resetSingleLetterPhoto(ch) {
+    if (!config.letterPhotos) config.letterPhotos = structuredClone(defaultConfig.letterPhotos);
+    config.letterPhotos[ch] = structuredClone(defaultConfig.letterPhotos[ch]);
+    saveConfig(`Foto Huruf ${ch} dikembalikan ke bawaan!`);
+  }
+
+  function resetAllLetterPhotos() {
+    config.letterPhotos = structuredClone(defaultConfig.letterPhotos);
+    saveConfig('Semua foto teks SPECTA dikembalikan ke bawaan!');
   }
 
   // ---------- FOTO SEJARAH (STRIP ATAS & MODAL LIHAT SEJARAH KAMI) ----------
@@ -2048,16 +2274,19 @@
     e.target.value = '';
   }
 
-  function resetAllConfig() {
+  async function resetAllConfig() {
     if (!confirm('Yakin ingin mengembalikan semua logo, foto, galeri, dan kontak ke pengaturan awal?')) return;
-    localStorage.removeItem(CMS_STORAGE_KEY);
+    await SpectaStorage.clearConfig();
     config = structuredClone(defaultConfig);
     refreshAllUI();
     showAdminToast('Semua pengaturan berhasil direset ke bawaan!');
   }
 
-  // Init
-  refreshAllUI();
+  // Init (Async load from IndexedDB)
+  (async function initAdmin() {
+    config = await loadConfig();
+    refreshAllUI();
+  })();
 </script>
 </body>
 </html>

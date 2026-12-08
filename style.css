@@ -129,7 +129,45 @@ header#navbar.scrolled {
 .animate-hero-card:nth-child(3) { animation-delay: 0.32s; }
 
 .animate-wordmark {
-  animation: wordmarkPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: wordmarkPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+/* ---------- Hero Dimensional Background, Topographic Parallax & Entrance ---------- */
+.hero-dimensional-bg {
+  background: radial-gradient(circle at 50% 42%, #1ED23B 0%, #15B830 54%, #0C8A20 100%);
+}
+
+#heroTopoLayer {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes heroTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-enter-1 { animation: heroTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.hero-enter-2 { animation: heroTextIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+.hero-enter-3 { animation: heroTextIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+@keyframes smoothScrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+.animate-smooth-bounce {
+  animation: smoothScrollBounce 2.2s ease-in-out infinite;
 }
 
 /* ---------- Marquee / Ticker Strip ---------- */
@@ -595,5 +633,52 @@ header#navbar.scrolled {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Android & Mobile Web Compatibility Optimizations
+   ========================================================================== */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
+}
+
+button, a, [onclick] {
+  touch-action: manipulation;
+}
+
+#galeriGrid {
+  -webkit-overflow-scrolling: touch;
+}
+
+#aksiOverlay,
+#sejarahModal,
+#heroZoomOverlay {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 639px) {
+  #aksiPanel {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 68px 16px 28px;
+  }
+  #aksiLeftStage {
+    min-height: 320px !important;
+  }
+  .aksi-float-thumb {
+    width: 78px;
+    height: 58px;
+    border-radius: 12px;
+  }
+  .sejarah-marquee-viewport {
+    height: 36vh;
+    max-height: 280px;
+  }
+  #heroZoomClose {
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
   }
 }

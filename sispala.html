@@ -2,7 +2,12 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15B830" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
   <title>SPECTA — Sispala SMA Negeri 6 Pontianak Timur</title>
   <link id="siteFavicon" rel="icon" type="image/webp" href="images/logo sispala.webp" />
 
@@ -41,6 +46,8 @@
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- IndexedDB CMS Storage (Kapasitas Besar) -->
+  <script src="cms-storage.js"></script>
 </head>
 <body class="bg-softBg text-inkBlack font-sans antialiased overflow-x-hidden selection:bg-brandYellow selection:text-inkBlack">
 
@@ -66,7 +73,7 @@
           </div>
           <div class="leading-none">
             <span class="font-display text-2xl tracking-tight text-inkBlack block">SPECTA</span>
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-inkBlack/80">SMAN 6 Pontianak Timur</span>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-inkBlack/80">SINCE 15 Februari 2010</span>
           </div>
         </a>
 
@@ -109,69 +116,130 @@
     </div>
   </header>
 
-  <!-- ==================== 2. HERO SECTION (LATAR HIJAU LOGO #15B830) ==================== -->
-  <section id="beranda" class="bg-brandGreen pt-6 pb-12 sm:pb-16 border-b border-inkBlack/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- ==================== 2. HERO SECTION (DIMENSIONAL TOPOGRAPHIC INDIE — ANDROID READY) ==================== -->
+  <section id="beranda" class="relative hero-dimensional-bg min-h-[82dvh] flex flex-col justify-between pt-8 sm:pt-12 pb-8 sm:pb-12 border-b border-inkBlack/20 overflow-hidden">
 
-      <!-- Grid 3 Foto Horizontal Sejajar (Klik untuk Zoom dari Posisi Foto ke Tengah) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
-          <img
-            data-cms-img="hero1"
-            src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80"
-            alt="Penjelajahan Alam Bebas SPECTA"
-            class="w-full h-full object-cover hover:scale-105 transition duration-500"
-            onerror="this.src='https://placehold.co/800x600/0A0A0A/15B830?text=JELAJAH+ALAM+SPECTA'"
-          />
-        </div>
-        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
-          <img
-            data-cms-img="hero2"
-            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80"
-            alt="Camp & Kebersamaan di Alam Terbuka"
-            class="w-full h-full object-cover hover:scale-105 transition duration-500"
-            onerror="this.src='https://placehold.co/800x600/0A0A0A/FCD116?text=CAMP+PENGUKUHAN'"
-          />
-        </div>
-        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
-          <img
-            data-cms-img="hero3"
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
-            alt="Ekspedisi & Konservasi Alam"
-            class="w-full h-full object-cover hover:scale-105 transition duration-500"
-            onerror="this.src='https://placehold.co/800x600/0A0A0A/DC2626?text=EKSPEDISI+SPECTA'"
-          />
+    <!-- Layer 1: Pola Garis Kontur Peta Topografi (Inline SVG + Parallax Halus) -->
+    <div id="heroTopoLayer" class="pointer-events-none absolute -inset-6 opacity-[0.085] z-0" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 720">
+        <g fill="none" stroke="#05260A" stroke-width="1.6">
+          <path d="M-80,140 C120,60 280,220 480,150 C680,80 860,210 1080,120 C1160,90 1240,110 1290,140" />
+          <path d="M-60,210 C150,120 310,280 520,210 C720,140 890,270 1120,180 C1190,155 1250,175 1300,205" />
+          <path d="M-40,290 C180,200 350,350 560,280 C760,210 930,335 1150,255 C1210,235 1260,255 1310,285" />
+          <path d="M-70,380 C160,295 340,440 570,365 C790,295 960,420 1170,340 C1230,320 1270,340 1310,370" />
+          <path d="M-60,475 C190,395 370,530 600,455 C820,385 980,505 1190,430 C1240,410 1275,430 1310,455" />
+          <path d="M-50,570 C210,490 390,620 630,545 C850,475 1000,590 1210,520 C1250,505 1280,520 1310,545" />
+          <path d="M-30,660 C230,585 420,700 660,630 C880,565 1030,670 1230,605" />
+          <!-- Kontur Puncak Kiri Atas -->
+          <ellipse cx="190" cy="155" rx="140" ry="72" transform="rotate(-12 190 155)" />
+          <ellipse cx="190" cy="155" rx="95" ry="46" transform="rotate(-12 190 155)" />
+          <ellipse cx="190" cy="155" rx="50" ry="22" transform="rotate(-12 190 155)" />
+          <!-- Kontur Puncak Kanan Bawah -->
+          <ellipse cx="990" cy="545" rx="165" ry="82" transform="rotate(10 990 545)" />
+          <ellipse cx="990" cy="545" rx="112" ry="52" transform="rotate(10 990 545)" />
+          <ellipse cx="990" cy="545" rx="58" ry="26" transform="rotate(10 990 545)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Layer 2: Tekstur Grain / Noise Halus (SVG FractalNoise) -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.045] z-0" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <filter id="heroGrainFilter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#heroGrainFilter)" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
+
+      <!-- Tengah: Tipografi Murni + Teks Raksasa SPECTA + Tombol CTA -->
+      <div class="relative my-auto py-12 sm:py-20 text-center">
+        <p class="hero-enter-1 relative z-10 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] text-inkBlack/80 mb-5 sm:mb-7">
+          Siswa Pecinta Alam Khatulistiwa
+        </p>
+
+        <h1 class="sr-only">SPECTA</h1>
+        <svg id="spectaSvg" viewBox="0 0 1100 230" class="relative z-10 animate-wordmark w-full mx-auto h-auto select-none cursor-default overflow-visible" role="img" aria-label="SPECTA">
+          <defs>
+            <!-- Foto di dalam setiap huruf S-P-E-C-T-A -->
+            <pattern id="patS" patternUnits="userSpaceOnUse" x="0" y="10" width="210" height="215">
+              <image id="letterImgS" href="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <pattern id="patP" patternUnits="userSpaceOnUse" x="180" y="10" width="210" height="215">
+              <image id="letterImgP" href="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <pattern id="patE" patternUnits="userSpaceOnUse" x="360" y="10" width="210" height="215">
+              <image id="letterImgE" href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <pattern id="patC" patternUnits="userSpaceOnUse" x="540" y="10" width="210" height="215">
+              <image id="letterImgC" href="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <pattern id="patT" patternUnits="userSpaceOnUse" x="720" y="10" width="210" height="215">
+              <image id="letterImgT" href="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <pattern id="patA" patternUnits="userSpaceOnUse" x="895" y="10" width="210" height="215">
+              <image id="letterImgA" href="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+
+            <!-- Mask Lingkaran Mengikuti Kursor/Sentuhan untuk Menampakkan Foto di Dalam Huruf -->
+            <radialGradient id="spectaMaskGrad" gradientUnits="userSpaceOnUse" cx="-999" cy="-999" r="210">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="58%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#000000" />
+            </radialGradient>
+            <mask id="spectaRevealMask">
+              <rect x="0" y="0" width="1100" height="230" fill="#000000" />
+              <circle id="spectaMaskCircle" cx="-999" cy="-999" r="210" fill="url(#spectaMaskGrad)" />
+            </mask>
+          </defs>
+
+          <!-- Layer 1 (Default): Teks SPECTA Hitam Minimalis Solid -->
+          <g font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif" font-size="242" font-weight="900" fill="#0A0A0A" text-anchor="middle">
+            <text x="105" y="198">S</text>
+            <text x="285" y="198">P</text>
+            <text x="462" y="198">E</text>
+            <text x="642" y="198">C</text>
+            <text x="822" y="198">T</text>
+            <text x="996" y="198">A</text>
+          </g>
+
+          <!-- Layer 2 (Muncul Saat Kursor/Sentuhan Diarahkan): Foto Otomatis Filter Abu-Abu (Grayscale) di Dalam Setiap Huruf -->
+          <g id="spectaPhotoRevealLayer" mask="url(#spectaRevealMask)" font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif" font-size="242" font-weight="900" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round" text-anchor="middle" style="opacity: 0; filter: grayscale(100%) contrast(1.08); transition: opacity 0.25s ease;" pointer-events="none">
+            <text x="105" y="198" fill="url(#patS)">S</text>
+            <text x="285" y="198" fill="url(#patP)">P</text>
+            <text x="462" y="198" fill="url(#patE)">E</text>
+            <text x="642" y="198" fill="url(#patC)">C</text>
+            <text x="822" y="198" fill="url(#patT)">T</text>
+            <text x="996" y="198" fill="url(#patA)">A</text>
+          </g>
+        </svg>
+
+        <p class="hero-enter-2 mt-6 sm:mt-8 text-xs sm:text-sm font-semibold tracking-[0.14em] text-inkBlack/80">
+          SMA Negeri 6 Pontianak Timur — Kalimantan Barat
+        </p>
+
+        <!-- Tombol CTA Utama (Gaya Kapsul Hitam, Teks Kuning, Ikon Panah) -->
+        <div class="hero-enter-3 mt-7 sm:mt-9 flex justify-center">
+          <a href="#kegiatan" class="btn-arrow-slide inline-flex items-center gap-2.5 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-7 py-3.5 rounded-full transition shadow-[0_10px_24px_rgba(10,10,10,0.22)]">
+            <span>Jelajahi Kegiatan</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
         </div>
       </div>
 
-      <!-- Judul Raksasa Full-Width Ultra-Bold (SVG Radial Spotlight — 100% Mulus S-P-E-C-T-A) -->
-      <div class="mt-6 sm:mt-8 text-center">
-        <h1 class="sr-only">SPECTA</h1>
-        <svg id="spectaSvg" viewBox="0 0 1100 225" class="animate-wordmark w-full max-w-6xl mx-auto h-auto select-none cursor-default overflow-visible" role="img" aria-label="SPECTA">
-          <defs>
-            <radialGradient id="spectaSpotlightGrad" gradientUnits="userSpaceOnUse" cx="-999" cy="-999" r="190">
-              <stop offset="0%" stop-color="#FFFFFF" />
-              <stop offset="38%" stop-color="#FFFFFF" />
-              <stop offset="68%" stop-color="#D1D5DB" />
-              <stop offset="100%" stop-color="#0A0A0A" />
-            </radialGradient>
-          </defs>
-          <text
-            id="spectaSvgText"
-            x="550"
-            y="196"
-            text-anchor="middle"
-            fill="#0A0A0A"
-            font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif"
-            font-size="245"
-            font-weight="900"
-            letter-spacing="-6"
-          >SPECTA</text>
-        </svg>
-        <div class="mt-4 sm:mt-6 pt-4 border-t border-inkBlack/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-inkBlack">
-          <span>SISWA PENCINTA ALAM • SMA NEGERI 6 PONTIANAK TIMUR</span>
-          <span>KALIMANTAN BARAT — SALAM LESTARI</span>
+      <!-- Garis Bawah Minimalis + Micro-Detail Koordinat Khatulistiwa + Smooth Bounce Arrow -->
+      <div class="pt-4 border-t border-inkBlack/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-inkBlack/80">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+          <span>KHATULISTIWA</span>
+          <span class="opacity-40">•</span>
+          <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] text-inkBlack/70">0°00'00" N • 109°20'00" E</span>
         </div>
+        <a href="#sejarah" aria-label="Gulir ke Sejarah" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-inkBlack/10 transition">
+          <i data-lucide="arrow-down" class="w-4 h-4 animate-smooth-bounce"></i>
+        </a>
+        <span>SALAM LESTARI</span>
       </div>
     </div>
   </section>
@@ -527,7 +595,7 @@
             </div>
             <div>
               <p class="font-display text-2xl tracking-tight text-white leading-none">SPECTA</p>
-              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brandYellow mt-1">SMAN 6 Pontianak Timur</p>
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brandYellow mt-1">15 Februari 2010</p>
             </div>
           </a>
           <p class="text-sm text-white/65 leading-relaxed max-w-md">
@@ -708,6 +776,14 @@
         hero3: 'center center',
         banner: 'center center'
       },
+      letterPhotos: {
+        S: { src: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+        P: { src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+        E: { src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+        C: { src: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+        T: { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
+        A: { src: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' }
+      },
       imagePositions: {
         hero1: '50% 50%',
         hero2: '50% 50%',
@@ -825,19 +901,19 @@
       ]
     };
 
-    let cmsConfig = loadCmsConfig();
+    let cmsConfig = structuredClone(defaultConfig);
     let cmsContact = cmsConfig.contact;
     let galeriData = cmsConfig.gallery;
 
-    function loadCmsConfig() {
+    async function loadCmsConfig() {
       try {
-        const raw = localStorage.getItem(CMS_STORAGE_KEY);
-        if (!raw) return structuredClone(defaultConfig);
-        const parsed = JSON.parse(raw);
+        const parsed = await SpectaStorage.getConfig();
+        if (!parsed) return structuredClone(defaultConfig);
         return {
           logo: parsed.logo || defaultConfig.logo,
           images: { ...defaultConfig.images, ...(parsed.images || {}) },
           imagePositions: { ...defaultConfig.imagePositions, ...(parsed.imagePositions || {}) },
+          letterPhotos: { ...defaultConfig.letterPhotos, ...(parsed.letterPhotos || {}) },
           sejarahStripPhotos: Array.isArray(parsed.sejarahStripPhotos) && parsed.sejarahStripPhotos.length > 0 ? parsed.sejarahStripPhotos : structuredClone(defaultConfig.sejarahStripPhotos),
           sejarahModalPhotos: Array.isArray(parsed.sejarahModalPhotos) && parsed.sejarahModalPhotos.length > 0 ? parsed.sejarahModalPhotos : structuredClone(defaultConfig.sejarahModalPhotos),
           contact: { ...defaultConfig.contact, ...(parsed.contact || {}) },
@@ -849,8 +925,8 @@
       }
     }
 
-    function applyCmsConfig() {
-      cmsConfig = loadCmsConfig();
+    async function applyCmsConfig() {
+      cmsConfig = await loadCmsConfig();
       cmsContact = cmsConfig.contact;
       galeriData = cmsConfig.gallery;
 
@@ -873,6 +949,20 @@
         if (cmsConfig.imagePositions && cmsConfig.imagePositions[key]) {
           img.style.objectPosition = cmsConfig.imagePositions[key];
         }
+      });
+
+      // 2b. Update Foto & Posisi di Dalam Huruf S-P-E-C-T-A (Beranda)
+      ['S', 'P', 'E', 'C', 'T', 'A'].forEach((ch) => {
+        const el = document.getElementById('letterImg' + ch);
+        const data = (cmsConfig.letterPhotos && cmsConfig.letterPhotos[ch]) || defaultConfig.letterPhotos[ch];
+        if (!el || !data) return;
+        const entry = normalizePhotoEntry(data);
+        if (entry.src) el.setAttribute('href', entry.src);
+        const parts = (entry.pos || '50% 50%').replace(/%/g, '').trim().split(/\s+/);
+        const px = isNaN(parseInt(parts[0], 10)) ? 50 : parseInt(parts[0], 10);
+        const py = isNaN(parseInt(parts[1], 10)) ? 50 : parseInt(parts[1], 10);
+        el.setAttribute('x', (-px).toString());
+        el.setAttribute('y', (-py).toString());
       });
 
       // 3. Update Contact Texts & Links
@@ -961,12 +1051,10 @@
       });
     }
 
-    // Live sync jika AdminLTE mengubah data di tab lain
-    window.addEventListener('storage', (e) => {
-      if (e.key === CMS_STORAGE_KEY) {
-        applyCmsConfig();
-        showToast('Tampilan diperbarui dari Panel Admin!');
-      }
+    // Live sync jika AdminLTE mengubah data di tab lain (via BroadcastChannel / IndexedDB)
+    SpectaStorage.onSync(() => {
+      applyCmsConfig();
+      showToast('Tampilan diperbarui dari Panel Admin!');
     });
 
     // ---------- HERO FLIP ZOOM (DARI POSISI FOTO KE TENGAH, TANPA CAPTION/PANAH, X PUTIH) ----------
@@ -1341,21 +1429,48 @@
       }
     });
 
-    // ---------- EFEK SPOTLIGHT PUTIH MENGIKUTI KURSOR PADA TEKS SPECTA (SVG RADIAL GRADIENT) ----------
+    // ---------- EFEK REVEAL FOTO DI DALAM HURUF SPECTA MENGIKUTI KURSOR & SENTUHAN ANDROID ----------
     const spectaSvg = document.getElementById('spectaSvg');
-    const spectaSvgText = document.getElementById('spectaSvgText');
-    const spectaSpotlightGrad = document.getElementById('spectaSpotlightGrad');
-    if (spectaSvg && spectaSvgText && spectaSpotlightGrad) {
-      spectaSvg.addEventListener('mousemove', (e) => {
+    const spectaPhotoRevealLayer = document.getElementById('spectaPhotoRevealLayer');
+    const spectaMaskGrad = document.getElementById('spectaMaskGrad');
+    const spectaMaskCircle = document.getElementById('spectaMaskCircle');
+    if (spectaSvg && spectaPhotoRevealLayer && spectaMaskGrad && spectaMaskCircle) {
+      function updateSpectaPhotoReveal(clientX, clientY) {
         const rect = spectaSvg.getBoundingClientRect();
-        const svgX = ((e.clientX - rect.left) / rect.width) * 1100;
-        const svgY = ((e.clientY - rect.top) / rect.height) * 225;
-        spectaSpotlightGrad.setAttribute('cx', svgX.toFixed(1));
-        spectaSpotlightGrad.setAttribute('cy', svgY.toFixed(1));
-        spectaSvgText.setAttribute('fill', 'url(#spectaSpotlightGrad)');
-      });
-      spectaSvg.addEventListener('mouseleave', () => {
-        spectaSvgText.setAttribute('fill', '#0A0A0A');
+        const svgX = ((clientX - rect.left) / rect.width) * 1100;
+        const svgY = ((clientY - rect.top) / rect.height) * 230;
+        spectaMaskGrad.setAttribute('cx', svgX.toFixed(1));
+        spectaMaskGrad.setAttribute('cy', svgY.toFixed(1));
+        spectaMaskCircle.setAttribute('cx', svgX.toFixed(1));
+        spectaMaskCircle.setAttribute('cy', svgY.toFixed(1));
+        spectaPhotoRevealLayer.style.opacity = '1';
+      }
+      function hideSpectaPhotoReveal() {
+        spectaPhotoRevealLayer.style.opacity = '0';
+      }
+      spectaSvg.addEventListener('mousemove', (e) => updateSpectaPhotoReveal(e.clientX, e.clientY));
+      spectaSvg.addEventListener('mouseleave', hideSpectaPhotoReveal);
+      spectaSvg.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) updateSpectaPhotoReveal(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      spectaSvg.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updateSpectaPhotoReveal(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      spectaSvg.addEventListener('touchend', hideSpectaPhotoReveal, { passive: true });
+    }
+
+    // ---------- PARALLAX TIPIS POLA TOPOGRAFI HERO MENGIKUTI KURSOR ----------
+    const berandaSection = document.getElementById('beranda');
+    const heroTopoLayer = document.getElementById('heroTopoLayer');
+    if (berandaSection && heroTopoLayer && window.matchMedia('(pointer: fine)').matches) {
+      berandaSection.addEventListener('mousemove', (e) => {
+        const rect = berandaSection.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        heroTopoLayer.style.transform = `translate3d(${(-normX * 12).toFixed(1)}px, ${(-normY * 10).toFixed(1)}px, 0)`;
+      }, { passive: true });
+      berandaSection.addEventListener('mouseleave', () => {
+        heroTopoLayer.style.transform = 'translate3d(0, 0, 0)';
       });
     }
 
