@@ -2,7 +2,7 @@
   "name": "SPECTA — Sispala SMA Negeri 6 Pontianak",
   "short_name": "SPECTA",
   "description": "Siswa Pecinta Alam Khatulistiwa SMA Negeri 6 Pontianak Timur",
-  "start_url": "./sispala.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0A0A0A",

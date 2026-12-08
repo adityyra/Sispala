@@ -59,9 +59,17 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-24">
 
-        <!-- KIRI: LOGO SPECTA (Tanpa Background Putih & Diperbesar) -->
-        <a href="#beranda" class="flex items-center gap-3.5 group">
-          <div class="logo-badge h-16 w-16 sm:h-[72px] sm:w-[72px] flex items-center justify-center overflow-hidden shrink-0">
+        <!-- KIRI: LOGO SMANSIX + LOGO SPECTA -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="logo-badge h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              src="images/logo smansix.png"
+              alt="Logo SMA Negeri 6 Pontianak"
+              class="h-full w-full object-contain"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <div class="logo-badge h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center overflow-hidden shrink-0">
             <img
               data-cms-logo
               src="images/logo sispala.webp"
@@ -165,22 +173,22 @@
           <defs>
             <!-- Foto di dalam setiap huruf S-P-E-C-T-A -->
             <pattern id="patS" patternUnits="userSpaceOnUse" x="0" y="10" width="210" height="215">
-              <image id="letterImgS" href="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgS" href="images/hero-1.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <pattern id="patP" patternUnits="userSpaceOnUse" x="180" y="10" width="210" height="215">
-              <image id="letterImgP" href="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgP" href="images/hero-2.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <pattern id="patE" patternUnits="userSpaceOnUse" x="360" y="10" width="210" height="215">
-              <image id="letterImgE" href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgE" href="images/hero-3.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <pattern id="patC" patternUnits="userSpaceOnUse" x="540" y="10" width="210" height="215">
-              <image id="letterImgC" href="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgC" href="images/sejarah-1.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <pattern id="patT" patternUnits="userSpaceOnUse" x="720" y="10" width="210" height="215">
-              <image id="letterImgT" href="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgT" href="images/sejarah-2.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <pattern id="patA" patternUnits="userSpaceOnUse" x="895" y="10" width="210" height="215">
-              <image id="letterImgA" href="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
+              <image id="letterImgA" href="images/banner.jpg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
 
             <!-- Mask Lingkaran Mengikuti Kursor/Sentuhan untuk Menampakkan Foto di Dalam Huruf -->
@@ -445,7 +453,10 @@
           <p class="text-xs text-inkBlack/75 mt-1">Berpegang teguh pada Kode Etik Pencinta Alam</p>
         </div>
         <div class="reveal-scale delay-300 card-interactive bg-white border-2 border-inkBlack rounded-3xl p-7">
-          <p class="font-display text-5xl sm:text-6xl text-brandRed">SMAN 6</p>
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-display text-5xl sm:text-6xl text-brandRed">SMAN 6</p>
+            <img src="images/logo smansix.png" alt="Logo SMAN 6 Pontianak" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none';" />
+          </div>
           <p class="mt-2 font-bold text-base text-inkBlack">Pontianak Timur</p>
           <p class="text-xs text-inkBlack/65 mt-1">Basecamp resmi di Kalimantan Barat</p>
         </div>
@@ -477,7 +488,7 @@
   <section class="relative py-28 sm:py-36 bg-inkBlack overflow-hidden">
     <img
       data-cms-img="banner"
-      src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80"
+      src="images/banner.jpg"
       alt="Suasana Alam Terbuka SPECTA"
       class="animate-ken-burns absolute inset-0 w-full h-full object-cover opacity-45"
       onerror="this.style.display='none'"
@@ -583,6 +594,14 @@
         <!-- Kolom 1: Identitas Brand & Logo (7 Kolom) -->
         <div class="lg:col-span-7 space-y-5">
           <a href="#beranda" class="inline-flex items-center gap-3.5 group">
+            <div class="logo-badge h-14 w-14 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="images/logo smansix.png"
+                alt="Logo SMA Negeri 6 Pontianak"
+                class="h-full w-full object-contain"
+                onerror="this.style.display='none';"
+              />
+            </div>
             <div class="logo-badge h-16 w-16 flex items-center justify-center overflow-hidden shrink-0">
               <img
                 data-cms-logo
@@ -763,12 +782,12 @@
     const defaultConfig = {
       logo: 'images/logo sispala.webp',
       images: {
-        hero1: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
-        hero2: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
-        hero3: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
-        misi1: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80',
-        misi2: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
-        banner: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80',
+        hero1: 'images/hero-1.jpg',
+        hero2: 'images/hero-2.jpg',
+        hero3: 'images/hero-3.jpg',
+        misi1: 'images/sejarah-1.jpg',
+        misi2: 'images/sejarah-2.jpg',
+        banner: 'images/banner.jpg',
       },
       imagePositions: {
         hero1: 'center center',
@@ -777,12 +796,12 @@
         banner: 'center center'
       },
       letterPhotos: {
-        S: { src: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-        P: { src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-        E: { src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-        C: { src: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-        T: { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-        A: { src: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' }
+        S: { src: 'images/hero-1.jpg', pos: '50% 50%' },
+        P: { src: 'images/hero-2.jpg', pos: '50% 50%' },
+        E: { src: 'images/hero-3.jpg', pos: '50% 50%' },
+        C: { src: 'images/sejarah-1.jpg', pos: '50% 50%' },
+        T: { src: 'images/sejarah-2.jpg', pos: '50% 50%' },
+        A: { src: 'images/banner.jpg', pos: '50% 50%' }
       },
       imagePositions: {
         hero1: '50% 50%',
@@ -791,18 +810,18 @@
         banner: '50% 50%'
       },
       sejarahStripPhotos: [
-        'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80'
+        'images/sejarah-1.jpg',
+        'images/sejarah-2.jpg',
+        'images/hero-1.jpg',
+        'images/hero-2.jpg'
       ],
       sejarahModalPhotos: [
-        'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80'
+        'images/sejarah-1.jpg',
+        'images/sejarah-2.jpg',
+        'images/hero-1.jpg',
+        'images/hero-2.jpg',
+        'images/hero-3.jpg',
+        'images/banner.jpg'
       ],
       contact: {
         instagram: '@specta.sman6ptk',
@@ -866,36 +885,36 @@
           kategori: 'Kegiatan Lapangan',
           judul: 'Latihan Fisik & Navigasi',
           caption: 'Pembinaan kebugaran fisik, pembacaan kompas, dan orientasi medan bagi anggota SPECTA.',
-          img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80',
+          img: 'images/hero-1.jpg',
           fallback: 'https://placehold.co/800x600/0A0A0A/15B830?text=LATIHAN+FISIK+%26+NAVIGASI',
           subPhotos: [
-            'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+            'images/hero-1.jpg',
+            'images/hero-3.jpg',
+            'images/sejarah-1.jpg'
           ]
         },
         {
           kategori: 'Alam Terbuka',
           judul: 'Camp & Jelajah Alam',
           caption: 'Momen kebersamaan di alam terbuka, manajemen camp, dan penjelajahan keluarga besar SPECTA.',
-          img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80',
+          img: 'images/hero-2.jpg',
           fallback: 'https://placehold.co/800x600/0A0A0A/FCD116?text=CAMP+%26+JELAJAH+ALAM',
           subPhotos: [
-            'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+            'images/hero-2.jpg',
+            'images/banner.jpg',
+            'images/sejarah-1.jpg'
           ]
         },
         {
           kategori: 'Konservasi Lingkungan',
           judul: 'Aksi Peduli Lingkungan',
           caption: 'Penghijauan, penanaman bibit pohon, dan aksi bersih lingkungan di SMA Negeri 6 Pontianak Timur.',
-          img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+          img: 'images/sejarah-2.jpg',
           fallback: 'https://placehold.co/800x600/0A0A0A/DC2626?text=AKSI+PEDULI+LINGKUNGAN',
           subPhotos: [
-            'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80'
+            'images/sejarah-2.jpg',
+            'images/hero-3.jpg',
+            'images/hero-1.jpg'
           ]
         }
       ]

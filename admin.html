@@ -230,7 +230,7 @@
 
     <ul class="navbar-nav ml-auto align-items-center">
       <li class="nav-item mr-2">
-        <a href="sispala.html" target="_blank" class="btn btn-sm btn-specta-green rounded-pill px-3">
+        <a href="index.html" target="_blank" class="btn btn-sm btn-specta-green rounded-pill px-3">
           <i class="fas fa-external-link-alt mr-1"></i> Lihat Website
         </a>
       </li>
@@ -245,7 +245,7 @@
   <!-- ==================== MAIN SIDEBAR ==================== -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
-    <a href="sispala.html" target="_blank" class="brand-link d-flex align-items-center">
+    <a href="index.html" target="_blank" class="brand-link d-flex align-items-center">
       <img id="sidebarLogo" src="images/logo sispala.webp" alt="Logo SPECTA" class="brand-image img-circle elevation-2 bg-white p-1" style="opacity: 1; max-height: 36px;">
       <span class="brand-text ml-2">SPECTA <small style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; color: #fff; opacity: 0.7;">ADMIN</small></span>
     </a>
@@ -345,7 +345,7 @@
           </li>
 
           <li class="nav-item mt-3">
-            <a href="sispala.html" target="_blank" class="nav-link bg-warning text-dark font-weight-bold">
+            <a href="index.html" target="_blank" class="nav-link bg-warning text-dark font-weight-bold">
               <i class="nav-icon fas fa-globe"></i>
               <p>Buka Web SPECTA</p>
             </a>
@@ -368,7 +368,7 @@
               <p class="text-muted mb-0">Kelola logo, foto halaman, galeri aksi, dan informasi kontak web SPECTA.</p>
             </div>
             <div class="col-sm-6 text-sm-right mt-2 mt-sm-0">
-              <a href="sispala.html" target="_blank" class="btn btn-specta-yellow rounded-pill px-4">
+              <a href="index.html" target="_blank" class="btn btn-specta-yellow rounded-pill px-4">
                 <i class="fas fa-eye mr-1"></i> Preview Web Langsung
               </a>
             </div>
@@ -441,7 +441,7 @@
                   <h3 class="card-title font-weight-bold"><i class="fas fa-bolt text-warning mr-2"></i>Aksi Cepat</h3>
                 </div>
                 <div class="card-body">
-                  <p class="text-muted">Setiap perubahan yang Anda simpan di panel ini akan otomatis tersinkronisasi ke <code>sispala.html</code> (termasuk jika dibuka di tab berbeda).</p>
+                  <p class="text-muted">Setiap perubahan yang Anda simpan di panel ini akan otomatis tersinkronisasi ke <code>index.html</code> (termasuk jika dibuka di tab berbeda).</p>
                   <div class="row">
                     <div class="col-sm-6 mb-3">
                       <button onclick="switchSection('logo')" class="btn btn-block btn-outline-dark text-left p-3 rounded-lg">
@@ -845,7 +845,11 @@
                   <h3 class="card-title font-weight-bold"><i class="fas fa-download text-success mr-2"></i>Ekspor / Impor Data</h3>
                 </div>
                 <div class="card-body">
-                  <p class="text-muted small">Simpan semua pengaturan logo, foto, galeri, dan kontak ke file <code>.json</code>.</p>
+                  <p class="text-muted small">Simpan semua foto yang sudah Anda upload di semua kategori langsung ke folder <code>images/uploads/</code> di folder web Sispala Anda, atau ekspor/impor file <code>.json</code>.</p>
+                  <button onclick="exportPhotosToWebFolder()" class="btn btn-dark text-warning font-weight-bold rounded-pill px-4 mr-2 mb-2">
+                    <i class="fas fa-folder-open mr-1"></i> Simpan Semua Foto ke Folder Web
+                  </button>
+                  <br />
                   <button onclick="exportConfigJson()" class="btn btn-specta-green rounded-pill px-4 mr-2 mb-2">
                     <i class="fas fa-file-export mr-1"></i> Export JSON
                   </button>
@@ -1068,12 +1072,12 @@
   const defaultConfig = {
     logo: 'images/logo sispala.webp',
     images: {
-      hero1: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
-      hero2: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
-      hero3: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
-      misi1: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80',
-      misi2: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
-      banner: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80',
+      hero1: 'images/hero-1.jpg',
+      hero2: 'images/hero-2.jpg',
+      hero3: 'images/hero-3.jpg',
+      misi1: 'images/sejarah-1.jpg',
+      misi2: 'images/sejarah-2.jpg',
+      banner: 'images/banner.jpg',
     },
     imagePositions: {
       hero1: 'center center',
@@ -1082,12 +1086,12 @@
       banner: 'center center'
     },
     letterPhotos: {
-      S: { src: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-      P: { src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-      E: { src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-      C: { src: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-      T: { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' },
-      A: { src: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80', pos: '50% 50%' }
+      S: { src: 'images/hero-1.jpg', pos: '50% 50%' },
+      P: { src: 'images/hero-2.jpg', pos: '50% 50%' },
+      E: { src: 'images/hero-3.jpg', pos: '50% 50%' },
+      C: { src: 'images/sejarah-1.jpg', pos: '50% 50%' },
+      T: { src: 'images/sejarah-2.jpg', pos: '50% 50%' },
+      A: { src: 'images/banner.jpg', pos: '50% 50%' }
     },
     imagePositions: {
       hero1: '50% 50%',
@@ -1096,18 +1100,18 @@
       banner: '50% 50%'
     },
     sejarahStripPhotos: [
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80'
+      'images/sejarah-1.jpg',
+      'images/sejarah-2.jpg',
+      'images/hero-1.jpg',
+      'images/hero-2.jpg'
     ],
     sejarahModalPhotos: [
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80'
+      'images/sejarah-1.jpg',
+      'images/sejarah-2.jpg',
+      'images/hero-1.jpg',
+      'images/hero-2.jpg',
+      'images/hero-3.jpg',
+      'images/banner.jpg'
     ],
     contact: {
       instagram: '@specta.sman6ptk',
@@ -1171,36 +1175,36 @@
         kategori: 'Tahap 1 • Pembekalan',
         judul: 'Latihan Fisik & Navigasi',
         caption: 'Pembinaan kebugaran fisik, pembacaan kompas, dan orientasi medan bagi calon anggota sebelum pengukuhan.',
-        img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80',
+        img: 'images/hero-1.jpg',
         fallback: 'https://placehold.co/800x600/0A0A0A/15B830?text=LATIHAN+FISIK+%26+NAVIGASI',
         subPhotos: [
-          'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+          'images/hero-1.jpg',
+          'images/hero-3.jpg',
+          'images/sejarah-1.jpg'
         ]
       },
       {
         kategori: 'Tahap 2 • Pelantikan',
         judul: 'Pengukuhan Anggota',
         caption: 'Momen sakral pelantikan di alam terbuka dan penyematan atribut resmi keluarga besar SPECTA.',
-        img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80',
+        img: 'images/hero-2.jpg',
         fallback: 'https://placehold.co/800x600/0A0A0A/FCD116?text=PENGUKUHAN+ANGGOTA',
         subPhotos: [
-          'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+          'images/hero-2.jpg',
+          'images/banner.jpg',
+          'images/sejarah-1.jpg'
         ]
       },
       {
         kategori: 'Tahap 3 • Konservasi',
         judul: 'Aksi Peduli Lingkungan',
         caption: 'Penghijauan, penanaman bibit pohon, dan aksi bersih lingkungan di SMA Negeri 6 Pontianak Timur.',
-        img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+        img: 'images/sejarah-2.jpg',
         fallback: 'https://placehold.co/800x600/0A0A0A/DC2626?text=AKSI+PEDULI+LINGKUNGAN',
         subPhotos: [
-          'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80'
+          'images/sejarah-2.jpg',
+          'images/hero-3.jpg',
+          'images/hero-1.jpg'
         ]
       }
     ]
@@ -2234,6 +2238,131 @@
     if (!confirm('Hapus sosmed ini dari bagian Hubungi Kami?')) return;
     config.socials.splice(idx, 1);
     saveConfig('Sosmed berhasil dihapus!');
+  }
+
+  // ---------- EXPORT SEMUA FOTO UPLOAD KE FOLDER WEB (images/uploads/) ----------
+  async function dataUrlToBlob(dataUrl) {
+    const res = await fetch(dataUrl);
+    return await res.blob();
+  }
+
+  function getExtFromDataUrl(dataUrl) {
+    if (dataUrl.startsWith('data:image/png')) return 'png';
+    if (dataUrl.startsWith('data:image/webp')) return 'webp';
+    return 'jpg';
+  }
+
+  async function writeDataUrlToDir(dirHandle, baseName, dataUrl) {
+    const ext = getExtFromDataUrl(dataUrl);
+    const fileName = `${baseName}.${ext}`;
+    const blob = await dataUrlToBlob(dataUrl);
+    const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+    return `images/uploads/${fileName}`;
+  }
+
+  async function exportPhotosToWebFolder() {
+    if (!('showDirectoryPicker' in window)) {
+      alert('Browser Anda belum mendukung simpan langsung ke folder. Gunakan Chrome atau Edge di PC/Laptop, atau gunakan tombol Export JSON.');
+      return;
+    }
+    try {
+      const rootDir = await window.showDirectoryPicker({ mode: 'readwrite' });
+      const imagesDir = await rootDir.getDirectoryHandle('images', { create: true });
+      const uploadsDir = await imagesDir.getDirectoryHandle('uploads', { create: true });
+
+      const exported = structuredClone(config);
+      let savedCount = 0;
+
+      // 1. Logo Web
+      if (exported.logo && exported.logo.startsWith('data:')) {
+        exported.logo = await writeDataUrlToDir(uploadsDir, 'logo-web', exported.logo);
+        savedCount++;
+      }
+
+      // 2. Foto Hero & Banner
+      for (const key of Object.keys(exported.images || {})) {
+        if (exported.images[key] && exported.images[key].startsWith('data:')) {
+          exported.images[key] = await writeDataUrlToDir(uploadsDir, `halaman-${key}`, exported.images[key]);
+          savedCount++;
+        }
+      }
+
+      // 3. Foto Teks SPECTA (S-P-E-C-T-A)
+      for (const ch of Object.keys(exported.letterPhotos || {})) {
+        const entry = normalizePhotoEntry(exported.letterPhotos[ch]);
+        if (entry.src && entry.src.startsWith('data:')) {
+          entry.src = await writeDataUrlToDir(uploadsDir, `teks-specta-${ch}`, entry.src);
+          exported.letterPhotos[ch] = entry;
+          savedCount++;
+        }
+      }
+
+      // 4. Foto Atas Sejarah
+      exported.sejarahStripPhotos = await Promise.all((exported.sejarahStripPhotos || []).map(async (raw, i) => {
+        const entry = normalizePhotoEntry(raw);
+        if (entry.src && entry.src.startsWith('data:')) {
+          entry.src = await writeDataUrlToDir(uploadsDir, `sejarah-atas-${i + 1}`, entry.src);
+          savedCount++;
+        }
+        return entry;
+      }));
+
+      // 5. Foto Lihat Sejarah Kami
+      exported.sejarahModalPhotos = await Promise.all((exported.sejarahModalPhotos || []).map(async (raw, i) => {
+        const entry = normalizePhotoEntry(raw);
+        if (entry.src && entry.src.startsWith('data:')) {
+          entry.src = await writeDataUrlToDir(uploadsDir, `lihat-sejarah-${i + 1}`, entry.src);
+          savedCount++;
+        }
+        return entry;
+      }));
+
+      // 6. Aksi SPECTA (Kartu Utama & Foto Keliling)
+      for (let i = 0; i < (exported.gallery || []).length; i++) {
+        const item = exported.gallery[i];
+        if (item.img && item.img.startsWith('data:')) {
+          item.img = await writeDataUrlToDir(uploadsDir, `aksi-${i + 1}`, item.img);
+          savedCount++;
+        }
+        if (Array.isArray(item.subPhotos)) {
+          item.subPhotos = await Promise.all(item.subPhotos.map(async (raw, j) => {
+            const entry = normalizePhotoEntry(raw);
+            if (entry.src && entry.src.startsWith('data:')) {
+              entry.src = await writeDataUrlToDir(uploadsDir, `aksi-${i + 1}-keliling-${j + 1}`, entry.src);
+              savedCount++;
+            }
+            return entry;
+          }));
+        }
+      }
+
+      // 7. Logo Sosmed Kustom
+      for (let i = 0; i < (exported.socials || []).length; i++) {
+        const soc = exported.socials[i];
+        if (soc.customLogo && soc.customLogo.startsWith('data:')) {
+          soc.customLogo = await writeDataUrlToDir(uploadsDir, `sosmed-${i + 1}`, soc.customLogo);
+          savedCount++;
+        }
+      }
+
+      // Simpan juga cms-data.json di folder root
+      const jsonHandle = await rootDir.getFileHandle('cms-data.json', { create: true });
+      const jsonWritable = await jsonHandle.createWritable();
+      await jsonWritable.write(JSON.stringify(exported, null, 2));
+      await jsonWritable.close();
+
+      // Update config aktif agar langsung memakai path folder images/uploads/...
+      config = exported;
+      await saveConfig(`Berhasil! ${savedCount} foto disimpan ke folder images/uploads/ & cms-data.json!`);
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        console.error(err);
+        alert('Gagal menyimpan ke folder: ' + err.message);
+      }
+    }
   }
 
   // ---------- BACKUP & RESET ----------
