@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPECTA AdminLTE — Panel Kelola Web Sispala SMAN 6 Pontianak Timur</title>
+  <link id="adminFavicon" rel="icon" type="image/webp" href="images/logo sispala.webp" />
+
+  <!-- Google Font: Plus Jakarta Sans & Archivo Black -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AdminLTE 3.2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+
+  <style>
+    :root {
+      --brand-green: #15B830;
+      --brand-green-dark: #0E9624;
+      --brand-yellow: #FCD116;
+      --brand-red: #DC2626;
+      --ink-black: #0A0A0A;
+      --soft-bg: #F4FAF5;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--soft-bg);
+    }
+
+    .content-wrapper {
+      background-color: var(--soft-bg);
+    }
+
+    /* Sidebar SPECTA Theme */
+    .main-sidebar {
+      background-color: var(--ink-black) !important;
+    }
+    .brand-link {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+      background-color: #111111;
+    }
+    .brand-link .brand-text {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: 0.02em;
+      color: var(--brand-yellow) !important;
+    }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+      background-color: var(--brand-green) !important;
+      color: var(--ink-black) !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(21, 184, 48, 0.35);
+    }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--brand-yellow);
+    }
+
+    /* Top Navbar */
+    .main-header.navbar {
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    /* Custom Brand Buttons */
+    .btn-specta-green {
+      background-color: var(--brand-green);
+      color: var(--ink-black);
+      font-weight: 700;
+      border: 1.5px solid var(--ink-black);
+      transition: all 0.2s ease;
+    }
+    .btn-specta-green:hover {
+      background-color: var(--brand-green-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-specta-yellow {
+      background-color: var(--brand-yellow);
+      color: var(--ink-black);
+      font-weight: 700;
+      border: 1.5px solid var(--ink-black);
+      transition: all 0.2s ease;
+    }
+    .btn-specta-yellow:hover {
+      background-color: #E5BC0A;
+      color: var(--ink-black);
+      transform: translateY(-1px);
+    }
+
+    /* Small Box Theme Overrides */
+    .small-box {
+      border-radius: 16px;
+      border: 2px solid var(--ink-black);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .small-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 5px 5px 0 var(--ink-black);
+    }
+    .bg-specta-green { background-color: var(--brand-green) !important; color: var(--ink-black) !important; }
+    .bg-specta-yellow { background-color: var(--brand-yellow) !important; color: var(--ink-black) !important; }
+    .bg-specta-red { background-color: var(--brand-red) !important; color: #fff !important; }
+    .bg-specta-dark { background-color: var(--ink-black) !important; color: #fff !important; }
+
+    /* Cards */
+    .card {
+      border-radius: 16px;
+      border: 1.5px solid rgba(10, 10, 10, 0.14);
+      box-shadow: 0 4px 16px rgba(10, 10, 10, 0.04);
+    }
+    .card-header {
+      border-top-left-radius: 14px !important;
+      border-top-right-radius: 14px !important;
+      font-weight: 700;
+    }
+
+    /* Section Switch Animation */
+    .admin-section {
+      display: none;
+      animation: fadeSlideIn 0.3s ease forwards;
+    }
+    .admin-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Upload Dropzone */
+    .upload-dropzone {
+      border: 2px dashed #0E9624;
+      background-color: #F4FAF5;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      background-color: #E3F7E7;
+      border-color: var(--ink-black);
+    }
+
+    /* Photo Preview Card */
+    .photo-preview-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--ink-black);
+    }
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Logo Mockup Preview */
+    .logo-preview-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--ink-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+      box-shadow: 4px 4px 0 var(--ink-black);
+    }
+    .logo-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Floating Toast */
+    #adminToast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--ink-black);
+      color: var(--brand-yellow);
+      border: 2px solid var(--brand-yellow);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      transform: translateY(90px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #adminToast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed">
+<div class="wrapper">
+
+  <!-- ==================== TOP NAVBAR ==================== -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="#" class="nav-link font-weight-bold text-dark" onclick="switchSection('dashboard'); return false;">
+          <i class="fas fa-leaf text-success mr-1"></i> SPECTA CMS
+        </a>
+      </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto align-items-center">
+      <li class="nav-item mr-2">
+        <a href="sispala.html" target="_blank" class="btn btn-sm btn-specta-green rounded-pill px-3">
+          <i class="fas fa-external-link-alt mr-1"></i> Lihat Website
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-widget="fullscreen" href="#" role="button" title="Layar Penuh">
+          <i class="fas fa-expand-arrows-alt"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MAIN SIDEBAR ==================== -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="sispala.html" target="_blank" class="brand-link d-flex align-items-center">
+      <img id="sidebarLogo" src="images/logo sispala.webp" alt="Logo SPECTA" class="brand-image img-circle elevation-2 bg-white p-1" style="opacity: 1; max-height: 36px;">
+      <span class="brand-text ml-2">SPECTA <small style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; color: #fff; opacity: 0.7;">ADMIN</small></span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- User Panel -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+        <div class="image">
+          <div class="img-circle elevation-2 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: var(--brand-yellow); color: #0A0A0A; font-weight: 800;">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+        <div class="info">
+          <a href="#" class="d-block font-weight-bold text-white" onclick="return false;">Admin Sispala</a>
+          <small class="text-success"><i class="fas fa-circle fa-xs mr-1"></i> SMAN 6 Pontianak Timur</small>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+          <li class="nav-header text-uppercase" style="font-size: 11px; letter-spacing: 0.1em;">Menu Utama</li>
+
+          <li class="nav-item">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard" onclick="switchSection('dashboard'); return false;">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#logo" class="nav-link" data-section="logo" onclick="switchSection('logo'); return false;">
+              <i class="nav-icon fas fa-award"></i>
+              <p>Kelola Logo Web</p>
+            </a>
+          </li>
+
+          <li class="nav-header text-uppercase mt-2" style="font-size: 11px; letter-spacing: 0.1em;">Kelola Foto & Aksi</li>
+
+          <li class="nav-item">
+            <a href="#foto" class="nav-link" data-section="foto" onclick="switchSection('foto'); return false;">
+              <i class="nav-icon fas fa-images"></i>
+              <p>Foto Hero & Banner</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#sejarah-strip" class="nav-link" data-section="sejarah-strip" onclick="switchSection('sejarah-strip'); return false;">
+              <i class="nav-icon fas fa-arrows-alt-h"></i>
+              <p>Foto Atas Sejarah</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#sejarah-modal" class="nav-link" data-section="sejarah-modal" onclick="switchSection('sejarah-modal'); return false;">
+              <i class="nav-icon fas fa-arrows-alt-v"></i>
+              <p>Foto Lihat Sejarah Kami</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#galeri" class="nav-link" data-section="galeri" onclick="switchSection('galeri'); return false;">
+              <i class="nav-icon fas fa-photo-video"></i>
+              <p>Aksi SPECTA (Kartu)</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#aksi-orbit" class="nav-link" data-section="aksi-orbit" onclick="switchSection('aksi-orbit'); return false;">
+              <i class="nav-icon fas fa-sync-alt"></i>
+              <p>Foto Keliling Aksi</p>
+            </a>
+          </li>
+
+          <li class="nav-header text-uppercase mt-2" style="font-size: 11px; letter-spacing: 0.1em;">Pengaturan</li>
+
+          <li class="nav-item">
+            <a href="#kontak" class="nav-link" data-section="kontak" onclick="switchSection('kontak'); return false;">
+              <i class="nav-icon fas fa-address-book"></i>
+              <p>Kontak & Jadwal</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#backup" class="nav-link" data-section="backup" onclick="switchSection('backup'); return false;">
+              <i class="nav-icon fas fa-database"></i>
+              <p>Backup & Reset</p>
+            </a>
+          </li>
+
+          <li class="nav-item mt-3">
+            <a href="sispala.html" target="_blank" class="nav-link bg-warning text-dark font-weight-bold">
+              <i class="nav-icon fas fa-globe"></i>
+              <p>Buka Web SPECTA</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ==================== CONTENT WRAPPER ==================== -->
+  <div class="content-wrapper">
+
+    <!-- ==================== 1. DASHBOARD ==================== -->
+    <section id="sec-dashboard" class="admin-section active">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2 align-items-center">
+            <div class="col-sm-6">
+              <h1 class="m-0 font-weight-bold text-dark">Dashboard AdminLTE</h1>
+              <p class="text-muted mb-0">Kelola logo, foto halaman, galeri aksi, dan informasi kontak web SPECTA.</p>
+            </div>
+            <div class="col-sm-6 text-sm-right mt-2 mt-sm-0">
+              <a href="sispala.html" target="_blank" class="btn btn-specta-yellow rounded-pill px-4">
+                <i class="fas fa-eye mr-1"></i> Preview Web Langsung
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <!-- Info Boxes -->
+          <div class="row">
+            <div class="col-lg-3 col-6">
+              <div class="small-box bg-specta-green">
+                <div class="inner">
+                  <h3>6</h3>
+                  <p class="font-weight-bold">Slot Foto Utama</p>
+                </div>
+                <div class="icon"><i class="fas fa-image"></i></div>
+                <a href="#" onclick="switchSection('foto'); return false;" class="small-box-footer text-dark font-weight-bold">
+                  Kelola Foto <i class="fas fa-arrow-circle-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="small-box bg-specta-yellow">
+                <div class="inner">
+                  <h3 id="statGalleryCount">3</h3>
+                  <p class="font-weight-bold">Item Galeri Aksi</p>
+                </div>
+                <div class="icon"><i class="fas fa-camera-retro"></i></div>
+                <a href="#" onclick="switchSection('galeri'); return false;" class="small-box-footer text-dark font-weight-bold">
+                  Kelola Galeri <i class="fas fa-arrow-circle-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="small-box bg-specta-red">
+                <div class="inner">
+                  <h3 id="statLogoStatus">Aktif</h3>
+                  <p class="font-weight-bold">Logo Web SPECTA</p>
+                </div>
+                <div class="icon"><i class="fas fa-award"></i></div>
+                <a href="#" onclick="switchSection('logo'); return false;" class="small-box-footer text-white font-weight-bold">
+                  Ubah Logo <i class="fas fa-arrow-circle-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="small-box bg-specta-dark">
+                <div class="inner">
+                  <h3 id="statStorageUsage">0 KB</h3>
+                  <p class="font-weight-bold text-warning">Penyimpanan Lokal</p>
+                </div>
+                <div class="icon"><i class="fas fa-hdd"></i></div>
+                <a href="#" onclick="switchSection('backup'); return false;" class="small-box-footer text-warning font-weight-bold">
+                  Backup / Reset <i class="fas fa-arrow-circle-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Overview Row -->
+          <div class="row">
+            <div class="col-lg-7">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-bolt text-warning mr-2"></i>Aksi Cepat</h3>
+                </div>
+                <div class="card-body">
+                  <p class="text-muted">Setiap perubahan yang Anda simpan di panel ini akan otomatis tersinkronisasi ke <code>sispala.html</code> (termasuk jika dibuka di tab berbeda).</p>
+                  <div class="row">
+                    <div class="col-sm-6 mb-3">
+                      <button onclick="switchSection('logo')" class="btn btn-block btn-outline-dark text-left p-3 rounded-lg">
+                        <i class="fas fa-award text-success mr-2"></i> <strong>Ganti Logo Website</strong>
+                        <br><small class="text-muted">Upload file logo atau gunakan URL</small>
+                      </button>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                      <button onclick="switchSection('foto')" class="btn btn-block btn-outline-dark text-left p-3 rounded-lg">
+                        <i class="fas fa-images text-warning mr-2"></i> <strong>Ganti Foto Hero & Misi</strong>
+                        <br><small class="text-muted">Atur 3 foto Hero, 2 Misi & Banner</small>
+                      </button>
+                    </div>
+                    <div class="col-sm-6 mb-3 mb-sm-0">
+                      <button onclick="switchSection('galeri')" class="btn btn-block btn-outline-dark text-left p-3 rounded-lg">
+                        <i class="fas fa-plus-circle text-danger mr-2"></i> <strong>Tambah Foto Galeri</strong>
+                        <br><small class="text-muted">Tambah dokumentasi kegiatan baru</small>
+                      </button>
+                    </div>
+                    <div class="col-sm-6">
+                      <button onclick="switchSection('kontak')" class="btn btn-block btn-outline-dark text-left p-3 rounded-lg">
+                        <i class="fas fa-phone-alt text-info mr-2"></i> <strong>Edit Kontak & Jadwal</strong>
+                        <br><small class="text-muted">Update WA, IG, TikTok & Email</small>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-eye text-success mr-2"></i>Preview Logo Aktif</h3>
+                </div>
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                  <div class="logo-preview-circle mb-3">
+                    <img id="dashLogoPreview" src="images/logo sispala.webp" alt="Logo Aktif" />
+                  </div>
+                  <h5 class="font-weight-bold mb-1">SPECTA — SMAN 6 Pontianak Timur</h5>
+                  <p class="text-muted small mb-3" id="dashLogoSource">Sumber: images/logo sispala.webp (Default Folder)</p>
+                  <button onclick="switchSection('logo')" class="btn btn-sm btn-specta-green rounded-pill px-4">
+                    <i class="fas fa-edit mr-1"></i> Kelola Logo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KELOLA LOGO WEB ==================== -->
+    <section id="sec-logo" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Kelola Logo Website</h1>
+          <p class="text-muted mb-0">Logo ini akan tampil di Navbar, Footer, Favicon browser, dan Sidebar Admin.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-upload text-success mr-2"></i>Upload / Ganti Logo</h3>
+                </div>
+                <div class="card-body">
+                  <div id="logoDropzone" class="upload-dropzone mb-4" onclick="document.getElementById('logoFileInput').click()">
+                    <i class="fas fa-cloud-upload-alt fa-3x text-success mb-2"></i>
+                    <h6 class="font-weight-bold mb-1">Klik atau seret file logo ke sini</h6>
+                    <p class="text-muted small mb-0">Format: PNG, WEBP, JPG, SVG (Otomatis dikompresi agar ringan)</p>
+                    <input type="file" id="logoFileInput" accept="image/*" class="d-none" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="font-weight-bold">Atau masukkan Path / URL Gambar Logo</label>
+                    <div class="input-group">
+                      <input type="text" id="logoUrlInput" class="form-control" placeholder="images/logo sispala.webp atau https://..." />
+                      <div class="input-group-append">
+                        <button class="btn btn-specta-green" type="button" onclick="applyLogoFromUrl()">
+                          <i class="fas fa-check mr-1"></i> Terapkan
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center pt-2">
+                    <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="resetLogoDefault()">
+                      <i class="fas fa-undo mr-1"></i> Kembalikan ke images/logo sispala.webp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-desktop text-warning mr-2"></i>Live Preview di Website</h3>
+                </div>
+                <div class="card-body">
+                  <!-- Mockup Navbar -->
+                  <p class="small font-weight-bold text-uppercase text-muted mb-2">Tampilan di Navbar (Hijau)</p>
+                  <div class="p-3 rounded-lg d-flex align-items-center justify-content-between mb-4" style="background: var(--brand-green); border: 2px solid var(--ink-black);">
+                    <div class="d-flex align-items-center">
+                      <div class="rounded-circle bg-white d-flex align-items-center justify-content-center mr-2 p-1" style="width: 44px; height: 44px; border: 2px solid var(--ink-black); overflow: hidden;">
+                        <img class="live-logo-preview" src="images/logo sispala.webp" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+                      </div>
+                      <div style="line-height: 1.1;">
+                        <strong style="font-family: 'Archivo Black', sans-serif; color: #0A0A0A;">SPECTA</strong><br>
+                        <small style="font-size: 9px; font-weight: 800; color: #0A0A0A;">SMAN 6 PONTIANAK TIMUR</small>
+                      </div>
+                    </div>
+                    <span class="badge badge-dark px-3 py-2 rounded-pill text-warning">Hubungi Kami</span>
+                  </div>
+
+                  <!-- Mockup Footer -->
+                  <p class="small font-weight-bold text-uppercase text-muted mb-2">Tampilan di Footer (Gelap Modern)</p>
+                  <div class="p-3 rounded-lg d-flex align-items-center" style="background: var(--ink-black); border: 2px solid #222;">
+                    <div class="rounded bg-white d-flex align-items-center justify-content-center mr-3 p-1" style="width: 50px; height: 50px; border: 2px solid var(--brand-green); overflow: hidden;">
+                      <img class="live-logo-preview" src="images/logo sispala.webp" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+                    </div>
+                    <div style="line-height: 1.2;">
+                      <strong class="text-white" style="font-family: 'Archivo Black', sans-serif;">SPECTA</strong><br>
+                      <small style="font-size: 10px; font-weight: 700; color: var(--brand-yellow);">SISWA PECINTA ALAM KHATULISTIWA</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KELOLA FOTO HERO & BANNER ==================== -->
+    <section id="sec-foto" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Kelola Foto Hero & Banner</h1>
+          <p class="text-muted mb-0">Ganti 3 foto pada bagian Hero Beranda dan 1 foto Banner Penuh.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div id="photoSlotsContainer" class="row">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. FOTO ATAS SEJARAH (KANAN KE KIRI) ==================== -->
+    <section id="sec-sejarah-strip" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Foto di Atas Sejarah (Kanan → Kiri)</h1>
+          <p class="text-muted mb-0">Kelola foto-foto yang berjalan otomatis dari kanan ke kiri tepat di atas teks Sejarah.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h3 class="card-title font-weight-bold"><i class="fas fa-arrows-alt-h text-success mr-2"></i>Daftar Foto Strip Atas Sejarah</h3>
+              <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-3" onclick="resetSejarahPhotos('strip')">Reset Bawaan</button>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap mb-4" style="gap: 10px;">
+                <button type="button" class="btn btn-sm btn-specta-green rounded-pill px-4" onclick="document.getElementById('sejarahStripFileInput').click()">
+                  <i class="fas fa-upload mr-1"></i> Upload Foto
+                </button>
+                <input type="file" id="sejarahStripFileInput" accept="image/*" multiple class="d-none" onchange="uploadSejarahPhotos(event, 'strip')" />
+                <div class="input-group input-group-sm flex-fill" style="max-width: 420px;">
+                  <input type="text" id="sejarahStripUrlInput" class="form-control" placeholder="Atau tempel URL foto..." />
+                  <div class="input-group-append">
+                    <button type="button" class="btn btn-dark" onclick="addSejarahPhotoUrl('strip')">Tambah URL</button>
+                  </div>
+                </div>
+              </div>
+              <div id="sejarahStripGrid" class="row">
+                <!-- Dirender via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3C. FOTO LIHAT SEJARAH KAMI (ATAS - BAWAH) ==================== -->
+    <section id="sec-sejarah-modal" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Foto "Lihat Sejarah Kami" (Atas ↕ Bawah)</h1>
+          <p class="text-muted mb-0">Kelola foto-foto yang bergerak otomatis atas-bawah di sebelah kiri saat tombol "Lihat sejarah kami" ditekan.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h3 class="card-title font-weight-bold"><i class="fas fa-arrows-alt-v text-warning mr-2"></i>Daftar Foto Modal Lihat Sejarah Kami</h3>
+              <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-3" onclick="resetSejarahPhotos('modal')">Reset Bawaan</button>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap mb-4" style="gap: 10px;">
+                <button type="button" class="btn btn-sm btn-specta-yellow rounded-pill px-4" onclick="document.getElementById('sejarahModalFileInput').click()">
+                  <i class="fas fa-upload mr-1"></i> Upload Foto
+                </button>
+                <input type="file" id="sejarahModalFileInput" accept="image/*" multiple class="d-none" onchange="uploadSejarahPhotos(event, 'modal')" />
+                <div class="input-group input-group-sm flex-fill" style="max-width: 420px;">
+                  <input type="text" id="sejarahModalUrlInput" class="form-control" placeholder="Atau tempel URL foto..." />
+                  <div class="input-group-append">
+                    <button type="button" class="btn btn-dark" onclick="addSejarahPhotoUrl('modal')">Tambah URL</button>
+                  </div>
+                </div>
+              </div>
+              <div id="sejarahModalGrid" class="row">
+                <!-- Dirender via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4B. FOTO KELILING LINGKARAN AKSI SPECTA (TERPISAH) ==================== -->
+    <section id="sec-aksi-orbit" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Foto Keliling Lingkaran — Aksi SPECTA</h1>
+          <p class="text-muted mb-0">Pilih kartu Aksi SPECTA, lalu tambah atau hapus foto-foto kecil yang mengelilingi foto utamanya.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center" style="gap: 10px;">
+              <div class="d-flex align-items-center" style="gap: 10px;">
+                <label class="font-weight-bold mb-0">Pilih Kartu Aksi:</label>
+                <select id="orbitCardSelector" class="form-control form-control-sm" style="min-width: 240px;" onchange="renderDedicatedOrbitManager()">
+                  <!-- Diisi via JS -->
+                </select>
+              </div>
+              <button type="button" class="btn btn-sm btn-specta-green rounded-pill px-4" onclick="document.getElementById('dedicatedOrbitFileInput').click()">
+                <i class="fas fa-upload mr-1"></i> Upload Foto Keliling
+              </button>
+              <input type="file" id="dedicatedOrbitFileInput" accept="image/*" multiple class="d-none" onchange="uploadDedicatedOrbitPhotos(event)" />
+            </div>
+            <div class="card-body">
+              <div class="input-group input-group-sm mb-4" style="max-width: 480px;">
+                <input type="text" id="dedicatedOrbitUrlInput" class="form-control" placeholder="Atau tempel URL foto keliling lalu klik Tambah..." />
+                <div class="input-group-append">
+                  <button type="button" class="btn btn-dark" onclick="addDedicatedOrbitUrl()">Tambah URL</button>
+                </div>
+              </div>
+              <div id="dedicatedOrbitGrid" class="row">
+                <!-- Dirender via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KELOLA GALERI SPECTA DALAM AKSI ==================== -->
+    <section id="sec-galeri" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+            <div class="col-sm-6">
+              <h1 class="m-0 font-weight-bold text-dark">Galeri Aksi SPECTA</h1>
+              <p class="text-muted mb-0">Tambah, edit, atau hapus dokumentasi kegiatan yang tampil di web.</p>
+            </div>
+            <div class="col-sm-6 text-sm-right mt-2 mt-sm-0">
+              <button class="btn btn-specta-green rounded-pill px-4" onclick="openGalleryModal()">
+                <i class="fas fa-plus mr-1"></i> Tambah Foto Kegiatan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div id="adminGalleryList" class="row">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KONTAK & SOSMED (HUBUNGI KAMI) ==================== -->
+    <section id="sec-kontak" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+            <div class="col-sm-7">
+              <h1 class="m-0 font-weight-bold text-dark">Kelola Sosmed & Hubungi Kami</h1>
+              <p class="text-muted mb-0">Edit logo, nama, akun, tautan, dan keterangan sosmed (Maksimal 4 sosmed — posisi 2 atas, 2 bawah).</p>
+            </div>
+            <div class="col-sm-5 text-sm-right mt-2 mt-sm-0">
+              <button id="btnAddSocial" class="btn btn-specta-green rounded-pill px-4" onclick="openSocialModal()">
+                <i class="fas fa-plus mr-1"></i> Tambah Sosmed
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div id="adminSocialsList" class="row">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BACKUP & RESET ==================== -->
+    <section id="sec-backup" class="admin-section">
+      <div class="content-header">
+        <div class="container-fluid">
+          <h1 class="m-0 font-weight-bold text-dark">Backup & Reset Pengaturan</h1>
+          <p class="text-muted mb-0">Ekspor konfigurasi ke file JSON agar bisa dipindahkan ke perangkat lain, atau reset ke bawaan.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-download text-success mr-2"></i>Ekspor / Impor Data</h3>
+                </div>
+                <div class="card-body">
+                  <p class="text-muted small">Simpan semua pengaturan logo, foto, galeri, dan kontak ke file <code>.json</code>.</p>
+                  <button onclick="exportConfigJson()" class="btn btn-specta-green rounded-pill px-4 mr-2 mb-2">
+                    <i class="fas fa-file-export mr-1"></i> Export JSON
+                  </button>
+                  <button onclick="document.getElementById('importJsonInput').click()" class="btn btn-specta-yellow rounded-pill px-4 mb-2">
+                    <i class="fas fa-file-import mr-1"></i> Import JSON
+                  </button>
+                  <input type="file" id="importJsonInput" accept="application/json" class="d-none" onchange="importConfigJson(event)" />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                  <h3 class="card-title font-weight-bold"><i class="fas fa-exclamation-triangle mr-2"></i>Reset ke Pengaturan Awal</h3>
+                </div>
+                <div class="card-body">
+                  <p class="text-muted small">Mengembalikan logo ke <code>images/logo sispala.webp</code> serta seluruh foto, galeri, dan kontak ke bawaan awal.</p>
+                  <button onclick="resetAllConfig()" class="btn btn-danger rounded-pill px-4 font-weight-bold">
+                    <i class="fas fa-trash-restore mr-1"></i> Reset Semua Data
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== FOOTER ADMINLTE ==================== -->
+  <footer class="main-footer text-sm">
+    <strong>&copy; 2026 SPECTA AdminLTE</strong> — Sispala SMA Negeri 6 Pontianak Timur.
+    <div class="float-right d-none d-sm-inline-block">
+      <b>Salam Lestari</b> • Khatulistiwa
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== MODAL TAMBAH / EDIT GALERI ==================== -->
+<div class="modal fade" id="galleryModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content" style="border-radius: 18px; border: 2px solid #0A0A0A;">
+      <div class="modal-header" style="background: var(--brand-green); border-bottom: 2px solid #0A0A0A; border-radius: 16px 16px 0 0;">
+        <h5 class="modal-title font-weight-bold text-dark" id="galleryModalTitle">Tambah Foto Galeri</h5>
+        <button type="button" class="close text-dark" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form id="galleryForm" onsubmit="saveGalleryItem(event)">
+        <div class="modal-body">
+          <input type="hidden" id="galIndex" value="-1" />
+          <div class="row">
+            <div class="col-md-5 mb-3">
+              <label class="font-weight-bold">Preview Foto</label>
+              <div class="photo-preview-box mb-2">
+                <img id="galPreviewImg" src="https://placehold.co/800x600/0A0A0A/15B830?text=PREVIEW+FOTO" alt="Preview" />
+              </div>
+              <button type="button" class="btn btn-sm btn-specta-yellow btn-block rounded-pill mb-2" onclick="document.getElementById('galFileInput').click()">
+                <i class="fas fa-upload mr-1"></i> Upload Foto dari Perangkat
+              </button>
+              <input type="file" id="galFileInput" accept="image/*" class="d-none" />
+              <!-- Pengatur Posisi Foto Aksi SPECTA -->
+              <div class="p-2 rounded bg-light border mt-2">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <small class="font-weight-bold"><i class="fas fa-crosshairs text-success mr-1"></i> Posisi Foto</small>
+                  <span id="galPosLabel" class="badge badge-dark text-warning">50% , 50%</span>
+                </div>
+                <div class="row no-gutters align-items-center mb-1">
+                  <div class="col-4"><small class="text-muted">Kiri–Kanan</small></div>
+                  <div class="col-8"><input type="range" id="galPosX" min="0" max="100" value="50" class="custom-range" oninput="updateGalPosPreview()" /></div>
+                </div>
+                <div class="row no-gutters align-items-center">
+                  <div class="col-4"><small class="text-muted">Atas–Bawah</small></div>
+                  <div class="col-8"><input type="range" id="galPosY" min="0" max="100" value="50" class="custom-range" oninput="updateGalPosPreview()" /></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="form-group">
+                <label class="font-weight-bold">URL Foto (atau otomatis terisi saat upload)</label>
+                <input type="text" id="galImgUrl" class="form-control" placeholder="https://..." required oninput="document.getElementById('galPreviewImg').src = this.value || 'https://placehold.co/800x600/0A0A0A/15B830?text=PREVIEW'" />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Kategori Kegiatan</label>
+                <input type="text" id="galKategori" class="form-control" placeholder="Contoh: Kegiatan Lapangan / Ekspedisi / Konservasi" required />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Judul Kegiatan</label>
+                <input type="text" id="galJudul" class="form-control" placeholder="Contoh: Ekspedisi Gunung Kelam" required />
+              </div>
+              <div class="form-group mb-0">
+                <label class="font-weight-bold">Deskripsi Singkat</label>
+                <textarea id="galCaption" rows="3" class="form-control" placeholder="Tulis cerita singkat kegiatan..." required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kelola Foto-Foto Keliling Lingkaran (Orbit) -->
+          <hr class="my-3" />
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="font-weight-bold mb-0"><i class="fas fa-sync-alt text-success mr-1"></i> Foto-Foto Keliling Lingkaran (Orbit di Sebelah Kiri)</label>
+              <button type="button" class="btn btn-xs btn-specta-yellow rounded-pill px-3" onclick="document.getElementById('galSubFileInput').click()">
+                <i class="fas fa-upload mr-1"></i> Upload Foto Keliling
+              </button>
+              <input type="file" id="galSubFileInput" accept="image/*" multiple class="d-none" />
+            </div>
+            <div class="input-group input-group-sm mb-3">
+              <input type="text" id="galSubUrlInput" class="form-control" placeholder="Atau tempel URL foto keliling lalu klik Tambah..." />
+              <div class="input-group-append">
+                <button type="button" class="btn btn-dark" onclick="addSubPhotoFromUrl()">Tambah URL</button>
+              </div>
+            </div>
+            <div id="galSubPhotosPreview" class="d-flex flex-wrap" style="gap: 10px;">
+              <!-- Thumbnail foto keliling dirender via JS -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light" style="border-radius: 0 0 16px 16px;">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-specta-green rounded-pill px-4">
+            <i class="fas fa-save mr-1"></i> Simpan Kegiatan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL TAMBAH / EDIT SOSMED HUBUNGI KAMI ==================== -->
+<div class="modal fade" id="socialModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content" style="border-radius: 18px; border: 2px solid #0A0A0A;">
+      <div class="modal-header" style="background: var(--brand-yellow); border-bottom: 2px solid #0A0A0A; border-radius: 16px 16px 0 0;">
+        <h5 class="modal-title font-weight-bold text-dark" id="socialModalTitle">Edit Sosmed</h5>
+        <button type="button" class="close text-dark" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form id="socialForm" onsubmit="saveSocialItem(event)">
+        <div class="modal-body">
+          <input type="hidden" id="socIndex" value="-1" />
+          <div class="row">
+            <div class="col-md-5 mb-3">
+              <label class="font-weight-bold">Logo Sosmed (Isi Sendiri)</label>
+              <div class="p-3 border rounded-lg text-center bg-light mb-2">
+                <img id="socLogoPreview" src="" alt="Preview Logo" class="d-none mx-auto mb-2" style="width: 72px; height: 72px; object-fit: contain;" />
+                <div id="socIconPreviewWrap" class="mb-2">
+                  <i id="socIconPreview" class="fas fa-image fa-3x text-muted"></i>
+                </div>
+                <small class="text-muted d-block">Upload gambar logo atau masukkan URL / path gambar</small>
+              </div>
+              <button type="button" class="btn btn-sm btn-specta-green btn-block rounded-pill mb-2" onclick="document.getElementById('socFileInput').click()">
+                <i class="fas fa-upload mr-1"></i> Upload Logo dari Perangkat
+              </button>
+              <input type="file" id="socFileInput" accept="image/*" class="d-none" />
+              <div class="form-group mb-1">
+                <label class="small font-weight-bold mb-1">URL / Path Gambar Logo</label>
+                <input type="text" id="socCustomLogoUrl" class="form-control form-control-sm" placeholder="Contoh: images/ig.png atau https://..." oninput="updateSocialPreview()" />
+              </div>
+              <button type="button" class="btn btn-xs btn-link text-danger p-0" onclick="clearSocialCustomLogo()">Hapus gambar logo</button>
+            </div>
+
+            <div class="col-md-7">
+              <div class="form-group">
+                <label class="font-weight-bold">Nama Singkat (di Bawah Logo)</label>
+                <input type="text" id="socShortName" class="form-control" placeholder="Contoh: IG / WA / TikTok / YouTube" required />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Nama / Judul Sosmed</label>
+                <input type="text" id="socLabel" class="form-control" placeholder="Contoh: Instagram Resmi" required />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Akun / Nomor / Email</label>
+                <input type="text" id="socValue" class="form-control" placeholder="Contoh: @specta.sman6ptk" required />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Link URL Tujuan</label>
+                <input type="text" id="socUrl" class="form-control" placeholder="https://instagram.com/... atau mailto:..." required />
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Teks Tombol Link</label>
+                <input type="text" id="socLinkText" class="form-control" placeholder="Contoh: Buka Profil Instagram" required />
+              </div>
+              <div class="form-group mb-0">
+                <label class="font-weight-bold">Keterangan (Muncul saat Logo Ditekan)</label>
+                <textarea id="socDesc" rows="3" class="form-control" placeholder="Tulis keterangan singkat..." required></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light" style="border-radius: 0 0 16px 16px;">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-specta-green rounded-pill px-4">
+            <i class="fas fa-save mr-1"></i> Simpan Sosmed
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toast -->
+<div id="adminToast">
+  <i class="fas fa-check-circle mr-2"></i>
+  <span id="adminToastMsg">Berhasil disimpan!</span>
+</div>
+
+<!-- Scripts: jQuery, Bootstrap 4, AdminLTE 3.2 -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+<script>
+  const CMS_STORAGE_KEY = 'specta_cms_config_v1';
+
+  const defaultConfig = {
+    logo: 'images/logo sispala.webp',
+    images: {
+      hero1: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
+      hero2: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
+      hero3: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+      misi1: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80',
+      misi2: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+      banner: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80',
+    },
+    imagePositions: {
+      hero1: 'center center',
+      hero2: 'center center',
+      hero3: 'center center',
+      banner: 'center center'
+    },
+    imagePositions: {
+      hero1: '50% 50%',
+      hero2: '50% 50%',
+      hero3: '50% 50%',
+      banner: '50% 50%'
+    },
+    sejarahStripPhotos: [
+      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80'
+    ],
+    sejarahModalPhotos: [
+      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80'
+    ],
+    contact: {
+      instagram: '@specta.sman6ptk',
+      whatsapp: '+62 812-3456-7890',
+      tiktok: '@specta.sman6ptk',
+      email: 'specta.sman6ptk@gmail.com',
+      jadwal: 'Jumat & Sabtu • 15.00 – 17.30 WIB'
+    },
+    socials: [
+      {
+        id: 'instagram',
+        shortName: 'IG',
+        label: 'Instagram Resmi',
+        value: '@specta.sman6ptk',
+        desc: 'Ikuti keseruan dokumentasi ekspedisi, latihan rutin, info pendaftaran anggota baru, dan aksi lingkungan SPECTA di Instagram.',
+        url: 'https://instagram.com/specta.sman6ptk',
+        linkText: 'Buka Profil Instagram',
+        icon: 'instagram',
+        customLogo: '',
+        color: 'green'
+      },
+      {
+        id: 'whatsapp',
+        shortName: 'WA',
+        label: 'WhatsApp Humas',
+        value: '+62 812-3456-7890',
+        desc: 'Hubungi Humas SPECTA secara langsung untuk pertanyaan seputar jadwal latihan, kegiatan pengukuhan, atau kolaborasi acara.',
+        url: 'https://wa.me/6281234567890',
+        linkText: 'Chat via WhatsApp',
+        icon: 'message-circle',
+        customLogo: '',
+        color: 'yellow'
+      },
+      {
+        id: 'tiktok',
+        shortName: 'TikTok',
+        label: 'TikTok SPECTA',
+        value: '@specta.sman6ptk',
+        desc: 'Tonton video pendek petualangan alam bebas, tips survival, dan momen kebersamaan keluarga besar SPECTA SMAN 6 Pontianak.',
+        url: 'https://tiktok.com/@specta.sman6ptk',
+        linkText: 'Lihat Video TikTok',
+        icon: 'music-2',
+        customLogo: '',
+        color: 'black'
+      },
+      {
+        id: 'email',
+        shortName: 'Email',
+        label: 'Email Resmi',
+        value: 'specta.sman6ptk@gmail.com',
+        desc: 'Kirimkan surat resmi, undangan kegiatan, proposal kerja sama, atau informasi formal lainnya melalui alamat email resmi kami.',
+        url: 'mailto:specta.sman6ptk@gmail.com',
+        linkText: 'Kirim Email Sekarang',
+        icon: 'mail',
+        customLogo: '',
+        color: 'red'
+      }
+    ],
+    gallery: [
+      {
+        kategori: 'Tahap 1 • Pembekalan',
+        judul: 'Latihan Fisik & Navigasi',
+        caption: 'Pembinaan kebugaran fisik, pembacaan kompas, dan orientasi medan bagi calon anggota sebelum pengukuhan.',
+        img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x600/0A0A0A/15B830?text=LATIHAN+FISIK+%26+NAVIGASI',
+        subPhotos: [
+          'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+        ]
+      },
+      {
+        kategori: 'Tahap 2 • Pelantikan',
+        judul: 'Pengukuhan Anggota',
+        caption: 'Momen sakral pelantikan di alam terbuka dan penyematan atribut resmi keluarga besar SPECTA.',
+        img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x600/0A0A0A/FCD116?text=PENGUKUHAN+ANGGOTA',
+        subPhotos: [
+          'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+        ]
+      },
+      {
+        kategori: 'Tahap 3 • Konservasi',
+        judul: 'Aksi Peduli Lingkungan',
+        caption: 'Penghijauan, penanaman bibit pohon, dan aksi bersih lingkungan di SMA Negeri 6 Pontianak Timur.',
+        img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x600/0A0A0A/DC2626?text=AKSI+PEDULI+LINGKUNGAN',
+        subPhotos: [
+          'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80'
+        ]
+      }
+    ]
+  };
+
+  const photoSlotMeta = [
+    { key: 'hero1', title: 'Hero — Foto Kiri (1)', badge: 'Hero Section', desc: 'Tampil di pojok kiri atas halaman utama.' },
+    { key: 'hero2', title: 'Hero — Foto Tengah (2)', badge: 'Hero Section', desc: 'Tampil di posisi tengah atas halaman utama.' },
+    { key: 'hero3', title: 'Hero — Foto Kanan (3)', badge: 'Hero Section', desc: 'Tampil di pojok kanan atas halaman utama.' },
+    { key: 'banner', title: 'Banner Penuh (Latar Gelap)', badge: 'Banner CTA', desc: 'Background layar penuh sebelum bagian Hubungi Kami.' },
+  ];
+
+  let config = loadConfig();
+
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(CMS_STORAGE_KEY);
+      if (!raw) return structuredClone(defaultConfig);
+      const parsed = JSON.parse(raw);
+      return {
+        logo: parsed.logo || defaultConfig.logo,
+        images: { ...defaultConfig.images, ...(parsed.images || {}) },
+        imagePositions: { ...defaultConfig.imagePositions, ...(parsed.imagePositions || {}) },
+        sejarahStripPhotos: Array.isArray(parsed.sejarahStripPhotos) && parsed.sejarahStripPhotos.length > 0 ? parsed.sejarahStripPhotos : structuredClone(defaultConfig.sejarahStripPhotos),
+        sejarahModalPhotos: Array.isArray(parsed.sejarahModalPhotos) && parsed.sejarahModalPhotos.length > 0 ? parsed.sejarahModalPhotos : structuredClone(defaultConfig.sejarahModalPhotos),
+        contact: { ...defaultConfig.contact, ...(parsed.contact || {}) },
+        socials: Array.isArray(parsed.socials) && parsed.socials.length > 0 ? parsed.socials : structuredClone(defaultConfig.socials),
+        gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : structuredClone(defaultConfig.gallery)
+      };
+    } catch (e) {
+      return structuredClone(defaultConfig);
+    }
+  }
+
+  function saveConfig(toastMessage = 'Perubahan disimpan & aktif di website!') {
+    try {
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(config));
+      refreshAllUI();
+      showAdminToast(toastMessage);
+    } catch (err) {
+      alert('Penyimpanan lokal penuh! Coba gunakan gambar berukuran lebih kecil atau gunakan URL gambar.');
+    }
+  }
+
+  // ---------- IMAGE COMPRESSION HELPER ----------
+  function compressImageFile(file, maxWidth = 1100, keepTransparency = false) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const mime = keepTransparency ? 'image/webp' : 'image/jpeg';
+          const quality = keepTransparency ? 0.88 : 0.8;
+          resolve(canvas.toDataURL(mime, quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ---------- SECTION NAVIGATION ----------
+  function switchSection(sectionId) {
+    document.querySelectorAll('.admin-section').forEach((sec) => sec.classList.remove('active'));
+    const target = document.getElementById('sec-' + sectionId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-sidebar .nav-link[data-section]').forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
+    });
+
+    // Tutup sidebar di layar mobile setelah memilih menu
+    if (window.innerWidth < 992) {
+      $('body').removeClass('sidebar-open').addClass('sidebar-collapse');
+    }
+  }
+
+  // ---------- TOAST ----------
+  let toastTimeout;
+  function showAdminToast(msg) {
+    const el = document.getElementById('adminToast');
+    document.getElementById('adminToastMsg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  // ---------- REFRESH ALL UI ----------
+  function refreshAllUI() {
+    // 1. Logo previews
+    document.getElementById('sidebarLogo').src = config.logo;
+    document.getElementById('dashLogoPreview').src = config.logo;
+    document.getElementById('adminFavicon').href = config.logo;
+    document.querySelectorAll('.live-logo-preview').forEach((img) => (img.src = config.logo));
+
+    const isDataUrl = config.logo.startsWith('data:');
+    document.getElementById('logoUrlInput').value = isDataUrl ? '' : config.logo;
+    document.getElementById('dashLogoSource').textContent = isDataUrl
+      ? 'Sumber: File Upload Kustom (Tersimpan Lokal)'
+      : `Sumber: ${config.logo}`;
+
+    // 2. Dashboard stats
+    document.getElementById('statGalleryCount').textContent = config.gallery.length;
+    document.getElementById('statLogoStatus').textContent = config.logo === defaultConfig.logo ? 'Default' : 'Kustom';
+    const rawStr = localStorage.getItem(CMS_STORAGE_KEY) || '';
+    const kb = Math.max(1, Math.round((rawStr.length * 2) / 1024));
+    document.getElementById('statStorageUsage').textContent = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB';
+
+    // 3. Render Photo Slots & Sejarah Photos
+    renderPhotoSlots();
+    renderSejarahPhotoGrids();
+
+    // 4. Render Gallery List & Dedicated Orbit Manager
+    renderAdminGallery();
+    populateOrbitCardSelector();
+    renderDedicatedOrbitManager();
+
+    // 5. Render Socials List (Hubungi Kami)
+    renderAdminSocials();
+  }
+
+  // ---------- LOGO HANDLERS ----------
+  const logoFileInput = document.getElementById('logoFileInput');
+  logoFileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 400, true);
+    config.logo = dataUrl;
+    saveConfig('Logo web berhasil diperbarui!');
+    logoFileInput.value = '';
+  });
+
+  const logoDropzone = document.getElementById('logoDropzone');
+  logoDropzone.addEventListener('dragover', (e) => { e.preventDefault(); logoDropzone.classList.add('dragover'); });
+  logoDropzone.addEventListener('dragleave', () => logoDropzone.classList.remove('dragover'));
+  logoDropzone.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    logoDropzone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const dataUrl = await compressImageFile(file, 400, true);
+    config.logo = dataUrl;
+    saveConfig('Logo web berhasil diupload!');
+  });
+
+  function applyLogoFromUrl() {
+    const val = document.getElementById('logoUrlInput').value.trim();
+    if (!val) return alert('Masukkan URL atau path file logo terlebih dahulu.');
+    config.logo = val;
+    saveConfig('URL Logo berhasil diterapkan!');
+  }
+
+  function resetLogoDefault() {
+    config.logo = defaultConfig.logo;
+    saveConfig('Logo dikembalikan ke images/logo sispala.webp!');
+  }
+
+  // ---------- PHOTO SLOTS HANDLERS ----------
+  function parsePosXY(posStr) {
+    const parts = (posStr || '50% 50%').replace(/%/g, '').trim().split(/\s+/);
+    const x = isNaN(parseInt(parts[0], 10)) ? 50 : parseInt(parts[0], 10);
+    const y = isNaN(parseInt(parts[1], 10)) ? 50 : parseInt(parts[1], 10);
+    return { x, y };
+  }
+
+  function renderPhotoSlots() {
+    const container = document.getElementById('photoSlotsContainer');
+    container.innerHTML = '';
+
+    photoSlotMeta.forEach((slot) => {
+      const currentSrc = config.images[slot.key] || defaultConfig.images[slot.key];
+      const currentPos = (config.imagePositions && config.imagePositions[slot.key]) || '50% 50%';
+      const { x, y } = parsePosXY(currentPos);
+      const isDataUrl = currentSrc.startsWith('data:');
+      const col = document.createElement('div');
+      col.className = 'col-md-6 mb-4';
+      col.innerHTML = `
+        <div class="card h-100 mb-0">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="font-weight-bold text-dark">${slot.title}</span>
+            <span class="badge badge-dark text-warning px-2 py-1">${slot.badge}</span>
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="photo-preview-box mb-3">
+                <img id="preview-${slot.key}" src="${currentSrc}" alt="${slot.title}" style="object-position: ${currentPos};" onerror="this.src='https://placehold.co/800x600/0A0A0A/15B830?text=FOTO'" />
+              </div>
+
+              <!-- Pengatur Lokasi / Posisi Foto (Live Preview) -->
+              <div class="p-2.5 px-3 py-2 mb-3 rounded-lg bg-light border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small font-weight-bold text-dark"><i class="fas fa-crosshairs text-success mr-1"></i> Lokasi / Posisi Foto</span>
+                  <span id="posLabel-${slot.key}" class="badge badge-dark text-warning">${x}% , ${y}%</span>
+                </div>
+                <div class="btn-group btn-group-xs d-flex mb-2" role="group">
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setPhotoPositionPreset('${slot.key}', 50, 0)">Atas</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setPhotoPositionPreset('${slot.key}', 50, 50)">Tengah</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setPhotoPositionPreset('${slot.key}', 50, 100)">Bawah</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setPhotoPositionPreset('${slot.key}', 0, 50)">Kiri</button>
+                  <button type="button" class="btn btn-outline-dark btn-xs flex-fill" onclick="setPhotoPositionPreset('${slot.key}', 100, 50)">Kanan</button>
+                </div>
+                <div class="row no-gutters align-items-center mb-1">
+                  <div class="col-3"><small class="text-muted font-weight-bold">Kiri–Kanan</small></div>
+                  <div class="col-9">
+                    <input type="range" id="posX-${slot.key}" min="0" max="100" value="${x}" class="custom-range"
+                      oninput="previewPhotoPosition('${slot.key}')" onchange="savePhotoPosition('${slot.key}')" />
+                  </div>
+                </div>
+                <div class="row no-gutters align-items-center">
+                  <div class="col-3"><small class="text-muted font-weight-bold">Atas–Bawah</small></div>
+                  <div class="col-9">
+                    <input type="range" id="posY-${slot.key}" min="0" max="100" value="${y}" class="custom-range"
+                      oninput="previewPhotoPosition('${slot.key}')" onchange="savePhotoPosition('${slot.key}')" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="input-group input-group-sm mb-2">
+                <input type="text" id="url-${slot.key}" class="form-control" placeholder="Tempel URL foto..." value="${isDataUrl ? '' : currentSrc}" />
+                <div class="input-group-append">
+                  <button class="btn btn-dark" type="button" onclick="updatePhotoUrl('${slot.key}')">Set URL</button>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <label class="btn btn-sm btn-specta-green flex-fill mb-0 mr-2" style="cursor:pointer;">
+                  <i class="fas fa-upload mr-1"></i> Upload Foto
+                  <input type="file" accept="image/*" class="d-none" onchange="uploadPhotoSlot(event, '${slot.key}')" />
+                </label>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="Reset foto & posisi ke bawaan" onclick="resetPhotoSlot('${slot.key}')">
+                  <i class="fas fa-undo"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  function previewPhotoPosition(key) {
+    const x = document.getElementById('posX-' + key).value;
+    const y = document.getElementById('posY-' + key).value;
+    const img = document.getElementById('preview-' + key);
+    const lbl = document.getElementById('posLabel-' + key);
+    if (img) img.style.objectPosition = `${x}% ${y}%`;
+    if (lbl) lbl.textContent = `${x}% , ${y}%`;
+  }
+
+  function savePhotoPosition(key) {
+    const x = document.getElementById('posX-' + key).value;
+    const y = document.getElementById('posY-' + key).value;
+    if (!config.imagePositions) config.imagePositions = {};
+    config.imagePositions[key] = `${x}% ${y}%`;
+    saveConfig('Posisi foto berhasil disimpan!');
+  }
+
+  function setPhotoPositionPreset(key, x, y) {
+    document.getElementById('posX-' + key).value = x;
+    document.getElementById('posY-' + key).value = y;
+    previewPhotoPosition(key);
+    savePhotoPosition(key);
+  }
+
+  async function uploadPhotoSlot(event, key) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 1100, false);
+    config.images[key] = dataUrl;
+    saveConfig('Foto halaman berhasil diganti!');
+  }
+
+  function updatePhotoUrl(key) {
+    const input = document.getElementById('url-' + key);
+    const url = input.value.trim();
+    if (!url) return alert('Masukkan URL gambar yang valid.');
+    config.images[key] = url;
+    saveConfig('URL foto berhasil diperbarui!');
+  }
+
+  function resetPhotoSlot(key) {
+    config.images[key] = defaultConfig.images[key];
+    if (!config.imagePositions) config.imagePositions = {};
+    config.imagePositions[key] = '50% 50%';
+    saveConfig('Foto & posisi dikembalikan ke default!');
+  }
+
+  // ---------- FOTO SEJARAH (STRIP ATAS & MODAL LIHAT SEJARAH KAMI) ----------
+  function normalizePhotoEntry(entry) {
+    if (typeof entry === 'string') return { src: entry, pos: '50% 50%' };
+    return { src: (entry && entry.src) || '', pos: (entry && entry.pos) || '50% 50%' };
+  }
+
+  function renderSejarahPhotoGrids() {
+    renderSingleSejarahGrid('strip', 'sejarahStripGrid', config.sejarahStripPhotos || []);
+    renderSingleSejarahGrid('modal', 'sejarahModalGrid', config.sejarahModalPhotos || []);
+  }
+
+  function renderSingleSejarahGrid(type, containerId, list) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    if (list.length === 0) {
+      container.innerHTML = '<div class="col-12"><small class="text-muted">Belum ada foto. Upload atau tambahkan URL di atas.</small></div>';
+      return;
+    }
+    list.forEach((rawItem, idx) => {
+      const item = normalizePhotoEntry(rawItem);
+      const { x, y } = parsePosXY(item.pos);
+      const col = document.createElement('div');
+      col.className = 'col-6 col-sm-4 col-md-3 mb-3';
+      col.innerHTML = `
+        <div class="border rounded p-2 bg-light h-100" style="border-color: rgba(10,10,10,0.2) !important;">
+          <div class="position-relative border rounded overflow-hidden mb-2" style="aspect-ratio:4/3;border:2px solid #0A0A0A !important;background:#111;">
+            <img id="sej-${type}-${idx}" src="${item.src}" alt="Foto ${idx + 1}" style="width:100%;height:100%;object-fit:cover;object-position:${item.pos};" onerror="this.src='https://placehold.co/400x300/0A0A0A/15B830?text=FOTO'" />
+            <button type="button" onclick="deleteSejarahPhoto('${type}', ${idx})" title="Hapus foto" style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(220,38,38,0.92);color:#fff;font-size:13px;line-height:1;cursor:pointer;">&times;</button>
+          </div>
+          <select id="sejSel-${type}-${idx}" class="form-control form-control-sm mb-2" onchange="updateSejarahPhotoPos('${type}', ${idx}, this.value)" title="Preset Posisi">
+            <option value="50% 50%" ${item.pos === '50% 50%' ? 'selected' : ''}>Tengah</option>
+            <option value="50% 0%" ${item.pos === '50% 0%' ? 'selected' : ''}>Atas</option>
+            <option value="50% 100%" ${item.pos === '50% 100%' ? 'selected' : ''}>Bawah</option>
+            <option value="0% 50%" ${item.pos === '0% 50%' ? 'selected' : ''}>Kiri</option>
+            <option value="100% 50%" ${item.pos === '100% 50%' ? 'selected' : ''}>Kanan</option>
+            <option value="custom" ${!['50% 50%','50% 0%','50% 100%','0% 50%','100% 50%'].includes(item.pos) ? 'selected' : ''}>Custom (${x}%, ${y}%)</option>
+          </select>
+          <div class="px-1">
+            <div class="d-flex justify-content-between"><small class="text-muted">Kiri–Kanan</small><small id="sejLblX-${type}-${idx}" class="font-weight-bold">${x}%</small></div>
+            <input type="range" id="sejX-${type}-${idx}" min="0" max="100" value="${x}" class="custom-range mb-1"
+              oninput="previewSejarahCustomPos('${type}', ${idx})" onchange="saveSejarahCustomPos('${type}', ${idx})" />
+            <div class="d-flex justify-content-between"><small class="text-muted">Atas–Bawah</small><small id="sejLblY-${type}-${idx}" class="font-weight-bold">${y}%</small></div>
+            <input type="range" id="sejY-${type}-${idx}" min="0" max="100" value="${y}" class="custom-range"
+              oninput="previewSejarahCustomPos('${type}', ${idx})" onchange="saveSejarahCustomPos('${type}', ${idx})" />
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  function previewSejarahCustomPos(type, idx) {
+    const x = document.getElementById(`sejX-${type}-${idx}`).value;
+    const y = document.getElementById(`sejY-${type}-${idx}`).value;
+    const imgEl = document.getElementById(`sej-${type}-${idx}`);
+    if (imgEl) imgEl.style.objectPosition = `${x}% ${y}%`;
+    document.getElementById(`sejLblX-${type}-${idx}`).textContent = `${x}%`;
+    document.getElementById(`sejLblY-${type}-${idx}`).textContent = `${y}%`;
+  }
+
+  function saveSejarahCustomPos(type, idx) {
+    const x = document.getElementById(`sejX-${type}-${idx}`).value;
+    const y = document.getElementById(`sejY-${type}-${idx}`).value;
+    const targetArr = type === 'strip' ? config.sejarahStripPhotos : config.sejarahModalPhotos;
+    const item = normalizePhotoEntry(targetArr[idx]);
+    item.pos = `${x}% ${y}%`;
+    targetArr[idx] = item;
+    saveConfig('Tata letak custom foto sejarah disimpan!');
+  }
+
+  function updateSejarahPhotoPos(type, idx, posVal) {
+    if (posVal === 'custom') return;
+    const targetArr = type === 'strip' ? config.sejarahStripPhotos : config.sejarahModalPhotos;
+    const item = normalizePhotoEntry(targetArr[idx]);
+    item.pos = posVal;
+    targetArr[idx] = item;
+    saveConfig('Tata letak foto sejarah diperbarui!');
+  }
+
+  async function uploadSejarahPhotos(event, type) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const targetArr = type === 'strip' ? config.sejarahStripPhotos : config.sejarahModalPhotos;
+    for (const file of files) {
+      const dataUrl = await compressImageFile(file, 900, false);
+      targetArr.push(dataUrl);
+    }
+    event.target.value = '';
+    saveConfig(type === 'strip' ? 'Foto atas Sejarah berhasil ditambahkan!' : 'Foto Lihat Sejarah Kami berhasil ditambahkan!');
+  }
+
+  function addSejarahPhotoUrl(type) {
+    const input = document.getElementById(type === 'strip' ? 'sejarahStripUrlInput' : 'sejarahModalUrlInput');
+    const url = input.value.trim();
+    if (!url) return alert('Masukkan URL foto terlebih dahulu.');
+    const targetArr = type === 'strip' ? config.sejarahStripPhotos : config.sejarahModalPhotos;
+    targetArr.push(url);
+    input.value = '';
+    saveConfig(type === 'strip' ? 'URL foto atas Sejarah ditambahkan!' : 'URL foto Lihat Sejarah Kami ditambahkan!');
+  }
+
+  function deleteSejarahPhoto(type, idx) {
+    const targetArr = type === 'strip' ? config.sejarahStripPhotos : config.sejarahModalPhotos;
+    if (targetArr.length <= 1) {
+      return alert('Minimal harus ada 1 foto agar animasi tetap berjalan.');
+    }
+    targetArr.splice(idx, 1);
+    saveConfig('Foto sejarah berhasil dihapus!');
+  }
+
+  function resetSejarahPhotos(type) {
+    if (type === 'strip') {
+      config.sejarahStripPhotos = structuredClone(defaultConfig.sejarahStripPhotos);
+    } else {
+      config.sejarahModalPhotos = structuredClone(defaultConfig.sejarahModalPhotos);
+    }
+    saveConfig('Foto sejarah dikembalikan ke bawaan!');
+  }
+
+  // ---------- DEDICATED FOTO KELILING LINGKARAN AKSI SPECTA ----------
+  function populateOrbitCardSelector() {
+    const sel = document.getElementById('orbitCardSelector');
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = '';
+    (config.gallery || []).forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `#${idx + 1} — ${item.judul}`;
+      sel.appendChild(opt);
+    });
+    if (prevVal !== '' && config.gallery[prevVal]) {
+      sel.value = prevVal;
+    }
+  }
+
+  function renderDedicatedOrbitManager() {
+    const sel = document.getElementById('orbitCardSelector');
+    const grid = document.getElementById('dedicatedOrbitGrid');
+    if (!sel || !grid) return;
+    grid.innerHTML = '';
+    const idx = parseInt(sel.value, 10);
+    const item = config.gallery[idx];
+    if (!item) {
+      grid.innerHTML = '<div class="col-12"><small class="text-muted">Belum ada kartu Aksi SPECTA.</small></div>';
+      return;
+    }
+    if (!Array.isArray(item.subPhotos)) item.subPhotos = [];
+    if (item.subPhotos.length === 0) {
+      grid.innerHTML = '<div class="col-12"><small class="text-muted">Belum ada foto keliling untuk kartu ini. Upload atau tambah URL di atas.</small></div>';
+      return;
+    }
+    item.subPhotos.forEach((rawEntry, sIdx) => {
+      const entry = normalizePhotoEntry(rawEntry);
+      const { x, y } = parsePosXY(entry.pos);
+      const col = document.createElement('div');
+      col.className = 'col-6 col-sm-4 col-md-3 mb-3';
+      col.innerHTML = `
+        <div class="border rounded p-2 bg-light h-100" style="border-color: rgba(10,10,10,0.2) !important;">
+          <div class="position-relative border rounded overflow-hidden mb-2" style="aspect-ratio:4/3;border:2px solid #0A0A0A !important;background:#111;">
+            <img id="orbit-${idx}-${sIdx}" src="${entry.src}" alt="Orbit ${sIdx + 1}" style="width:100%;height:100%;object-fit:cover;object-position:${entry.pos};" onerror="this.src='https://placehold.co/400x300/0A0A0A/15B830?text=ORBIT'" />
+            <button type="button" onclick="deleteDedicatedOrbitPhoto(${idx}, ${sIdx})" title="Hapus" style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(220,38,38,0.92);color:#fff;font-size:13px;line-height:1;cursor:pointer;">&times;</button>
+          </div>
+          <select class="form-control form-control-sm mb-2" onchange="updateDedicatedOrbitPos(${idx}, ${sIdx}, this.value)" title="Preset Posisi">
+            <option value="50% 50%" ${entry.pos === '50% 50%' ? 'selected' : ''}>Tengah</option>
+            <option value="50% 0%" ${entry.pos === '50% 0%' ? 'selected' : ''}>Atas</option>
+            <option value="50% 100%" ${entry.pos === '50% 100%' ? 'selected' : ''}>Bawah</option>
+            <option value="0% 50%" ${entry.pos === '0% 50%' ? 'selected' : ''}>Kiri</option>
+            <option value="100% 50%" ${entry.pos === '100% 50%' ? 'selected' : ''}>Kanan</option>
+            <option value="custom" ${!['50% 50%','50% 0%','50% 100%','0% 50%','100% 50%'].includes(entry.pos) ? 'selected' : ''}>Custom (${x}%, ${y}%)</option>
+          </select>
+          <div class="px-1">
+            <div class="d-flex justify-content-between"><small class="text-muted">Kiri–Kanan</small><small id="orbLblX-${idx}-${sIdx}" class="font-weight-bold">${x}%</small></div>
+            <input type="range" id="orbX-${idx}-${sIdx}" min="0" max="100" value="${x}" class="custom-range mb-1"
+              oninput="previewDedicatedOrbitCustomPos(${idx}, ${sIdx})" onchange="saveDedicatedOrbitCustomPos(${idx}, ${sIdx})" />
+            <div class="d-flex justify-content-between"><small class="text-muted">Atas–Bawah</small><small id="orbLblY-${idx}-${sIdx}" class="font-weight-bold">${y}%</small></div>
+            <input type="range" id="orbY-${idx}-${sIdx}" min="0" max="100" value="${y}" class="custom-range"
+              oninput="previewDedicatedOrbitCustomPos(${idx}, ${sIdx})" onchange="saveDedicatedOrbitCustomPos(${idx}, ${sIdx})" />
+          </div>
+        </div>
+      `;
+      grid.appendChild(col);
+    });
+  }
+
+  function previewDedicatedOrbitCustomPos(cardIdx, subIdx) {
+    const x = document.getElementById(`orbX-${cardIdx}-${subIdx}`).value;
+    const y = document.getElementById(`orbY-${cardIdx}-${subIdx}`).value;
+    const imgEl = document.getElementById(`orbit-${cardIdx}-${subIdx}`);
+    if (imgEl) imgEl.style.objectPosition = `${x}% ${y}%`;
+    document.getElementById(`orbLblX-${cardIdx}-${subIdx}`).textContent = `${x}%`;
+    document.getElementById(`orbLblY-${cardIdx}-${subIdx}`).textContent = `${y}%`;
+  }
+
+  function saveDedicatedOrbitCustomPos(cardIdx, subIdx) {
+    const x = document.getElementById(`orbX-${cardIdx}-${subIdx}`).value;
+    const y = document.getElementById(`orbY-${cardIdx}-${subIdx}`).value;
+    const item = config.gallery[cardIdx];
+    if (!item || !Array.isArray(item.subPhotos)) return;
+    const entry = normalizePhotoEntry(item.subPhotos[subIdx]);
+    entry.pos = `${x}% ${y}%`;
+    item.subPhotos[subIdx] = entry;
+    saveConfig('Tata letak custom foto keliling aksi disimpan!');
+  }
+
+  function updateDedicatedOrbitPos(cardIdx, subIdx, posVal) {
+    if (posVal === 'custom') return;
+    const item = config.gallery[cardIdx];
+    if (!item || !Array.isArray(item.subPhotos)) return;
+    const entry = normalizePhotoEntry(item.subPhotos[subIdx]);
+    entry.pos = posVal;
+    item.subPhotos[subIdx] = entry;
+    saveConfig('Tata letak foto keliling aksi diperbarui!');
+  }
+
+  async function uploadDedicatedOrbitPhotos(event) {
+    const sel = document.getElementById('orbitCardSelector');
+    const idx = parseInt(sel.value, 10);
+    const item = config.gallery[idx];
+    if (!item) return;
+    if (!Array.isArray(item.subPhotos)) item.subPhotos = [];
+    const files = Array.from(event.target.files || []);
+    for (const file of files) {
+      const dataUrl = await compressImageFile(file, 650, false);
+      item.subPhotos.push(dataUrl);
+    }
+    event.target.value = '';
+    saveConfig('Foto keliling lingkaran berhasil ditambahkan!');
+  }
+
+  function addDedicatedOrbitUrl() {
+    const sel = document.getElementById('orbitCardSelector');
+    const input = document.getElementById('dedicatedOrbitUrlInput');
+    const idx = parseInt(sel.value, 10);
+    const item = config.gallery[idx];
+    const url = input.value.trim();
+    if (!item || !url) return alert('Masukkan URL foto terlebih dahulu.');
+    if (!Array.isArray(item.subPhotos)) item.subPhotos = [];
+    item.subPhotos.push(url);
+    input.value = '';
+    saveConfig('URL foto keliling lingkaran ditambahkan!');
+  }
+
+  function deleteDedicatedOrbitPhoto(cardIdx, subIdx) {
+    const item = config.gallery[cardIdx];
+    if (!item || !Array.isArray(item.subPhotos)) return;
+    item.subPhotos.splice(subIdx, 1);
+    saveConfig('Foto keliling lingkaran dihapus!');
+  }
+
+  // ---------- GALLERY CRUD HANDLERS ----------
+  function renderAdminGallery() {
+    const container = document.getElementById('adminGalleryList');
+    container.innerHTML = '';
+
+    if (config.gallery.length === 0) {
+      container.innerHTML = `<div class="col-12"><div class="alert alert-warning">Belum ada foto galeri. Klik tombol "Tambah Foto Kegiatan" di atas.</div></div>`;
+      return;
+    }
+
+    config.gallery.forEach((item, idx) => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-xl-4 mb-4';
+      col.innerHTML = `
+        <div class="card h-100 mb-0">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="photo-preview-box mb-3">
+                <img src="${item.img}" alt="${item.judul}" onerror="this.src='https://placehold.co/800x600/0A0A0A/15B830?text=SPECTA'" />
+              </div>
+              <span class="badge badge-success px-2 py-1 mb-1">${item.kategori}</span>
+              <span class="badge badge-dark text-warning px-2 py-1 mb-1 ml-1">${Array.isArray(item.subPhotos) ? item.subPhotos.length : 0} Foto Keliling</span>
+              <h5 class="font-weight-bold text-dark mt-1">${item.judul}</h5>
+              <p class="text-muted small mb-3">${item.caption}</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <div>
+                <button class="btn btn-sm btn-specta-yellow mr-1" onclick="openGalleryModal(${idx})">
+                  <i class="fas fa-edit mr-1"></i> Edit & Foto Keliling
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteGalleryItem(${idx})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <span class="text-muted small font-weight-bold">#${idx + 1}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  let currentEditingSubPhotos = [];
+
+  function renderSubPhotosPreview() {
+    const wrap = document.getElementById('galSubPhotosPreview');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    if (currentEditingSubPhotos.length === 0) {
+      wrap.innerHTML = '<small class="text-muted">Belum ada foto kecil. Upload atau tambahkan URL di atas.</small>';
+      return;
+    }
+    currentEditingSubPhotos.forEach((rawEntry, i) => {
+      const entry = normalizePhotoEntry(rawEntry);
+      const box = document.createElement('div');
+      box.className = 'position-relative border rounded overflow-hidden';
+      box.style.cssText = 'width: 82px; height: 64px; border: 2px solid #0A0A0A !important;';
+      box.innerHTML = `
+        <img src="${entry.src}" alt="Sub ${i + 1}" style="width:100%;height:100%;object-fit:cover;object-position:${entry.pos};" />
+        <button type="button" onclick="removeSubPhoto(${i})" title="Hapus" style="position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(220,38,38,0.92);color:#fff;font-size:11px;line-height:1;cursor:pointer;">&times;</button>
+      `;
+      wrap.appendChild(box);
+    });
+  }
+
+  function removeSubPhoto(idx) {
+    currentEditingSubPhotos.splice(idx, 1);
+    renderSubPhotosPreview();
+  }
+
+  function addSubPhotoFromUrl() {
+    const input = document.getElementById('galSubUrlInput');
+    const url = input.value.trim();
+    if (!url) return;
+    currentEditingSubPhotos.push(url);
+    input.value = '';
+    renderSubPhotosPreview();
+  }
+
+  document.getElementById('galSubFileInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      const dataUrl = await compressImageFile(file, 650, false);
+      currentEditingSubPhotos.push(dataUrl);
+    }
+    renderSubPhotosPreview();
+    e.target.value = '';
+  });
+
+  function updateGalPosPreview() {
+    const x = document.getElementById('galPosX').value;
+    const y = document.getElementById('galPosY').value;
+    document.getElementById('galPreviewImg').style.objectPosition = `${x}% ${y}%`;
+    document.getElementById('galPosLabel').textContent = `${x}% , ${y}%`;
+  }
+
+  function openGalleryModal(index = -1) {
+    document.getElementById('galIndex').value = index;
+    if (index >= 0 && config.gallery[index]) {
+      const item = config.gallery[index];
+      const { x, y } = parsePosXY(item.pos || '50% 50%');
+      document.getElementById('galleryModalTitle').textContent = 'Edit Foto Kegiatan';
+      document.getElementById('galImgUrl').value = item.img;
+      document.getElementById('galPreviewImg').src = item.img;
+      document.getElementById('galPosX').value = x;
+      document.getElementById('galPosY').value = y;
+      updateGalPosPreview();
+      document.getElementById('galKategori').value = item.kategori;
+      document.getElementById('galJudul').value = item.judul;
+      document.getElementById('galCaption').value = item.caption;
+      currentEditingSubPhotos = Array.isArray(item.subPhotos) ? [...item.subPhotos] : [];
+    } else {
+      document.getElementById('galleryModalTitle').textContent = 'Tambah Foto Kegiatan Baru';
+      document.getElementById('galleryForm').reset();
+      document.getElementById('galIndex').value = -1;
+      document.getElementById('galPreviewImg').src = 'https://placehold.co/800x600/0A0A0A/15B830?text=PREVIEW+FOTO';
+      document.getElementById('galPosX').value = 50;
+      document.getElementById('galPosY').value = 50;
+      updateGalPosPreview();
+      currentEditingSubPhotos = [];
+    }
+    renderSubPhotosPreview();
+    $('#galleryModal').modal('show');
+  }
+
+  document.getElementById('galFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 1000, false);
+    document.getElementById('galImgUrl').value = dataUrl;
+    document.getElementById('galPreviewImg').src = dataUrl;
+    e.target.value = '';
+  });
+
+  function saveGalleryItem(e) {
+    e.preventDefault();
+    const idx = parseInt(document.getElementById('galIndex').value, 10);
+    const newItem = {
+      img: document.getElementById('galImgUrl').value.trim(),
+      pos: `${document.getElementById('galPosX').value}% ${document.getElementById('galPosY').value}%`,
+      kategori: document.getElementById('galKategori').value.trim(),
+      judul: document.getElementById('galJudul').value.trim(),
+      caption: document.getElementById('galCaption').value.trim(),
+      fallback: 'https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA',
+      subPhotos: [...currentEditingSubPhotos]
+    };
+
+    if (idx >= 0) {
+      config.gallery[idx] = newItem;
+      saveConfig('Item galeri berhasil diperbarui!');
+    } else {
+      config.gallery.push(newItem);
+      saveConfig('Foto kegiatan baru ditambahkan ke galeri!');
+    }
+    $('#galleryModal').modal('hide');
+  }
+
+  function deleteGalleryItem(idx) {
+    if (!confirm('Hapus foto kegiatan ini dari galeri?')) return;
+    config.gallery.splice(idx, 1);
+    saveConfig('Item galeri dihapus!');
+  }
+
+  // ---------- SOCIAL MEDIA / HUBUNGI KAMI CRUD ----------
+  const faIconMap = {
+    'instagram': 'fab fa-instagram',
+    'message-circle': 'fab fa-whatsapp',
+    'music-2': 'fab fa-tiktok',
+    'mail': 'fas fa-envelope',
+    'youtube': 'fab fa-youtube',
+    'facebook': 'fab fa-facebook',
+    'phone': 'fas fa-phone',
+    'send': 'fab fa-telegram',
+    'globe': 'fas fa-globe'
+  };
+
+  function getAdminSocialBg(color) {
+    const map = {
+      green: 'background:#15B830;color:#0A0A0A;',
+      yellow: 'background:#FCD116;color:#0A0A0A;',
+      black: 'background:#0A0A0A;color:#FCD116;',
+      red: 'background:#DC2626;color:#FFFFFF;'
+    };
+    return map[color] || map.green;
+  }
+
+  function renderAdminSocials() {
+    const container = document.getElementById('adminSocialsList');
+    const btnAdd = document.getElementById('btnAddSocial');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const count = (config.socials || []).length;
+    if (btnAdd) {
+      btnAdd.disabled = count >= 4;
+      btnAdd.innerHTML = count >= 4
+        ? '<i class="fas fa-check mr-1"></i> Maksimal 4 Sosmed'
+        : `<i class="fas fa-plus mr-1"></i> Tambah Sosmed (${count}/4)`;
+    }
+
+    if (!config.socials || config.socials.length === 0) {
+      container.innerHTML = `<div class="col-12"><div class="alert alert-warning">Belum ada sosmed. Klik tombol "Tambah Sosmed" di atas.</div></div>`;
+      return;
+    }
+
+    config.socials.forEach((item, idx) => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-xl-4 mb-4';
+      const iconHtml = item.customLogo
+        ? `<img src="${item.customLogo}" alt="${item.label}" style="width:36px;height:36px;object-fit:contain;" />`
+        : `<i class="${faIconMap[item.icon] || 'fas fa-globe'} fa-lg"></i>`;
+
+      col.innerHTML = `
+        <div class="card h-100 mb-0">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center mb-3">
+                <div class="d-flex align-items-center justify-content-center mr-3" style="width:56px;height:56px;">
+                  ${iconHtml}
+                </div>
+                <div>
+                  <span class="badge badge-dark text-warning">${item.shortName}</span>
+                  <h5 class="font-weight-bold text-dark mb-0 mt-1">${item.label}</h5>
+                </div>
+              </div>
+              <p class="font-weight-bold text-success mb-1 small">${item.value}</p>
+              <p class="text-muted small mb-3">${item.desc}</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <div>
+                <button class="btn btn-sm btn-specta-yellow mr-1" onclick="openSocialModal(${idx})">
+                  <i class="fas fa-edit mr-1"></i> Edit Logo & Isi
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteSocialItem(${idx})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <span class="text-muted small font-weight-bold">#${idx + 1}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  function updateSocialPreview() {
+    const customUrl = document.getElementById('socCustomLogoUrl').value.trim();
+    const imgEl = document.getElementById('socLogoPreview');
+    const iconWrap = document.getElementById('socIconPreviewWrap');
+
+    if (customUrl) {
+      imgEl.src = customUrl;
+      imgEl.classList.remove('d-none');
+      iconWrap.classList.add('d-none');
+    } else {
+      imgEl.classList.add('d-none');
+      iconWrap.classList.remove('d-none');
+    }
+  }
+
+  function clearSocialCustomLogo() {
+    document.getElementById('socCustomLogoUrl').value = '';
+    updateSocialPreview();
+  }
+
+  document.getElementById('socFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 256, true);
+    document.getElementById('socCustomLogoUrl').value = dataUrl;
+    updateSocialPreview();
+    e.target.value = '';
+  });
+
+  function openSocialModal(index = -1) {
+    if (index < 0 && (config.socials || []).length >= 4) {
+      alert('Maksimal 4 sosmed di bagian Hubungi Kami (posisi 2 atas, 2 bawah). Edit atau hapus salah satu terlebih dahulu.');
+      return;
+    }
+    document.getElementById('socIndex').value = index;
+    if (index >= 0 && config.socials[index]) {
+      const item = config.socials[index];
+      document.getElementById('socialModalTitle').textContent = `Edit Sosmed — ${item.label}`;
+      document.getElementById('socShortName').value = item.shortName || '';
+      document.getElementById('socLabel').value = item.label || '';
+      document.getElementById('socValue').value = item.value || '';
+      document.getElementById('socUrl').value = item.url || '';
+      document.getElementById('socLinkText').value = item.linkText || 'Kunjungi';
+      document.getElementById('socDesc').value = item.desc || '';
+      document.getElementById('socCustomLogoUrl').value = item.customLogo || '';
+    } else {
+      document.getElementById('socialModalTitle').textContent = 'Tambah Sosmed Baru';
+      document.getElementById('socialForm').reset();
+      document.getElementById('socIndex').value = -1;
+      document.getElementById('socCustomLogoUrl').value = '';
+    }
+    updateSocialPreview();
+    $('#socialModal').modal('show');
+  }
+
+  function saveSocialItem(e) {
+    e.preventDefault();
+    const idx = parseInt(document.getElementById('socIndex').value, 10);
+    const existingIcon = idx >= 0 && config.socials[idx] ? (config.socials[idx].icon || 'globe') : 'globe';
+    const newItem = {
+      id: 'soc-' + Date.now(),
+      shortName: document.getElementById('socShortName').value.trim(),
+      label: document.getElementById('socLabel').value.trim(),
+      value: document.getElementById('socValue').value.trim(),
+      url: document.getElementById('socUrl').value.trim(),
+      linkText: document.getElementById('socLinkText').value.trim(),
+      desc: document.getElementById('socDesc').value.trim(),
+      icon: existingIcon,
+      customLogo: document.getElementById('socCustomLogoUrl').value.trim()
+    };
+
+    if (idx >= 0) {
+      config.socials[idx] = newItem;
+      saveConfig('Sosmed berhasil diperbarui & langsung tampil di web!');
+    } else {
+      config.socials.push(newItem);
+      saveConfig('Sosmed baru berhasil ditambahkan!');
+    }
+    $('#socialModal').modal('hide');
+  }
+
+  function deleteSocialItem(idx) {
+    if (!confirm('Hapus sosmed ini dari bagian Hubungi Kami?')) return;
+    config.socials.splice(idx, 1);
+    saveConfig('Sosmed berhasil dihapus!');
+  }
+
+  // ---------- BACKUP & RESET ----------
+  function exportConfigJson() {
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'specta-cms-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showAdminToast('File backup JSON berhasil diunduh!');
+  }
+
+  function importConfigJson(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        config = {
+          logo: parsed.logo || defaultConfig.logo,
+          images: { ...defaultConfig.images, ...(parsed.images || {}) },
+          imagePositions: { ...defaultConfig.imagePositions, ...(parsed.imagePositions || {}) },
+          sejarahStripPhotos: Array.isArray(parsed.sejarahStripPhotos) ? parsed.sejarahStripPhotos : structuredClone(defaultConfig.sejarahStripPhotos),
+          sejarahModalPhotos: Array.isArray(parsed.sejarahModalPhotos) ? parsed.sejarahModalPhotos : structuredClone(defaultConfig.sejarahModalPhotos),
+          contact: { ...defaultConfig.contact, ...(parsed.contact || {}) },
+          socials: Array.isArray(parsed.socials) ? parsed.socials : structuredClone(defaultConfig.socials),
+          gallery: Array.isArray(parsed.gallery) ? parsed.gallery : structuredClone(defaultConfig.gallery)
+        };
+        saveConfig('Backup JSON berhasil diimpor!');
+      } catch (err) {
+        alert('Format file JSON tidak valid.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function resetAllConfig() {
+    if (!confirm('Yakin ingin mengembalikan semua logo, foto, galeri, dan kontak ke pengaturan awal?')) return;
+    localStorage.removeItem(CMS_STORAGE_KEY);
+    config = structuredClone(defaultConfig);
+    refreshAllUI();
+    showAdminToast('Semua pengaturan berhasil direset ke bawaan!');
+  }
+
+  // Init
+  refreshAllUI();
+</script>
+</body>
+</html>

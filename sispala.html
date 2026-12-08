@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPECTA — Sispala SMA Negeri 6 Pontianak Timur</title>
+  <link id="siteFavicon" rel="icon" type="image/webp" href="images/logo sispala.webp" />
+
+  <!-- Google Fonts: Archivo Black & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#15B830',
+            brandGreenDark: '#0E9624',
+            brandYellow: '#FCD116',
+            brandYellowDark: '#E5BC0A',
+            brandRed: '#DC2626',
+            brandRedDark: '#B91C1C',
+            softBg: '#F4FAF5',
+            inkBlack: '#0A0A0A',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Archivo Black"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS & Animations -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-softBg text-inkBlack font-sans antialiased overflow-x-hidden selection:bg-brandYellow selection:text-inkBlack">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress"></div>
+
+  <!-- ==================== 1. NAVBAR MINIMALIS (STICKY) ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-brandGreen border-b border-inkBlack/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-24">
+
+        <!-- KIRI: LOGO SPECTA (Tanpa Background Putih & Diperbesar) -->
+        <a href="#beranda" class="flex items-center gap-3.5 group">
+          <div class="logo-badge h-16 w-16 sm:h-[72px] sm:w-[72px] flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              data-cms-logo
+              src="images/logo sispala.webp"
+              alt="Logo SPECTA SMAN 6 Pontianak Timur"
+              class="h-full w-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-display text-lg tracking-tighter text-inkBlack">SP</span>
+          </div>
+          <div class="leading-none">
+            <span class="font-display text-2xl tracking-tight text-inkBlack block">SPECTA</span>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-inkBlack/80">SMAN 6 Pontianak Timur</span>
+          </div>
+        </a>
+
+        <!-- TENGAH: NAVIGASI DESKTOP -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-inkBlack">
+          <a href="#sejarah" class="hover:underline decoration-2 underline-offset-4 transition">Sejarah</a>
+          <a href="#mekanisme" class="hover:underline decoration-2 underline-offset-4 transition">Mekanisme</a>
+          <a href="#kegiatan" class="hover:underline decoration-2 underline-offset-4 transition">Kegiatan</a>
+          <a href="#kontak" class="hover:underline decoration-2 underline-offset-4 transition">Hubungi Kami</a>
+        </nav>
+
+        <!-- KANAN: TOMBOL CTA & HAMBURGER MOBILE -->
+        <div class="flex items-center gap-2.5">
+          <a href="admin.html" title="Buka Panel AdminLTE" class="hidden lg:inline-flex items-center gap-1.5 bg-white/90 hover:bg-brandYellow text-inkBlack border border-inkBlack font-bold text-xs px-4 py-2.5 rounded-full transition">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Admin</span>
+          </a>
+          <a href="#kontak" class="btn-arrow-slide hidden sm:inline-flex items-center gap-2 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-6 py-2.5 rounded-full transition">
+            <span>Hubungi Kami</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-full border border-inkBlack text-inkBlack hover:bg-inkBlack hover:text-brandYellow transition">
+            <i id="menuIconOpen" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="menuIconClose" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU MOBILE DRAWER -->
+    <div id="mobileMenu" class="hidden md:hidden bg-brandGreen border-t border-inkBlack/20 px-4 pt-3 pb-6 space-y-2">
+      <a href="#sejarah" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Sejarah</a>
+      <a href="#mekanisme" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Mekanisme Organisasi</a>
+      <a href="#kegiatan" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Aksi SPECTA</a>
+      <a href="admin.html" class="mobile-link flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        <span>Admin Panel (AdminLTE)</span>
+      </a>
+      <a href="#kontak" class="mobile-link block text-center mt-3 bg-inkBlack text-brandYellow font-bold py-3.5 rounded-full">Hubungi Kami & Sosmed</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (LATAR HIJAU LOGO #15B830) ==================== -->
+  <section id="beranda" class="bg-brandGreen pt-6 pb-12 sm:pb-16 border-b border-inkBlack/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Grid 3 Foto Horizontal Sejajar (Klik untuk Zoom dari Posisi Foto ke Tengah) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
+          <img
+            data-cms-img="hero1"
+            src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80"
+            alt="Penjelajahan Alam Bebas SPECTA"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            onerror="this.src='https://placehold.co/800x600/0A0A0A/15B830?text=JELAJAH+ALAM+SPECTA'"
+          />
+        </div>
+        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
+          <img
+            data-cms-img="hero2"
+            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80"
+            alt="Camp & Kebersamaan di Alam Terbuka"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            onerror="this.src='https://placehold.co/800x600/0A0A0A/FCD116?text=CAMP+PENGUKUHAN'"
+          />
+        </div>
+        <div onclick="openHeroFlipZoom(this)" class="animate-hero-card hero-photo-card aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shadow-[4px_4px_0_#0A0A0A]">
+          <img
+            data-cms-img="hero3"
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+            alt="Ekspedisi & Konservasi Alam"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            onerror="this.src='https://placehold.co/800x600/0A0A0A/DC2626?text=EKSPEDISI+SPECTA'"
+          />
+        </div>
+      </div>
+
+      <!-- Judul Raksasa Full-Width Ultra-Bold (SVG Radial Spotlight — 100% Mulus S-P-E-C-T-A) -->
+      <div class="mt-6 sm:mt-8 text-center">
+        <h1 class="sr-only">SPECTA</h1>
+        <svg id="spectaSvg" viewBox="0 0 1100 225" class="animate-wordmark w-full max-w-6xl mx-auto h-auto select-none cursor-default overflow-visible" role="img" aria-label="SPECTA">
+          <defs>
+            <radialGradient id="spectaSpotlightGrad" gradientUnits="userSpaceOnUse" cx="-999" cy="-999" r="190">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="38%" stop-color="#FFFFFF" />
+              <stop offset="68%" stop-color="#D1D5DB" />
+              <stop offset="100%" stop-color="#0A0A0A" />
+            </radialGradient>
+          </defs>
+          <text
+            id="spectaSvgText"
+            x="550"
+            y="196"
+            text-anchor="middle"
+            fill="#0A0A0A"
+            font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif"
+            font-size="245"
+            font-weight="900"
+            letter-spacing="-6"
+          >SPECTA</text>
+        </svg>
+        <div class="mt-4 sm:mt-6 pt-4 border-t border-inkBlack/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-inkBlack">
+          <span>SISWA PENCINTA ALAM • SMA NEGERI 6 PONTIANAK TIMUR</span>
+          <span>KALIMANTAN BARAT — SALAM LESTARI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MARQUEE TICKER STRIP ==================== -->
+  <div class="bg-inkBlack text-brandYellow py-3.5 border-b border-inkBlack marquee-wrapper select-none">
+    <div class="marquee-track text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em]">
+      <span>SALAM LESTARI</span>
+      <span class="w-2 h-2 rounded-full bg-brandGreen inline-block"></span>
+      <span class="text-white">SISWA PECINTA ALAM KHATULISTIWA</span>
+      <span class="w-2 h-2 rounded-full bg-brandRed inline-block"></span>
+      <span>SMAN 6 PONTIANAK TIMUR</span>
+      <span class="w-2 h-2 rounded-full bg-brandGreen inline-block"></span>
+      <span class="text-white">TANGGUH • PEDULI • SOLIDARITAS</span>
+      <span class="w-2 h-2 rounded-full bg-brandRed inline-block"></span>
+      <!-- Duplicate for seamless loop -->
+      <span>SALAM LESTARI</span>
+      <span class="w-2 h-2 rounded-full bg-brandGreen inline-block"></span>
+      <span class="text-white">SISWA PECINTA ALAM KHATULISTIWA</span>
+      <span class="w-2 h-2 rounded-full bg-brandRed inline-block"></span>
+      <span>SMAN 6 PONTIANAK TIMUR</span>
+      <span class="w-2 h-2 rounded-full bg-brandGreen inline-block"></span>
+      <span class="text-white">TANGGUH • PEDULI • SOLIDARITAS</span>
+      <span class="w-2 h-2 rounded-full bg-brandRed inline-block"></span>
+    </div>
+  </div>
+
+  <!-- ==================== 3. BAGIAN "SEJARAH" (LATAR PUTIH LEMBUT) ==================== -->
+  <section id="sejarah" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Deretan Foto Animasi Kanan ke Kiri (Custom di AdminLTE) -->
+      <div class="sejarah-strip-viewport reveal">
+        <div id="sejarahTopStrip" class="sejarah-strip-track">
+          <!-- Dirender melalui JavaScript -->
+        </div>
+      </div>
+
+      <!-- Judul Besar + Deskripsi Sejarah & Tombol Pil Kuning Matahari Kanan -->
+      <div class="mt-10 sm:mt-12 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack mb-4">
+          Berdiri Sejak 15 Februari 2010
+        </span>
+        <h2 class="font-display text-4xl sm:text-6xl text-inkBlack tracking-tight">
+          Sejarah
+        </h2>
+        <div class="mt-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <p class="max-w-2xl text-base sm:text-xl text-inkBlack/85 leading-relaxed font-medium">
+            Sispala Specta (Siswa Pecinta Alam Khatulistiwa) merupakan organisasi ekstrakurikuler kepecintaalaman di <strong>SMA Negeri 6 Pontianak</strong> yang resmi berdiri pada <strong>15 Februari 2010</strong>.
+          </p>
+          <button type="button" onclick="openSejarahModal()" class="btn-arrow-slide inline-flex items-center justify-center gap-2 bg-brandYellow hover:bg-brandYellowDark text-inkBlack border-2 border-inkBlack font-bold text-sm sm:text-base px-8 py-4 rounded-full transition shrink-0 shadow-[3px_3px_0_#0A0A0A] hover:shadow-[5px_5px_0_#0A0A0A] cursor-pointer">
+            <span>Lihat sejarah kami</span>
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. MEKANISME ORGANISASI (TAHAP 1, 2, 3) ==================== -->
+  <section id="mekanisme" class="bg-white py-16 sm:py-24 border-b border-inkBlack/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header Editorial -->
+      <div class="reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-brandYellow border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack mb-4">
+          Alur Resmi Organisasi
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
+          Mekanisme Organisasi
+        </h2>
+      </div>
+
+      <!-- 3 Kartu Kolom Editorial -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+
+        <!-- TAHAP 1 -->
+        <div class="reveal delay-100 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+              TAHAP 1
+            </div>
+            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
+              LATIHAN SEBELUM PENGUKUHAN
+            </h3>
+            <p class="mt-3 text-sm text-inkBlack/80 leading-relaxed">
+              Pembekalan materi dasar kepecintaalaman serta pemantapan fisik dan mental di lingkungan SMA Negeri 6 Pontianak Timur sebagai syarat menuju pelantikan.
+            </p>
+            <ul class="mt-6 pt-6 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                <span>Latihan Fisik, Mental & Kedisiplinan</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                <span>Navigasi Darat (Peta & Kompas)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                <span>P3K Lapangan & Teknik Survival</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                <span>Pengenalan Kode Etik Pencinta Alam</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+            Wajib Calon Anggota
+          </div>
+        </div>
+
+        <!-- TAHAP 2 (Sorotan Hijau Logo) -->
+        <div class="reveal delay-200 card-interactive bg-brandGreen border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkBlack text-brandYellow text-xs font-extrabold uppercase tracking-wider">
+              TAHAP 2
+            </div>
+            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
+              PENGUKUHAN
+            </h3>
+            <p class="mt-3 text-sm text-inkBlack/85 leading-relaxed font-medium">
+              Pelantikan resmi di alam terbuka sebagai momen sakral pengesahan keanggotaan penuh dalam keluarga besar SPECTA SMA Negeri 6 Pontianak Timur.
+            </p>
+            <ul class="mt-6 pt-6 border-t border-inkBlack/20 space-y-2.5 text-sm font-bold text-inkBlack">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                <span>Aplikasi Langsung Materi di Alam Terbuka</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                <span>Manajemen Camp & Kerja Sama Regu</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                <span>Pengucapan Janji & Penyematan Atribut</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                <span>Resmi Menjadi Anggota Penuh SPECTA</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-inkBlack/20 text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+            Pelantikan Resmi Anggota
+          </div>
+        </div>
+
+        <!-- TAHAP 3 -->
+        <div class="reveal delay-300 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white border border-inkBlack text-xs font-extrabold uppercase tracking-wider">
+              TAHAP 3
+            </div>
+            <h3 class="font-display text-2xl text-inkBlack mt-5 leading-snug">
+              AKSI & EKSPEDISI
+            </h3>
+            <p class="mt-3 text-sm text-inkBlack/80 leading-relaxed">
+              Kegiatan lanjutan bagi anggota yang telah dikukuhkan untuk berkontribusi nyata bagi alam Kalimantan Barat dan masyarakat sekitar.
+            </p>
+            <ul class="mt-6 pt-6 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                <span>Jelajah Alam & Gunung Kalimantan Barat</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                <span>Konservasi & Penanaman Pohon</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                <span>Aksi Bersih Lingkungan & Sekolah</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                <span>Pengabdian Sosial & Kesiapsiagaan</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+            Program Anggota Resmi
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SPECTA DALAM AKSI & STATISTIK ==================== -->
+  <section id="kegiatan" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Statistik Editorial Besar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-14 border-b border-inkBlack/15">
+        <div class="reveal-scale delay-100 card-interactive bg-white border-2 border-inkBlack rounded-3xl p-7">
+          <p class="font-display text-5xl sm:text-6xl text-brandGreenDark" data-count-target="2" data-count-pad="true">02</p>
+          <p class="mt-2 font-bold text-base text-inkBlack">Tahap Pembinaan Resmi</p>
+          <p class="text-xs text-inkBlack/65 mt-1">Latihan Sebelum Pengukuhan & Pengukuhan Anggota</p>
+        </div>
+        <div class="reveal-scale delay-200 card-interactive bg-brandYellow border-2 border-inkBlack rounded-3xl p-7">
+          <p class="font-display text-5xl sm:text-6xl text-inkBlack" data-count-target="100" data-count-suffix="%" data-count-duration="2800">0%</p>
+          <p class="mt-2 font-bold text-base text-inkBlack">Solidaritas & Konservasi</p>
+          <p class="text-xs text-inkBlack/75 mt-1">Berpegang teguh pada Kode Etik Pencinta Alam</p>
+        </div>
+        <div class="reveal-scale delay-300 card-interactive bg-white border-2 border-inkBlack rounded-3xl p-7">
+          <p class="font-display text-5xl sm:text-6xl text-brandRed">SMAN 6</p>
+          <p class="mt-2 font-bold text-base text-inkBlack">Pontianak Timur</p>
+          <p class="text-xs text-inkBlack/65 mt-1">Basecamp resmi di Kalimantan Barat</p>
+        </div>
+      </div>
+
+      <!-- Judul Showcase Kegiatan -->
+      <div class="mt-14 flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+        <div>
+          <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
+            Aksi SPECTA
+          </h2>
+          <p class="mt-2 text-inkBlack/75 text-base">
+            Dokumentasi kegiatan unggulan kami. Klik salah satu kartu kegiatan untuk melihat detail & galeri foto kecil.
+          </p>
+        </div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-inkBlack/60">
+          Klik Kartu • Detail Aksi
+        </span>
+      </div>
+
+      <!-- Baris Horizontal Aksi SPECTA (Bertambah ke Kanan saat Aksi Baru Ditambahkan) -->
+      <div id="galeriGrid" class="flex flex-nowrap gap-6 mt-10 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
+        <!-- Dirender melalui JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. BANNER PENUH ==================== -->
+  <section class="relative py-28 sm:py-36 bg-inkBlack overflow-hidden">
+    <img
+      data-cms-img="banner"
+      src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80"
+      alt="Suasana Alam Terbuka SPECTA"
+      class="animate-ken-burns absolute inset-0 w-full h-full object-cover opacity-45"
+      onerror="this.style.display='none'"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-inkBlack/80 via-inkBlack/30 to-inkBlack/60"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-scale">
+      <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl text-white leading-tight">
+        Ingin tahu lebih lanjut tentang SPECTA?
+      </h2>
+      <p class="mt-4 text-white/85 text-base sm:text-lg max-w-xl mx-auto">
+        Tanyakan jadwal latihan rutin, kegiatan pengukuhan, atau peluang kolaborasi lingkungan bersama kami.
+      </p>
+      <div class="mt-8">
+        <a href="#kontak" class="btn-arrow-slide inline-flex items-center gap-2 bg-brandYellow hover:bg-brandYellowDark text-inkBlack font-extrabold text-sm sm:text-base px-8 py-4 rounded-full transition shadow-lg">
+          <span>Hubungi Kami Sekarang</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. HUBUNGI KAMI & MEDIA SOSIAL (LOGO SISPALA KIRI + LOGO SOSMED KANAN) ==================== -->
+  <section id="kontak" class="bg-white py-16 sm:py-24 border-b border-inkBlack/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- KIRI: LOGO SISPALA SPECTA (Animasi Keluar dari Kiri) -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div class="slide-from-left logo-badge w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
+            <img
+              data-cms-logo
+              src="images/logo sispala.webp"
+              alt="Logo Sispala SPECTA SMAN 6 Pontianak"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <span class="slide-from-left delay-100 mt-4 inline-block px-4 py-1.5 rounded-full bg-brandYellow border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack">
+            Info & Media Sosial
+          </span>
+          <h2 class="slide-from-left delay-200 font-display text-4xl sm:text-5xl text-inkBlack tracking-tight mt-3">
+            Hubungi Kami
+          </h2>
+          <p class="slide-from-left delay-300 mt-3 text-inkBlack/75 text-base max-w-md">
+            Klik salah satu logo media sosial di sebelah kanan untuk melihat keterangan dan terhubung langsung dengan <strong>SPECTA SMA Negeri 6 Pontianak</strong>.
+          </p>
+        </div>
+
+        <!-- KANAN: LOGO SOSMED (MAKSIMAL 4, POSISI 2 ATAS 2 BAWAH, UKURAN BESAR MENGISI AREA) + PANEL KETERANGAN -->
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-end">
+          <div id="contactLogosGrid" class="w-full max-w-lg grid grid-cols-2 gap-10 sm:gap-14 justify-items-center py-4">
+            <!-- Dirender melalui JavaScript (Maksimal 4: 2 Atas, 2 Bawah) -->
+          </div>
+
+          <!-- Panel Keterangan Animasi (Muncul saat Logo Ditekan) -->
+          <div id="contactDetailContainer" class="mt-8 hidden w-full max-w-xl">
+            <div id="contactDetailCard" class="contact-detail-animate bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-8 text-left shadow-[6px_6px_0_#0A0A0A]">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div id="cdIconWrap" class="w-14 h-14 flex items-center justify-center shrink-0 overflow-hidden">
+                    <i id="cdIcon" data-lucide="instagram" class="w-8 h-8"></i>
+                  </div>
+                  <div>
+                    <p id="cdLabel" class="text-xs font-extrabold uppercase tracking-widest text-inkBlack/60">Instagram</p>
+                    <h3 id="cdValue" class="font-display text-xl sm:text-2xl text-inkBlack break-all">@specta.sman6ptk</h3>
+                  </div>
+                </div>
+                <button type="button" onclick="closeContactDetail()" aria-label="Tutup" class="p-2 rounded-full hover:bg-inkBlack/10 text-inkBlack transition">
+                  <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <p id="cdDesc" class="mt-4 text-sm sm:text-base text-inkBlack/80 leading-relaxed"></p>
+              <div class="mt-6 pt-5 border-t border-inkBlack/15 flex flex-wrap items-center gap-3">
+                <a id="cdLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-arrow-slide inline-flex items-center gap-2 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-6 py-3 rounded-full transition">
+                  <span id="cdLinkText">Kunjungi</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button id="cdCopyBtn" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-brandYellow text-inkBlack border-2 border-inkBlack font-bold text-sm px-5 py-2.5 rounded-full transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Salin</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. MODERN EDITORIAL DARK FOOTER ==================== -->
+  <footer class="relative bg-inkBlack text-white overflow-hidden footer-grid-pattern">
+    <!-- Ambient Logo-Tinted Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full footer-glow-green"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full footer-glow-yellow"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+
+      <!-- Main 2-Column Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-start">
+
+        <!-- Kolom 1: Identitas Brand & Logo (7 Kolom) -->
+        <div class="lg:col-span-7 space-y-5">
+          <a href="#beranda" class="inline-flex items-center gap-3.5 group">
+            <div class="logo-badge h-16 w-16 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                data-cms-logo
+                src="images/logo sispala.webp"
+                alt="Logo SPECTA SMAN 6 Pontianak Timur"
+                class="h-full w-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden font-display text-base text-white">SP</span>
+            </div>
+            <div>
+              <p class="font-display text-2xl tracking-tight text-white leading-none">SPECTA</p>
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brandYellow mt-1">SMAN 6 Pontianak Timur</p>
+            </div>
+          </a>
+          <p class="text-sm text-white/65 leading-relaxed max-w-md">
+            Siswa Pecinta Alam Khatulistiwa SMA Negeri 6 Pontianak Timur. Wadah pembinaan karakter, petualangan alam bebas, dan aksi konservasi lingkungan.
+          </p>
+          <!-- Social Media Icon Pills -->
+          <div class="flex items-center gap-2.5 pt-1">
+            <a data-cms-href="instagramUrl" href="https://instagram.com/specta.sman6ptk" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandGreen hover:text-inkBlack text-white flex items-center justify-center transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a data-cms-href="tiktokUrl" href="https://tiktok.com/@specta.sman6ptk" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandYellow hover:text-inkBlack text-white flex items-center justify-center transition">
+              <i data-lucide="music-2" class="w-4 h-4"></i>
+            </a>
+            <a data-cms-href="whatsappUrl" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandGreen hover:text-inkBlack text-white flex items-center justify-center transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+            <a data-cms-href="emailUrl" href="mailto:specta.sman6ptk@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brandRed hover:text-white text-white flex items-center justify-center transition">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Basecamp & Kontak Ringkas (5 Kolom) -->
+        <div class="lg:col-span-5">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-brandYellow mb-4">Basecamp</h4>
+          <div class="space-y-3 text-sm text-white/70">
+            <p class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brandGreen shrink-0 mt-0.5"></i>
+              <span>Jl. Tani, Tanjung Hulu, Pontianak Timur, Kalimantan Barat</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-brandYellow shrink-0"></i>
+              <span data-cms-text="whatsapp">+62 812-3456-7890</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-brandRed shrink-0"></i>
+              <span data-cms-text="email" class="break-all">specta.sman6ptk@gmail.com</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <span>&copy; 2026 <strong class="text-white">SPECTA</strong> — Sispala SMA Negeri 6 Pontianak Timur.</span>
+          <span class="hidden sm:inline text-white/25">|</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-white/80">
+            <span class="w-2 h-2 rounded-full bg-brandGreen"></span>
+            <span class="w-2 h-2 rounded-full bg-brandYellow"></span>
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Khatulistiwa</span>
+          </span>
+        </div>
+
+        <a href="#beranda" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-brandYellow hover:text-inkBlack text-white font-bold uppercase tracking-wider transition">
+          <span>Ke Atas</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== HERO FLIP ZOOM OVERLAY (TANPA CAPTION & PANAH, TANDA X PUTIH) ==================== -->
+  <div id="heroZoomOverlay" onclick="closeHeroFlipZoom()">
+    <button id="heroZoomClose" type="button" aria-label="Tutup Foto" onclick="event.stopPropagation(); closeHeroFlipZoom();">
+      <i data-lucide="x" class="w-6 h-6 text-white"></i>
+    </button>
+    <img id="heroZoomImg" src="" alt="Preview Foto Beranda" class="hidden" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ==================== AKSI SPECTA OVERLAY (FOTO ORBIT KIRI & PENJELASAN KANAN DIPISAH) ==================== -->
+  <div id="aksiOverlay" onclick="closeAksiDetail()">
+    <img id="aksiFlipImg" src="" alt="Preview Aksi SPECTA" class="hidden" />
+
+    <!-- Tombol Close Putih Global -->
+    <button type="button" onclick="event.stopPropagation(); closeAksiDetail();" aria-label="Tutup Detail Aksi" class="fixed top-5 right-5 z-[100] w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 border border-white/35 text-white flex items-center justify-center transition cursor-pointer">
+      <i data-lucide="x" class="w-5 h-5 text-white"></i>
+    </button>
+
+    <div id="aksiPanel">
+      <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- SISI KIRI (TERPISAH): FOTO UTAMA BESAR + FOTO-FOTO MELAYANG DI POSISI TERSEBAR SEKITAR FOTO -->
+        <div id="aksiLeftStage" onclick="event.stopPropagation()" class="lg:col-span-7 relative flex items-center justify-center min-h-[420px] sm:min-h-[560px]">
+          <!-- Foto Utama Lebih Besar (Target FLIP) -->
+          <div id="aksiMainPhotoSlot" class="relative z-10 w-[260px] sm:w-[440px] aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/30 bg-neutral-900 shadow-2xl">
+            <img id="aksiMainPhoto" src="" alt="Foto Utama Aksi" class="w-full h-full object-cover opacity-0 transition-opacity duration-300" />
+          </div>
+
+          <!-- Container Foto-Foto Melayang di Posisi Berbeda Sekitar Foto Utama -->
+          <div id="aksiOrbitLayer" class="absolute inset-0 pointer-events-none">
+            <!-- Dirender via JS di berbagai posisi sekitar foto utama -->
+          </div>
+        </div>
+
+        <!-- SISI KANAN (TERPISAH): PENJELASAN TANPA KOLOM / KOTAK (HANYA TEKS PUTIH) -->
+        <div id="aksiRightDrawer" onclick="event.stopPropagation()" class="lg:col-span-5 text-white px-2 sm:px-4">
+          <span id="aksiBadge" class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-brandYellow"></span>
+          <h3 id="aksiTitle" class="font-display text-3xl sm:text-5xl text-white mt-3 leading-tight"></h3>
+          <p id="aksiCaption" class="mt-4 text-white/85 text-base sm:text-lg leading-relaxed"></p>
+          <p class="mt-6 text-xs text-brandGreen font-semibold flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span>Klik foto kecil yang mengelilingi untuk memperbesarnya</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MELAYANG SEJARAH KAMI (KIRI: FOTO GERAK ATAS-BAWAH OTOMATIS, KANAN: TEKS PUTIH TANPA KOLOM) ==================== -->
+  <div id="sejarahModal" onclick="closeSejarahModal()">
+    <!-- Tombol Close Putih -->
+    <button type="button" onclick="event.stopPropagation(); closeSejarahModal();" aria-label="Tutup Sejarah" class="fixed top-5 right-5 z-[100] w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 border border-white/35 text-white flex items-center justify-center transition cursor-pointer">
+      <i data-lucide="x" class="w-5 h-5 text-white"></i>
+    </button>
+
+    <div id="sejarahModalContent" onclick="event.stopPropagation()" class="w-full max-w-6xl max-h-[90vh] overflow-y-auto lg:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+      <!-- KIRI: KUMPULAN FOTO BERGERAK ATAS-BAWAH BERULANG OTOMATIS -->
+      <div class="lg:col-span-6 sejarah-marquee-viewport grid grid-cols-2 gap-4">
+        <div id="sejarahColUp" class="sejarah-track-up">
+          <!-- Dirender via JS (gerak ke atas berulang) -->
+        </div>
+        <div id="sejarahColDown" class="sejarah-track-down">
+          <!-- Dirender via JS (gerak ke bawah berulang) -->
+        </div>
+      </div>
+
+      <!-- KANAN: TEKS SEJARAH SMANSIX / SPECTA TANPA KOLOM DENGAN WARNA PUTIH -->
+      <div class="lg:col-span-6 text-white space-y-5 px-2 sm:px-4">
+        <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-brandYellow">
+          Sejarah SMANSIX • 15 Februari 2010
+        </p>
+        <h3 class="font-display text-3xl sm:text-5xl text-white leading-tight">
+          Sispala SPECTA SMA Negeri 6 Pontianak
+        </h3>
+        <p class="text-white/90 text-base sm:text-lg leading-relaxed">
+          <strong>Sispala SPECTA (Siswa Pecinta Alam Khatulistiwa)</strong> merupakan organisasi ekstrakurikuler kepecintaalaman di <strong>SMA Negeri 6 Pontianak (SMANSIX)</strong> yang resmi berdiri pada <strong>15 Februari 2010</strong>.
+        </p>
+        <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+          Lahir dari semangat kebersamaan para siswa SMANSIX yang mencintai alam bebas dan kelestarian lingkungan, SPECTA hadir sebagai ruang pembinaan karakter yang tangguh, disiplin, peduli sesama, serta aktif menjaga alam Kalimantan Barat.
+        </p>
+        <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+          Hingga hari ini, setiap generasi SPECTA terus melanjutkan tradisi latihan pra-pengukuhan, pelantikan di alam terbuka, ekspedisi, serta aksi konservasi lingkungan dengan semboyan <em>Salam Lestari</em>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI SALIN ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-inkBlack text-brandYellow px-5 py-3.5 rounded-full border border-brandYellow flex items-center gap-2.5 text-sm font-bold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+    <span id="toastMessage">Berhasil disalin!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF & CMS SYNC ==================== -->
+  <script>
+    const CMS_STORAGE_KEY = 'specta_cms_config_v1';
+
+    // ---------- DEFAULT CONFIG ----------
+    const defaultConfig = {
+      logo: 'images/logo sispala.webp',
+      images: {
+        hero1: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
+        hero2: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
+        hero3: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+        misi1: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80',
+        misi2: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+        banner: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=80',
+      },
+      imagePositions: {
+        hero1: 'center center',
+        hero2: 'center center',
+        hero3: 'center center',
+        banner: 'center center'
+      },
+      imagePositions: {
+        hero1: '50% 50%',
+        hero2: '50% 50%',
+        hero3: '50% 50%',
+        banner: '50% 50%'
+      },
+      sejarahStripPhotos: [
+        'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80'
+      ],
+      sejarahModalPhotos: [
+        'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80'
+      ],
+      contact: {
+        instagram: '@specta.sman6ptk',
+        whatsapp: '+62 812-3456-7890',
+        tiktok: '@specta.sman6ptk',
+        email: 'specta.sman6ptk@gmail.com',
+        jadwal: 'Jumat & Sabtu • 15.00 – 17.30 WIB'
+      },
+      socials: [
+        {
+          id: 'instagram',
+          shortName: 'IG',
+          label: 'Instagram Resmi',
+          value: '@specta.sman6ptk',
+          desc: 'Ikuti keseruan dokumentasi ekspedisi, latihan rutin, info pendaftaran anggota baru, dan aksi lingkungan SPECTA di Instagram.',
+          url: 'https://instagram.com/specta.sman6ptk',
+          linkText: 'Buka Profil Instagram',
+          icon: 'instagram',
+          customLogo: '',
+          color: 'green'
+        },
+        {
+          id: 'whatsapp',
+          shortName: 'WA',
+          label: 'WhatsApp Humas',
+          value: '+62 812-3456-7890',
+          desc: 'Hubungi Humas SPECTA secara langsung untuk pertanyaan seputar jadwal latihan, kegiatan pengukuhan, atau kolaborasi acara.',
+          url: 'https://wa.me/6281234567890',
+          linkText: 'Chat via WhatsApp',
+          icon: 'message-circle',
+          customLogo: '',
+          color: 'yellow'
+        },
+        {
+          id: 'tiktok',
+          shortName: 'TikTok',
+          label: 'TikTok SPECTA',
+          value: '@specta.sman6ptk',
+          desc: 'Tonton video pendek petualangan alam bebas, tips survival, dan momen kebersamaan keluarga besar SPECTA SMAN 6 Pontianak.',
+          url: 'https://tiktok.com/@specta.sman6ptk',
+          linkText: 'Lihat Video TikTok',
+          icon: 'music-2',
+          customLogo: '',
+          color: 'black'
+        },
+        {
+          id: 'email',
+          shortName: 'Email',
+          label: 'Email Resmi',
+          value: 'specta.sman6ptk@gmail.com',
+          desc: 'Kirimkan surat resmi, undangan kegiatan, proposal kerja sama, atau informasi formal lainnya melalui alamat email resmi kami.',
+          url: 'mailto:specta.sman6ptk@gmail.com',
+          linkText: 'Kirim Email Sekarang',
+          icon: 'mail',
+          customLogo: '',
+          color: 'red'
+        }
+      ],
+      gallery: [
+        {
+          kategori: 'Kegiatan Lapangan',
+          judul: 'Latihan Fisik & Navigasi',
+          caption: 'Pembinaan kebugaran fisik, pembacaan kompas, dan orientasi medan bagi anggota SPECTA.',
+          img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/0A0A0A/15B830?text=LATIHAN+FISIK+%26+NAVIGASI',
+          subPhotos: [
+            'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+          ]
+        },
+        {
+          kategori: 'Alam Terbuka',
+          judul: 'Camp & Jelajah Alam',
+          caption: 'Momen kebersamaan di alam terbuka, manajemen camp, dan penjelajahan keluarga besar SPECTA.',
+          img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/0A0A0A/FCD116?text=CAMP+%26+JELAJAH+ALAM',
+          subPhotos: [
+            'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80'
+          ]
+        },
+        {
+          kategori: 'Konservasi Lingkungan',
+          judul: 'Aksi Peduli Lingkungan',
+          caption: 'Penghijauan, penanaman bibit pohon, dan aksi bersih lingkungan di SMA Negeri 6 Pontianak Timur.',
+          img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/0A0A0A/DC2626?text=AKSI+PEDULI+LINGKUNGAN',
+          subPhotos: [
+            'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80'
+          ]
+        }
+      ]
+    };
+
+    let cmsConfig = loadCmsConfig();
+    let cmsContact = cmsConfig.contact;
+    let galeriData = cmsConfig.gallery;
+
+    function loadCmsConfig() {
+      try {
+        const raw = localStorage.getItem(CMS_STORAGE_KEY);
+        if (!raw) return structuredClone(defaultConfig);
+        const parsed = JSON.parse(raw);
+        return {
+          logo: parsed.logo || defaultConfig.logo,
+          images: { ...defaultConfig.images, ...(parsed.images || {}) },
+          imagePositions: { ...defaultConfig.imagePositions, ...(parsed.imagePositions || {}) },
+          sejarahStripPhotos: Array.isArray(parsed.sejarahStripPhotos) && parsed.sejarahStripPhotos.length > 0 ? parsed.sejarahStripPhotos : structuredClone(defaultConfig.sejarahStripPhotos),
+          sejarahModalPhotos: Array.isArray(parsed.sejarahModalPhotos) && parsed.sejarahModalPhotos.length > 0 ? parsed.sejarahModalPhotos : structuredClone(defaultConfig.sejarahModalPhotos),
+          contact: { ...defaultConfig.contact, ...(parsed.contact || {}) },
+          socials: Array.isArray(parsed.socials) && parsed.socials.length > 0 ? parsed.socials : structuredClone(defaultConfig.socials),
+          gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : defaultConfig.gallery
+        };
+      } catch (e) {
+        return structuredClone(defaultConfig);
+      }
+    }
+
+    function applyCmsConfig() {
+      cmsConfig = loadCmsConfig();
+      cmsContact = cmsConfig.contact;
+      galeriData = cmsConfig.gallery;
+
+      // 1. Update Logo & Favicon
+      document.querySelectorAll('[data-cms-logo]').forEach((img) => {
+        img.style.display = '';
+        if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+        img.src = cmsConfig.logo;
+      });
+      const favicon = document.getElementById('siteFavicon');
+      if (favicon) favicon.href = cmsConfig.logo;
+
+      // 2. Update Section Images & Positions
+      document.querySelectorAll('[data-cms-img]').forEach((img) => {
+        const key = img.getAttribute('data-cms-img');
+        if (cmsConfig.images[key]) {
+          img.style.display = '';
+          img.src = cmsConfig.images[key];
+        }
+        if (cmsConfig.imagePositions && cmsConfig.imagePositions[key]) {
+          img.style.objectPosition = cmsConfig.imagePositions[key];
+        }
+      });
+
+      // 3. Update Contact Texts & Links
+      document.querySelectorAll('[data-cms-text]').forEach((el) => {
+        const key = el.getAttribute('data-cms-text');
+        if (cmsContact[key]) el.textContent = cmsContact[key];
+      });
+
+      const igHandle = (cmsContact.instagram || '').replace(/^@/, '');
+      const ttHandle = (cmsContact.tiktok || '').replace(/^@/, '');
+      const waDigits = (cmsContact.whatsapp || '').replace(/[^0-9]/g, '');
+
+      const linkMap = {
+        instagramUrl: igHandle ? `https://instagram.com/${igHandle}` : '#',
+        tiktokUrl: ttHandle ? `https://tiktok.com/@${ttHandle}` : '#',
+        whatsappUrl: waDigits ? `https://wa.me/${waDigits}` : '#',
+        emailUrl: cmsContact.email ? `mailto:${cmsContact.email}` : '#'
+      };
+
+      document.querySelectorAll('[data-cms-href]').forEach((a) => {
+        const key = a.getAttribute('data-cms-href');
+        if (linkMap[key]) a.href = linkMap[key];
+      });
+
+      // 4. Render Gallery, Sejarah Top Strip & Contact Logos
+      renderGallery();
+      renderSejarahTopStrip();
+      renderContactLogos();
+    }
+
+    function normalizePhotoEntry(entry) {
+      if (typeof entry === 'string') return { src: entry, pos: '50% 50%' };
+      return { src: (entry && entry.src) || '', pos: (entry && entry.pos) || '50% 50%' };
+    }
+
+    function renderSejarahTopStrip() {
+      const track = document.getElementById('sejarahTopStrip');
+      if (!track) return;
+      const photos = (cmsConfig.sejarahStripPhotos || defaultConfig.sejarahStripPhotos).map(normalizePhotoEntry);
+      // Duplikasi 2x agar loop animasi kanan-ke-kiri mulus tanpa putus
+      const items = [...photos, ...photos];
+      track.innerHTML = items.map((item, i) => `
+        <div class="w-[290px] sm:w-[420px] aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shrink-0 shadow-[4px_4px_0_#0A0A0A]">
+          <img
+            src="${item.src}"
+            alt="Dokumentasi Sejarah SPECTA ${i + 1}"
+            style="object-position: ${item.pos};"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            onerror="this.src='https://placehold.co/900x675/F4FAF5/0A0A0A?text=SEJARAH+SPECTA'"
+          />
+        </div>
+      `).join('');
+    }
+
+    // ---------- RENDER SHOWCASE GALERI ----------
+    const galeriGrid = document.getElementById('galeriGrid');
+    let currentGalleryIndex = 0;
+
+    function renderGallery() {
+      galeriGrid.innerHTML = '';
+      galeriData.forEach((item, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'reveal visible card-interactive group text-left bg-inkBlack text-white border-2 border-inkBlack rounded-3xl overflow-hidden flex flex-col justify-between shrink-0 snap-start w-[82vw] sm:w-[340px] lg:w-[380px] focus:outline-none focus:ring-2 focus:ring-brandGreen';
+        const fallback = item.fallback || 'https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA';
+        card.innerHTML = `
+          <div class="p-3 bg-inkBlack border-b border-white/15">
+            <div class="aspect-[4/3] overflow-hidden border border-white/20 rounded-xl bg-neutral-900">
+              <img
+                src="${item.img}"
+                alt="${item.judul}"
+                style="object-position: ${item.pos || '50% 50%'};"
+                class="aksi-card-img w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                onerror="this.src='${fallback}'"
+              />
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-brandYellow">${item.kategori}</span>
+            <h3 class="font-display text-xl text-white mt-1">${item.judul}</h3>
+            <p class="mt-2 text-sm text-white/75 leading-relaxed">${item.caption}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => openAksiDetail(index, card));
+        galeriGrid.appendChild(card);
+      });
+    }
+
+    // Live sync jika AdminLTE mengubah data di tab lain
+    window.addEventListener('storage', (e) => {
+      if (e.key === CMS_STORAGE_KEY) {
+        applyCmsConfig();
+        showToast('Tampilan diperbarui dari Panel Admin!');
+      }
+    });
+
+    // ---------- HERO FLIP ZOOM (DARI POSISI FOTO KE TENGAH, TANPA CAPTION/PANAH, X PUTIH) ----------
+    const heroZoomOverlay = document.getElementById('heroZoomOverlay');
+    const heroZoomImg = document.getElementById('heroZoomImg');
+    let activeHeroSourceEl = null;
+    let heroZoomOpen = false;
+
+    function openHeroFlipZoom(cardEl) {
+      const imgEl = cardEl.querySelector('img');
+      if (!imgEl) return;
+      activeHeroSourceEl = cardEl;
+      const rect = imgEl.getBoundingClientRect();
+
+      heroZoomImg.src = imgEl.currentSrc || imgEl.src;
+      heroZoomImg.style.objectPosition = imgEl.style.objectPosition || '50% 50%';
+      heroZoomImg.style.transition = 'none';
+      heroZoomImg.style.top = rect.top + 'px';
+      heroZoomImg.style.left = rect.left + 'px';
+      heroZoomImg.style.width = rect.width + 'px';
+      heroZoomImg.style.height = rect.height + 'px';
+      heroZoomImg.style.borderRadius = '16px';
+      heroZoomImg.style.opacity = '1';
+      heroZoomImg.classList.remove('hidden');
+
+      // Force reflow agar transisi dimulai dari posisi asli foto
+      heroZoomImg.getBoundingClientRect();
+
+      const maxW = Math.min(window.innerWidth * 0.88, 980);
+      const maxH = window.innerHeight * 0.82;
+      const aspect = rect.width / rect.height || 4 / 3;
+      let targetW = maxW;
+      let targetH = targetW / aspect;
+      if (targetH > maxH) {
+        targetH = maxH;
+        targetW = targetH * aspect;
+      }
+      const targetLeft = (window.innerWidth - targetW) / 2;
+      const targetTop = (window.innerHeight - targetH) / 2;
+
+      heroZoomImg.style.transition = '';
+      heroZoomOverlay.classList.add('active');
+      heroZoomImg.style.top = targetTop + 'px';
+      heroZoomImg.style.left = targetLeft + 'px';
+      heroZoomImg.style.width = targetW + 'px';
+      heroZoomImg.style.height = targetH + 'px';
+      heroZoomImg.style.borderRadius = '20px';
+      heroZoomOpen = true;
+    }
+
+    function closeHeroFlipZoom() {
+      if (!heroZoomOpen) return;
+      heroZoomOpen = false;
+      heroZoomOverlay.classList.remove('active');
+
+      if (activeHeroSourceEl) {
+        const imgEl = activeHeroSourceEl.querySelector('img');
+        const rect = imgEl.getBoundingClientRect();
+        heroZoomImg.style.top = rect.top + 'px';
+        heroZoomImg.style.left = rect.left + 'px';
+        heroZoomImg.style.width = rect.width + 'px';
+        heroZoomImg.style.height = rect.height + 'px';
+        heroZoomImg.style.borderRadius = '16px';
+      } else {
+        heroZoomImg.style.opacity = '0';
+      }
+
+      setTimeout(() => {
+        if (!heroZoomOpen) {
+          heroZoomImg.classList.add('hidden');
+        }
+      }, 430);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && heroZoomOpen) closeHeroFlipZoom();
+    });
+
+    // ---------- INTERAKTIF LOGO HUBUNGI KAMI (TANPA KOTAK WARNA, LEBIH BESAR) ----------
+    let activeContactIndex = null;
+
+    function renderContactLogos() {
+      const grid = document.getElementById('contactLogosGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const list = (cmsConfig.socials || defaultConfig.socials).slice(0, 4);
+
+      list.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-contact-idx', idx);
+        btn.setAttribute('aria-label', item.label || item.shortName);
+        btn.className = 'slide-from-left contact-logo-btn flex flex-col items-center justify-center gap-2 text-inkBlack cursor-pointer p-2';
+        btn.style.transitionDelay = `${120 + idx * 120}ms`;
+        if (activeContactIndex === idx) btn.classList.add('active');
+
+        const visualHtml = item.customLogo
+          ? `<img src="${item.customLogo}" alt="${item.label}" class="w-24 h-24 sm:w-28 sm:h-28 object-contain" />`
+          : `<i data-lucide="${item.icon || 'globe'}" class="w-20 h-20 sm:w-24 sm:h-24 text-inkBlack"></i>`;
+
+        btn.innerHTML = `
+          ${visualHtml}
+          <span class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-inkBlack mt-1">${item.shortName || item.label}</span>
+        `;
+        btn.addEventListener('click', () => selectContactLogo(idx));
+        grid.appendChild(btn);
+        if (typeof observer !== 'undefined') observer.observe(btn);
+      });
+
+      lucide.createIcons();
+    }
+
+    function selectContactLogo(idx) {
+      const container = document.getElementById('contactDetailContainer');
+      const card = document.getElementById('contactDetailCard');
+      const list = cmsConfig.socials || defaultConfig.socials;
+      const info = list[idx];
+      if (!info) return;
+
+      if (activeContactIndex === idx && !container.classList.contains('hidden')) {
+        closeContactDetail();
+        return;
+      }
+
+      activeContactIndex = idx;
+
+      document.querySelectorAll('[data-contact-idx]').forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-contact-idx'), 10) === idx);
+      });
+
+      document.getElementById('cdLabel').textContent = info.label || info.shortName;
+      document.getElementById('cdValue').textContent = info.value || '';
+      document.getElementById('cdDesc').textContent = info.desc || '';
+      document.getElementById('cdLink').href = info.url || '#';
+      document.getElementById('cdLinkText').textContent = info.linkText || 'Kunjungi';
+
+      const iconWrap = document.getElementById('cdIconWrap');
+      iconWrap.className = 'w-14 h-14 flex items-center justify-center shrink-0 overflow-hidden text-inkBlack';
+      iconWrap.innerHTML = info.customLogo
+        ? `<img src="${info.customLogo}" alt="${info.label}" class="w-full h-full object-contain" />`
+        : `<i data-lucide="${info.icon || 'globe'}" class="w-10 h-10 text-inkBlack"></i>`;
+
+      document.getElementById('cdCopyBtn').onclick = () => copyText(info.value || info.url, info.label || 'Kontak');
+
+      container.classList.remove('hidden');
+      card.classList.remove('contact-detail-animate');
+      void card.offsetWidth;
+      card.classList.add('contact-detail-animate');
+      lucide.createIcons();
+    }
+
+    function closeContactDetail() {
+      activeContactIndex = null;
+      document.getElementById('contactDetailContainer').classList.add('hidden');
+      document.querySelectorAll('[data-contact-idx]').forEach((btn) => btn.classList.remove('active'));
+    }
+
+    // ---------- AKSI SPECTA OVERLAY (FOTO ORBIT MENGELILINGI DI KIRI + PENJELASAN TERPISAH DI KANAN) ----------
+    const aksiOverlay = document.getElementById('aksiOverlay');
+    const aksiFlipImg = document.getElementById('aksiFlipImg');
+    const aksiMainPhotoSlot = document.getElementById('aksiMainPhotoSlot');
+    const aksiMainPhoto = document.getElementById('aksiMainPhoto');
+    const aksiOrbitLayer = document.getElementById('aksiOrbitLayer');
+    const aksiBadge = document.getElementById('aksiBadge');
+    const aksiTitle = document.getElementById('aksiTitle');
+    const aksiCaption = document.getElementById('aksiCaption');
+    let activeAksiCardEl = null;
+    let aksiDetailOpen = false;
+    let orbitAnimFrame = null;
+    let orbitAngle = 0;
+    let orbitPaused = false;
+    let currentOrbitUrls = [];
+    let currentAksiFallback = '';
+
+    const floatingScatterSpots = [
+      { top: '4%', left: '2%' },
+      { top: '6%', right: '2%' },
+      { bottom: '4%', left: '4%' },
+      { bottom: '6%', right: '3%' },
+      { top: '42%', left: '-1%' },
+      { top: '40%', right: '-1%' }
+    ];
+
+    function renderOrbitPhotos() {
+      aksiOrbitLayer.innerHTML = '';
+      currentOrbitUrls.forEach((rawEntry, idx) => {
+        const entry = normalizePhotoEntry(rawEntry);
+        const spot = floatingScatterSpots[idx % floatingScatterSpots.length];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'aksi-float-thumb focus:outline-none';
+        Object.assign(btn.style, spot);
+        btn.innerHTML = `<img src="${entry.src}" alt="Foto ${idx + 1}" style="object-position: ${entry.pos};" class="w-full h-full object-cover" onerror="this.src='${currentAksiFallback}'" />`;
+
+        // Ketika foto melayang ditekan -> dia yang membesar menjadi foto utama!
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const prevMainSrc = aksiMainPhoto.src;
+          const prevMainPos = aksiMainPhoto.style.objectPosition || '50% 50%';
+          aksiMainPhoto.classList.remove('main-photo-pop');
+          void aksiMainPhoto.offsetWidth;
+          aksiMainPhoto.src = entry.src;
+          aksiMainPhoto.style.objectPosition = entry.pos;
+          aksiMainPhoto.style.opacity = '1';
+          aksiMainPhoto.classList.add('main-photo-pop');
+
+          if (prevMainSrc && prevMainSrc !== entry.src) {
+            currentOrbitUrls[idx] = { src: prevMainSrc, pos: prevMainPos };
+            const thumbImg = btn.querySelector('img');
+            if (thumbImg) {
+              thumbImg.src = prevMainSrc;
+              thumbImg.style.objectPosition = prevMainPos;
+            }
+          }
+        });
+
+        aksiOrbitLayer.appendChild(btn);
+      });
+    }
+
+    function openAksiDetail(index, cardEl) {
+      const item = galeriData[index];
+      if (!item) return;
+
+      activeAksiCardEl = cardEl;
+      const sourceImg = cardEl ? cardEl.querySelector('.aksi-card-img') : null;
+      const startRect = sourceImg ? sourceImg.getBoundingClientRect() : null;
+      currentAksiFallback = item.fallback || 'https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA';
+
+      // Set konten teks di panel kanan (tanpa kolom)
+      aksiBadge.textContent = item.kategori;
+      aksiTitle.textContent = item.judul;
+      aksiCaption.textContent = item.caption;
+      aksiMainPhoto.src = item.img;
+      aksiMainPhoto.style.objectPosition = item.pos || '50% 50%';
+      aksiMainPhoto.onerror = () => { aksiMainPhoto.src = currentAksiFallback; };
+      aksiMainPhoto.style.opacity = '0';
+
+      // Render foto-foto melayang (tanpa berputar)
+      const subs = Array.isArray(item.subPhotos) && item.subPhotos.length > 0
+        ? [...item.subPhotos]
+        : [item.img];
+      currentOrbitUrls = subs;
+      renderOrbitPhotos();
+
+      // Buka overlay & drawer kanan meluncur masuk
+      aksiOverlay.classList.add('active');
+      aksiDetailOpen = true;
+
+      if (startRect) {
+        aksiFlipImg.src = sourceImg.currentSrc || item.img;
+        aksiFlipImg.style.transition = 'none';
+        aksiFlipImg.style.top = startRect.top + 'px';
+        aksiFlipImg.style.left = startRect.left + 'px';
+        aksiFlipImg.style.width = startRect.width + 'px';
+        aksiFlipImg.style.height = startRect.height + 'px';
+        aksiFlipImg.style.borderRadius = '12px';
+        aksiFlipImg.style.opacity = '1';
+        aksiFlipImg.classList.remove('hidden');
+
+        aksiFlipImg.getBoundingClientRect();
+        const targetRect = aksiMainPhotoSlot.getBoundingClientRect();
+
+        requestAnimationFrame(() => {
+          aksiFlipImg.style.transition = '';
+          aksiFlipImg.style.top = targetRect.top + 'px';
+          aksiFlipImg.style.left = targetRect.left + 'px';
+          aksiFlipImg.style.width = targetRect.width + 'px';
+          aksiFlipImg.style.height = targetRect.height + 'px';
+          aksiFlipImg.style.borderRadius = '16px';
+        });
+
+        setTimeout(() => {
+          if (aksiDetailOpen) {
+            aksiMainPhoto.style.opacity = '1';
+            aksiFlipImg.classList.add('hidden');
+          }
+        }, 560);
+      } else {
+        aksiMainPhoto.style.opacity = '1';
+      }
+
+      lucide.createIcons();
+    }
+
+    function closeAksiDetail() {
+      if (!aksiDetailOpen) return;
+      aksiDetailOpen = false;
+      cancelAnimationFrame(orbitAnimFrame);
+
+      const sourceImg = activeAksiCardEl ? activeAksiCardEl.querySelector('.aksi-card-img') : null;
+      if (sourceImg) {
+        const currentRect = aksiMainPhotoSlot.getBoundingClientRect();
+        const originRect = sourceImg.getBoundingClientRect();
+
+        aksiFlipImg.src = aksiMainPhoto.currentSrc || aksiMainPhoto.src;
+        aksiFlipImg.style.transition = 'none';
+        aksiFlipImg.style.top = currentRect.top + 'px';
+        aksiFlipImg.style.left = currentRect.left + 'px';
+        aksiFlipImg.style.width = currentRect.width + 'px';
+        aksiFlipImg.style.height = currentRect.height + 'px';
+        aksiFlipImg.style.borderRadius = '16px';
+        aksiFlipImg.style.opacity = '1';
+        aksiFlipImg.classList.remove('hidden');
+        aksiMainPhoto.style.opacity = '0';
+
+        aksiFlipImg.getBoundingClientRect();
+
+        aksiOverlay.classList.remove('active');
+        aksiFlipImg.style.transition = '';
+        aksiFlipImg.style.top = originRect.top + 'px';
+        aksiFlipImg.style.left = originRect.left + 'px';
+        aksiFlipImg.style.width = originRect.width + 'px';
+        aksiFlipImg.style.height = originRect.height + 'px';
+        aksiFlipImg.style.borderRadius = '12px';
+
+        setTimeout(() => {
+          if (!aksiDetailOpen) {
+            aksiFlipImg.classList.add('hidden');
+          }
+        }, 540);
+      } else {
+        aksiOverlay.classList.remove('active');
+      }
+    }
+
+    // ---------- MODAL MELAYANG SEJARAH KAMI (KIRI: FOTO GERAK ATAS-BAWAH OTOMATIS, KANAN: TEKS PUTIH TANPA KOLOM) ----------
+    const sejarahModal = document.getElementById('sejarahModal');
+    const sejarahColUp = document.getElementById('sejarahColUp');
+    const sejarahColDown = document.getElementById('sejarahColDown');
+    let sejarahModalOpen = false;
+
+    function buildSejarahPhotoCard(entry, alt) {
+      const item = normalizePhotoEntry(entry);
+      return `
+        <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/20 bg-neutral-900 shadow-lg shrink-0">
+          <img src="${item.src}" alt="${alt}" style="object-position: ${item.pos};" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/0A0A0A/15B830?text=SPECTA'" />
+        </div>
+      `;
+    }
+
+    function openSejarahModal() {
+      const allPhotos = cmsConfig.sejarahModalPhotos || defaultConfig.sejarahModalPhotos;
+      const col1Photos = allPhotos.filter((_, i) => i % 2 === 0);
+      const col2Photos = allPhotos.filter((_, i) => i % 2 === 1);
+      const safeCol1 = col1Photos.length > 0 ? col1Photos : allPhotos;
+      const safeCol2 = col2Photos.length > 0 ? col2Photos : allPhotos;
+
+      // Duplikasi 2x agar animasi loop atas-bawah mulus tanpa jeda
+      sejarahColUp.innerHTML = [...safeCol1, ...safeCol1]
+        .map((src, i) => buildSejarahPhotoCard(src, `Sejarah SPECTA ${i + 1}`))
+        .join('');
+      sejarahColDown.innerHTML = [...safeCol2, ...safeCol2]
+        .map((src, i) => buildSejarahPhotoCard(src, `Dokumentasi SMANSIX ${i + 1}`))
+        .join('');
+
+      sejarahModal.classList.add('active');
+      sejarahModalOpen = true;
+      lucide.createIcons();
+    }
+
+    function closeSejarahModal() {
+      if (!sejarahModalOpen) return;
+      sejarahModalOpen = false;
+      sejarahModal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (aksiDetailOpen) closeAksiDetail();
+        if (sejarahModalOpen) closeSejarahModal();
+      }
+    });
+
+    // ---------- EFEK SPOTLIGHT PUTIH MENGIKUTI KURSOR PADA TEKS SPECTA (SVG RADIAL GRADIENT) ----------
+    const spectaSvg = document.getElementById('spectaSvg');
+    const spectaSvgText = document.getElementById('spectaSvgText');
+    const spectaSpotlightGrad = document.getElementById('spectaSpotlightGrad');
+    if (spectaSvg && spectaSvgText && spectaSpotlightGrad) {
+      spectaSvg.addEventListener('mousemove', (e) => {
+        const rect = spectaSvg.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * 1100;
+        const svgY = ((e.clientY - rect.top) / rect.height) * 225;
+        spectaSpotlightGrad.setAttribute('cx', svgX.toFixed(1));
+        spectaSpotlightGrad.setAttribute('cy', svgY.toFixed(1));
+        spectaSvgText.setAttribute('fill', 'url(#spectaSpotlightGrad)');
+      });
+      spectaSvg.addEventListener('mouseleave', () => {
+        spectaSvgText.setAttribute('fill', '#0A0A0A');
+      });
+    }
+
+    // ---------- SALIN KONTAK KE CLIPBOARD + TOAST ----------
+    let toastTimer;
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} berhasil disalin!`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`);
+      } catch (err) {
+        showToast(`Gagal menyalin ${label}.`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    // ---------- MENU MOBILE ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // ---------- SCROLL PROGRESS BAR & NAVBAR SHADOW ----------
+    const scrollProgress = document.getElementById('scrollProgress');
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+      if (scrollTop > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ---------- ANIMASI REVEAL & COUNTER STATISTIK ----------
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .slide-from-left');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Animated Counter untuk angka statistik
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-count-target'), 10);
+          const pad = el.getAttribute('data-count-pad') === 'true';
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const duration = parseInt(el.getAttribute('data-count-duration'), 10) || 1000;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = (pad && current < 10 ? '0' : '') + current + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          counterObserver.unobserve(el);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    document.querySelectorAll('[data-count-target]').forEach((el) => counterObserver.observe(el));
+
+    // Inisialisasi CMS & Ikon Lucide
+    applyCmsConfig();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

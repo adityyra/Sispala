@@ -1,0 +1,599 @@
+/* ==========================================================================
+   SPECTA SMAN 6 Pontianak Timur — Custom Styles & Animations
+   Palet Logo: Hijau (#15B830), Kuning (#FCD116), Merah (#DC2626), Hitam (#0A0A0A)
+   ========================================================================== */
+
+:root {
+  --brand-green: #15B830;
+  --brand-green-dark: #0E9624;
+  --brand-yellow: #FCD116;
+  --brand-yellow-dark: #E5BC0A;
+  --brand-red: #DC2626;
+  --soft-bg: #F4FAF5;
+  --ink-black: #0A0A0A;
+}
+
+/* ---------- Scroll Progress Bar (Top) ---------- */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--brand-green), var(--brand-yellow), var(--brand-red));
+  transition: width 0.08s linear;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--soft-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-black);
+  border-radius: 999px;
+  border: 2px solid var(--soft-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green-dark);
+}
+
+/* ---------- Tipografi Raksasa Editorial Responsif ---------- */
+.giant-wordmark {
+  font-size: clamp(4.2rem, 18.5vw, 15.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Navbar Glass / Scrolled State ---------- */
+header#navbar {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+header#navbar.scrolled {
+  box-shadow: 0 8px 30px rgba(10, 10, 10, 0.14);
+}
+
+/* ---------- Scroll Reveal Animations ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94) translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Stagger Delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* ---------- Hero Entrance Keyframes ---------- */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wordmarkPop {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    letter-spacing: 0.04em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: -0.04em;
+  }
+}
+
+.animate-hero-card {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-card:nth-child(1) { animation-delay: 0.08s; }
+.animate-hero-card:nth-child(2) { animation-delay: 0.2s; }
+.animate-hero-card:nth-child(3) { animation-delay: 0.32s; }
+
+.animate-wordmark {
+  animation: wordmarkPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* ---------- Marquee / Ticker Strip ---------- */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  animation: marqueeScroll 24s linear infinite;
+}
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Neo-Editorial Card Hover Lift ---------- */
+.card-interactive {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-interactive:hover {
+  transform: translateY(-6px);
+  box-shadow: 6px 6px 0px var(--ink-black);
+}
+
+/* ---------- Logo Spin / Float Micro-Interaction ---------- */
+.logo-badge {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.3s ease;
+}
+.group:hover .logo-badge {
+  transform: rotate(-6deg) scale(1.08);
+  filter: drop-shadow(0 6px 12px rgba(10, 10, 10, 0.25));
+}
+
+/* ---------- SPECTA Cursor Spotlight Text Effect (Two-Layer Mask — 100% Bug-Free S-P-E-C-T-A) ---------- */
+.specta-spotlight {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-black);
+  cursor: default;
+}
+.specta-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  color: #FFFFFF;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  -webkit-mask-image: radial-gradient(
+    circle 150px at var(--mx, -200px) var(--my, -200px),
+    #000000 0%,
+    rgba(0, 0, 0, 0.9) 35%,
+    rgba(0, 0, 0, 0.35) 58%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    circle 150px at var(--mx, -200px) var(--my, -200px),
+    #000000 0%,
+    rgba(0, 0, 0, 0.9) 35%,
+    rgba(0, 0, 0, 0.35) 58%,
+    transparent 80%
+  );
+}
+.specta-spotlight.spotlight-active .specta-spotlight-overlay {
+  opacity: 1;
+}
+
+/* ---------- Hero Photo Clickable Zoom Card ---------- */
+.hero-photo-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 7px 7px 0px var(--ink-black);
+}
+.hero-photo-card:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero FLIP Zoom Overlay (From Photo Position to Center) ---------- */
+#heroZoomOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 10, 10, 0);
+  backdrop-filter: blur(0px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: background 0.38s ease, backdrop-filter 0.38s ease, visibility 0.38s ease;
+}
+#heroZoomOverlay.active {
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(8px);
+  visibility: visible;
+  pointer-events: auto;
+}
+#heroZoomImg {
+  position: fixed;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.25s ease;
+  z-index: 91;
+}
+#heroZoomClose {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 92;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.28s ease 0.12s, transform 0.28s ease 0.12s, background 0.2s ease;
+}
+#heroZoomOverlay.active #heroZoomClose {
+  opacity: 1;
+  transform: scale(1);
+}
+#heroZoomClose:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+}
+
+/* ---------- Interactive Contact Logo Buttons (Tanpa Kotak Warna, Lebih Besar) ---------- */
+.contact-logo-btn {
+  background: transparent;
+  border: none;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.25s ease,
+              opacity 0.25s ease;
+}
+.contact-logo-btn:hover {
+  transform: translateY(-6px) scale(1.12);
+  filter: drop-shadow(0 8px 14px rgba(10, 10, 10, 0.22));
+}
+.contact-logo-btn.active {
+  transform: translateY(-6px) scale(1.15);
+  filter: drop-shadow(0 10px 18px rgba(21, 184, 48, 0.35));
+}
+
+@keyframes detailPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.contact-detail-animate {
+  animation: detailPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------- Aksi SPECTA Overlay (Foto Kiri + Orbit Foto Kecil Terpisah dari Panel Penjelasan Kanan) ---------- */
+#aksiOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(10, 10, 10, 0);
+  backdrop-filter: blur(0px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, visibility 0.4s ease;
+}
+#aksiOverlay.active {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#aksiPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+#aksiRightDrawer {
+  transform: translateX(120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.42s ease;
+}
+#aksiOverlay.active #aksiRightDrawer {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#aksiLeftStage {
+  position: relative;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+#aksiOverlay.active #aksiLeftStage {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#aksiFlipImg {
+  position: fixed;
+  z-index: 99;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease;
+}
+
+/* Floating Sub-Photos (Melayang Halus Tanpa Berputar Mengelilingi) */
+@keyframes floatOnly {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.aksi-float-thumb {
+  position: absolute;
+  width: 108px;
+  height: 82px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: #111;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  z-index: 20;
+  pointer-events: auto;
+  animation: floatOnly 3.6s ease-in-out infinite;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, z-index 0.2s ease;
+}
+@media (min-width: 640px) {
+  .aksi-float-thumb {
+    width: 144px;
+    height: 106px;
+  }
+}
+.aksi-float-thumb:nth-child(even) {
+  animation-duration: 3.9s;
+  animation-delay: 0.45s;
+}
+.aksi-float-thumb:nth-child(3n) {
+  animation-delay: 0.9s;
+}
+.aksi-float-thumb:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.06);
+  border-color: var(--brand-yellow);
+  box-shadow: 0 0 24px rgba(252, 209, 22, 0.45);
+}
+
+@keyframes mainPhotoSwapPop {
+  0% { transform: scale(0.84); opacity: 0.4; }
+  70% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.main-photo-pop {
+  animation: mainPhotoSwapPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Slide-From-Left Animation for Hubungi Kami & Social Logos ---------- */
+.slide-from-left {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-from-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---------- Sejarah Top Photo Strip (Animasi Kanan ke Kiri Berulang) ---------- */
+.sejarah-strip-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+@keyframes scrollRightToLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.sejarah-strip-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: scrollRightToLeft 50s linear infinite;
+}
+.sejarah-strip-viewport:hover .sejarah-strip-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Floating Sejarah Modal (Kiri: Foto Gerak Atas-Bawah Otomatis, Kanan: Teks Putih Tanpa Kolom) ---------- */
+#sejarahModal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(10, 10, 10, 0);
+  backdrop-filter: blur(0px);
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: background 0.38s ease, backdrop-filter 0.38s ease, visibility 0.38s ease;
+}
+#sejarahModal.active {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+  visibility: visible;
+  pointer-events: auto;
+}
+#sejarahModalContent {
+  transform: translateY(30px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+#sejarahModal.active #sejarahModalContent {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.sejarah-marquee-viewport {
+  height: 70vh;
+  max-height: 560px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+@keyframes scrollUpLoop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes scrollDownLoop {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.sejarah-track-up {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: scrollUpLoop 18s linear infinite;
+}
+.sejarah-track-down {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: scrollDownLoop 18s linear infinite;
+}
+.sejarah-marquee-viewport:hover .sejarah-track-up,
+.sejarah-marquee-viewport:hover .sejarah-track-down {
+  animation-play-state: paused;
+}
+
+/* ---------- Ken Burns Subtle Zoom on Banner ---------- */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.animate-ken-burns {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+}
+
+/* ---------- Button Arrow Micro-Animation ---------- */
+.btn-arrow-slide svg,
+.btn-arrow-slide i {
+  transition: transform 0.25s ease;
+}
+.btn-arrow-slide:hover svg,
+.btn-arrow-slide:hover i {
+  transform: translate(3px, -2px);
+}
+
+/* ---------- Lightbox Modal Transition ---------- */
+#lightboxModal {
+  transition: opacity 0.25s ease;
+}
+#lightboxModal .lightbox-content {
+  animation: lightboxZoom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes lightboxZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Modern Footer Decorative Grid & Glow ---------- */
+.footer-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.footer-glow-green {
+  background: radial-gradient(circle, rgba(21, 184, 48, 0.22) 0%, rgba(21, 184, 48, 0) 70%);
+}
+.footer-glow-yellow {
+  background: radial-gradient(circle, rgba(252, 209, 22, 0.14) 0%, rgba(252, 209, 22, 0) 70%);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-card,
+  .animate-wordmark,
+  .marquee-track,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
