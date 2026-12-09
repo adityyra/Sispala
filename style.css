@@ -50,10 +50,67 @@
 
 /* ---------- Navbar Glass / Scrolled State ---------- */
 header#navbar {
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
 }
 header#navbar.scrolled {
-  box-shadow: 0 8px 30px rgba(10, 10, 10, 0.14);
+  background-color: rgba(11, 36, 24, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-cta-pill {
+  background: transparent;
+  border: 1px solid #D97706;
+  color: #F7F5EE;
+  border-radius: 9999px;
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.22);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.navbar-cta-pill:hover {
+  background-color: #D97706;
+  border-color: #D97706;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(217, 119, 6, 0.42);
+}
+
+.hero-cta-amber {
+  background-color: #D97706;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 12px 32px rgba(217, 119, 6, 0.42), 0 0 24px rgba(217, 119, 6, 0.24);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease;
+}
+.hero-cta-amber:hover {
+  background-color: #E0820A;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(217, 119, 6, 0.52), 0 0 30px rgba(217, 119, 6, 0.3);
+}
+
+/* ---------- Mouse Scroll Down Indicator ---------- */
+@keyframes mouseWheelScroll {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+.mouse-wheel-dot {
+  animation: mouseWheelScroll 1.8s ease-in-out infinite;
 }
 
 /* ---------- Scroll Reveal Animations ---------- */
@@ -134,7 +191,15 @@ header#navbar.scrolled {
 
 /* ---------- Hero Dimensional Background, Topographic Parallax & Entrance ---------- */
 .hero-dimensional-bg {
-  background: radial-gradient(circle at 50% 42%, #1ED23B 0%, #15B830 54%, #0C8A20 100%);
+  background: linear-gradient(135deg, #0B2418 0%, #163F2B 100%);
+}
+
+#spectaSvg {
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.45));
+}
+#spectaSvg #spectaPhotoRevealLayer {
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 #heroTopoLayer {
@@ -190,14 +255,15 @@ header#navbar.scrolled {
   animation-play-state: paused;
 }
 
-/* ---------- Neo-Editorial Card Hover Lift ---------- */
+/* ---------- Modern Outdoor Card Hover Lift ---------- */
 .card-interactive {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
 }
 .card-interactive:hover {
-  transform: translateY(-6px);
-  box-shadow: 6px 6px 0px var(--ink-black);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 36, 25, 0.14);
 }
 
 /* ---------- Logo Spin / Float Micro-Interaction ---------- */
@@ -252,7 +318,7 @@ header#navbar.scrolled {
 }
 .hero-photo-card:hover {
   transform: translateY(-4px);
-  box-shadow: 7px 7px 0px var(--ink-black);
+  box-shadow: 0 16px 36px rgba(15, 36, 25, 0.18);
 }
 .hero-photo-card:active {
   transform: scale(0.97);
@@ -627,19 +693,193 @@ header#navbar.scrolled {
   }
 }
 
+/* ---------- Modern Outdoor & Expedition Theme Sections ---------- */
+.section-sejarah-bg {
+  background: linear-gradient(180deg, #F7F5EE 0%, #EBF1EA 100%);
+}
+
+.section-mekanisme-bg {
+  background: linear-gradient(160deg, #0F2419 0%, #1B3B2B 100%);
+}
+
+.section-galeri-bg {
+  background: linear-gradient(180deg, #EEF3EE 0%, #F9FAF8 100%);
+}
+
+.section-kontak-bg {
+  background: linear-gradient(180deg, #0B1711 0%, #0E1E16 100%);
+}
+
+.section-footer-bg {
+  background: #0B1711;
+}
+
+/* Soft Modern Shadows & Glassmorphism Cards */
+.expedition-card-light {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 36, 25, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(15, 36, 25, 0.08);
+}
+
+.expedition-glass-card {
+  background: rgba(15, 36, 25, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+.expedition-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 197, 94, 0.42);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.38);
+}
+
+.expedition-glass-card-highlight {
+  background: linear-gradient(145deg, rgba(27, 59, 43, 0.78) 0%, rgba(15, 36, 25, 0.68) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+}
+.expedition-glass-card-highlight:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 119, 6, 0.65);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.44);
+}
+
+.expedition-btn-amber {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #0B1711;
+  border: 1px solid rgba(15, 36, 25, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.26);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.25s ease;
+}
+.expedition-btn-amber:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(217, 119, 6, 0.34);
+  filter: brightness(1.04);
+}
+
+/* ---------- Mountain / Hill SVG Section Dividers ---------- */
+.mountain-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 2;
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+.mountain-divider svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+@media (min-width: 640px) {
+  .mountain-divider svg {
+    height: 68px;
+  }
+}
+
+/* ---------- Ambient Radial Glows (CSS-Only Slow Drift) ---------- */
+@keyframes ambientDriftA {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(32px, -24px) scale(1.08);
+  }
+}
+@keyframes ambientDriftB {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-30px, 26px) scale(1.1);
+  }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.ambient-orb-emerald {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.85) 0%, rgba(34, 197, 94, 0) 70%);
+  opacity: 0.22;
+  animation: ambientDriftA 13s ease-in-out infinite;
+}
+.ambient-orb-amber {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.85) 0%, rgba(217, 119, 6, 0) 70%);
+  opacity: 0.22;
+  animation: ambientDriftB 15s ease-in-out infinite;
+}
+
+/* ---------- Floating Firefly / Campfire Ember Particles (CSS-Only) ---------- */
+@keyframes fireflyFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110px) translateX(18px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.firefly-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #FDE68A;
+  box-shadow: 0 0 10px 2px rgba(217, 119, 6, 0.65);
+  opacity: 0;
+  animation: fireflyFloat 9s ease-in-out infinite;
+}
+.firefly:nth-child(even) {
+  width: 4px;
+  height: 4px;
+  background: #FEF3C7;
+  box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.55);
+}
+
 /* ---------- Modern Footer Decorative Grid & Glow ---------- */
 .footer-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .footer-glow-green {
-  background: radial-gradient(circle, rgba(21, 184, 48, 0.22) 0%, rgba(21, 184, 48, 0) 70%);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0) 70%);
 }
 .footer-glow-yellow {
-  background: radial-gradient(circle, rgba(252, 209, 22, 0.14) 0%, rgba(252, 209, 22, 0) 70%);
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0) 70%);
 }
 
 /* Reduced Motion Respect */
@@ -647,7 +887,10 @@ header#navbar.scrolled {
   .animate-hero-card,
   .animate-wordmark,
   .marquee-track,
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .ambient-orb-emerald,
+  .ambient-orb-amber,
+  .firefly {
     animation: none !important;
   }
   .reveal,

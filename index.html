@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#15B830" />
+  <meta name="theme-color" content="#0B2418" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,10 +11,10 @@
   <title>SPECTA — Sispala SMA Negeri 6 Pontianak Timur</title>
   <link id="siteFavicon" rel="icon" type="image/webp" href="images/logo sispala.webp" />
 
-  <!-- Google Fonts: Archivo Black & Plus Jakarta Sans -->
+  <!-- Google Fonts: Bebas Neue, Archivo Black & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,7 +42,7 @@
   </script>
 
   <!-- Custom CSS & Animations -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=6" />
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -54,8 +54,8 @@
   <!-- Scroll Progress Indicator -->
   <div id="scrollProgress"></div>
 
-  <!-- ==================== 1. NAVBAR MINIMALIS (STICKY) ==================== -->
-  <header id="navbar" class="sticky top-0 z-50 bg-brandGreen border-b border-inkBlack/20">
+  <!-- ==================== 1. NAVBAR MINIMALIS (FIXED — MENYATU DENGAN HERO) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-24">
 
@@ -69,29 +69,29 @@
               class="h-full w-full object-contain"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <span class="hidden font-display text-lg tracking-tighter text-inkBlack">SP</span>
+            <span class="hidden font-display text-lg tracking-tighter text-[#F7F5EE]">SP</span>
           </div>
           <div class="leading-none">
-            <span class="font-display text-2xl tracking-tight text-inkBlack block">SPECTA</span>
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-inkBlack/80">SINCE 15 Februari 2010</span>
+            <span class="font-display text-2xl tracking-tight text-[#F7F5EE] block">SPECTA</span>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#C7D8CE]">SINCE 15 Februari 2010</span>
           </div>
         </a>
 
-        <!-- TENGAH: NAVIGASI DESKTOP -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-inkBlack">
-          <a href="#sejarah" class="hover:underline decoration-2 underline-offset-4 transition">Sejarah</a>
-          <a href="#mekanisme" class="hover:underline decoration-2 underline-offset-4 transition">Mekanisme</a>
-          <a href="#kegiatan" class="hover:underline decoration-2 underline-offset-4 transition">Kegiatan</a>
-          <a href="#kontak" class="hover:underline decoration-2 underline-offset-4 transition">Hubungi Kami</a>
+        <!-- TENGAH: NAVIGASI DESKTOP (Beranda, Sejarah, Mekanisme, Kegiatan) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-[#F7F5EE]">
+          <a href="#beranda" class="hover:text-amber-300 transition">Beranda</a>
+          <a href="#sejarah" class="hover:text-amber-300 transition">Sejarah</a>
+          <a href="#mekanisme" class="hover:text-amber-300 transition">Mekanisme</a>
+          <a href="#kegiatan" class="hover:text-amber-300 transition">Kegiatan</a>
         </nav>
 
         <!-- KANAN: TOMBOL CTA & HAMBURGER MOBILE -->
         <div class="flex items-center gap-2.5">
-          <a href="#kontak" class="btn-arrow-slide hidden sm:inline-flex items-center gap-2 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-6 py-2.5 rounded-full transition">
+          <a href="#kontak" class="btn-arrow-slide navbar-cta-pill hidden sm:inline-flex items-center gap-2 font-bold text-sm px-6 py-2.5">
             <span>Hubungi Kami</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
-          <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-full border border-inkBlack text-inkBlack hover:bg-inkBlack hover:text-brandYellow transition">
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-full border border-white/25 text-[#F7F5EE] hover:bg-[#D97706] hover:border-[#D97706] transition">
             <i id="menuIconOpen" data-lucide="menu" class="w-5 h-5"></i>
             <i id="menuIconClose" data-lucide="x" class="w-5 h-5 hidden"></i>
           </button>
@@ -100,21 +100,21 @@
     </div>
 
     <!-- MENU MOBILE DRAWER -->
-    <div id="mobileMenu" class="hidden md:hidden bg-brandGreen border-t border-inkBlack/20 px-4 pt-3 pb-6 space-y-2">
-      <a href="#sejarah" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Sejarah</a>
-      <a href="#mekanisme" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Mekanisme Organisasi</a>
-      <a href="#kegiatan" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-inkBlack hover:bg-inkBlack/10">Aksi SPECTA</a>
-      <a href="#kontak" class="mobile-link block text-center mt-3 bg-inkBlack text-brandYellow font-bold py-3.5 rounded-full">Hubungi Kami & Sosmed</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0B2418]/95 backdrop-blur-md border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#sejarah" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-[#F7F5EE] hover:bg-white/10">Sejarah</a>
+      <a href="#mekanisme" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-[#F7F5EE] hover:bg-white/10">Mekanisme Organisasi</a>
+      <a href="#kegiatan" class="mobile-link block px-4 py-3 rounded-2xl font-bold text-[#F7F5EE] hover:bg-white/10">Aksi SPECTA</a>
+      <a href="#kontak" class="mobile-link block text-center mt-3 bg-[#D97706] text-[#F7F5EE] font-bold py-3.5 rounded-full">Hubungi Kami & Sosmed</a>
     </div>
   </header>
 
-  <!-- ==================== 2. HERO SECTION (DIMENSIONAL TOPOGRAPHIC INDIE — ANDROID READY) ==================== -->
-  <section id="beranda" class="relative hero-dimensional-bg min-h-[82dvh] flex flex-col justify-between pt-8 sm:pt-12 pb-8 sm:pb-12 border-b border-inkBlack/20 overflow-hidden">
+  <!-- ==================== 2. HERO SECTION (DEEP FOREST EXPEDITION — ANDROID READY) ==================== -->
+  <section id="beranda" class="relative hero-dimensional-bg min-h-[100dvh] flex flex-col justify-between pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden">
 
-    <!-- Layer 1: Pola Garis Kontur Peta Topografi (Inline SVG + Parallax Halus) -->
-    <div id="heroTopoLayer" class="pointer-events-none absolute -inset-6 opacity-[0.085] z-0" aria-hidden="true">
+    <!-- Layer 1: Pola Garis Kontur Peta Topografi (SVG opacity 0.07 + Parallax Halus) -->
+    <div id="heroTopoLayer" class="pointer-events-none absolute -inset-6 opacity-[0.07] z-0" aria-hidden="true">
       <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 720">
-        <g fill="none" stroke="#05260A" stroke-width="1.6">
+        <g fill="none" stroke="#F7F5EE" stroke-width="1.5">
           <path d="M-80,140 C120,60 280,220 480,150 C680,80 860,210 1080,120 C1160,90 1240,110 1290,140" />
           <path d="M-60,210 C150,120 310,280 520,210 C720,140 890,270 1120,180 C1190,155 1250,175 1300,205" />
           <path d="M-40,290 C180,200 350,350 560,280 C760,210 930,335 1150,255 C1210,235 1260,255 1310,285" />
@@ -134,8 +134,12 @@
       </svg>
     </div>
 
-    <!-- Layer 2: Tekstur Grain / Noise Halus (SVG FractalNoise) -->
-    <div class="pointer-events-none absolute inset-0 opacity-[0.045] z-0" aria-hidden="true">
+    <!-- Layer 2: Ambient Radial Glow Amber Hangat (#D97706, opacity 0.2) di Pojok Kanan Bawah -->
+    <div class="ambient-orb ambient-orb-emerald -top-28 -left-24 w-80 h-80 sm:w-[420px] sm:h-[420px]" style="opacity: 0.14;" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-amber -bottom-24 -right-24 w-80 h-80 sm:w-[460px] sm:h-[460px]" style="opacity: 0.2;" aria-hidden="true"></div>
+
+    <!-- Layer 3: Tekstur Grain / Noise Halus (SVG FractalNoise) -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.035] z-0" aria-hidden="true">
       <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <filter id="heroGrainFilter">
           <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
@@ -147,9 +151,15 @@
     <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
 
       <!-- Tengah: Tipografi Murni + Teks Raksasa SPECTA + Tombol CTA -->
-      <div class="relative my-auto py-12 sm:py-20 text-center">
-        <p class="hero-enter-1 relative z-10 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] text-inkBlack/80 mb-5 sm:mb-7">
-          Siswa Pecinta Alam Khatulistiwa
+      <div class="relative my-auto py-12 sm:py-16 text-center">
+        <p class="hero-enter-1 relative z-10 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#C7D8CE] mb-5 sm:mb-7 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+          <span>Siswa Pecinta Alam Khatulistiwa</span>
+          <span class="text-[#D97706]">•</span>
+          <span>Khatulistiwa</span>
+          <span class="text-[#D97706]">•</span>
+          <span class="font-mono tracking-[0.14em]">0°00'00" N</span>
+          <span class="text-[#D97706]">•</span>
+          <span class="font-mono tracking-[0.14em]">109°20'00" E</span>
         </p>
 
         <h1 class="sr-only">SPECTA</h1>
@@ -175,7 +185,7 @@
               <image id="letterImgA" href="images/WhatsApp Image 2026-12-08 at 09.47.30.jpeg" x="-50" y="-50" width="310" height="315" preserveAspectRatio="xMidYMid slice" />
             </pattern>
 
-            <!-- Mask Lingkaran Mengikuti Kursor/Sentuhan untuk Menampakkan Foto di Dalam Huruf -->
+            <!-- Mask Lingkaran Mengikuti Kursor/Sentuhan untuk Efek Sorot Terang Tambahan -->
             <radialGradient id="spectaMaskGrad" gradientUnits="userSpaceOnUse" cx="-999" cy="-999" r="210">
               <stop offset="0%" stop-color="#FFFFFF" />
               <stop offset="58%" stop-color="#FFFFFF" />
@@ -187,52 +197,64 @@
             </mask>
           </defs>
 
-          <!-- Layer 1 (Default): Teks SPECTA Hitam Minimalis Solid -->
-          <g font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif" font-size="242" font-weight="900" fill="#0A0A0A" text-anchor="middle">
-            <text x="105" y="198">S</text>
-            <text x="285" y="198">P</text>
-            <text x="462" y="198">E</text>
-            <text x="642" y="198">C</text>
-            <text x="822" y="198">T</text>
-            <text x="996" y="198">A</text>
+          <!-- Layer 1 (Default): Teks SPECTA Solid Putih Krem Hangat (#F7F5EE) dengan Font Bebas Neue -->
+          <g font-family="'Bebas Neue', 'Archivo Black', sans-serif" font-size="278" font-weight="400" letter-spacing="0.12em" fill="#F7F5EE" text-anchor="middle">
+            <text x="105" y="212">S</text>
+            <text x="285" y="212">P</text>
+            <text x="462" y="212">E</text>
+            <text x="642" y="212">C</text>
+            <text x="822" y="212">T</text>
+            <text x="996" y="212">A</text>
           </g>
 
-          <!-- Layer 2 (Muncul Saat Kursor/Sentuhan Diarahkan): Foto Otomatis Filter Abu-Abu (Grayscale) di Dalam Setiap Huruf -->
-          <g id="spectaPhotoRevealLayer" mask="url(#spectaRevealMask)" font-family="'Archivo Black', 'Plus Jakarta Sans', sans-serif" font-size="242" font-weight="900" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round" text-anchor="middle" style="opacity: 0; filter: grayscale(100%) contrast(1.08); transition: opacity 0.25s ease;" pointer-events="none">
-            <text x="105" y="198" fill="url(#patS)">S</text>
-            <text x="285" y="198" fill="url(#patP)">P</text>
-            <text x="462" y="198" fill="url(#patE)">E</text>
-            <text x="642" y="198" fill="url(#patC)">C</text>
-            <text x="822" y="198" fill="url(#patT)">T</text>
-            <text x="996" y="198" fill="url(#patA)">A</text>
+          <!-- Layer 2 (Spotlight Kursor/Sentuhan): Foto Kegiatan Filter Abu-Abu Muncul di Area Dekat Kursor -->
+          <g id="spectaPhotoRevealLayer" mask="url(#spectaRevealMask)" font-family="'Bebas Neue', 'Archivo Black', sans-serif" font-size="278" font-weight="400" letter-spacing="0.12em" stroke="rgba(247, 245, 238, 0.35)" stroke-width="1.6" stroke-linejoin="round" text-anchor="middle" style="filter: grayscale(100%) contrast(1.15) brightness(1.15);" pointer-events="none">
+            <text x="105" y="212" fill="url(#patS)">S</text>
+            <text x="285" y="212" fill="url(#patP)">P</text>
+            <text x="462" y="212" fill="url(#patE)">E</text>
+            <text x="642" y="212" fill="url(#patC)">C</text>
+            <text x="822" y="212" fill="url(#patT)">T</text>
+            <text x="996" y="212" fill="url(#patA)">A</text>
           </g>
         </svg>
 
-        <p class="hero-enter-2 mt-6 sm:mt-8 text-xs sm:text-sm font-semibold tracking-[0.14em] text-inkBlack/80">
+        <p class="hero-enter-2 mt-6 sm:mt-8 text-sm sm:text-base font-semibold tracking-[0.12em] text-[#F7F5EE]/90">
           SMA Negeri 6 Pontianak Timur — Kalimantan Barat
         </p>
+        <p class="hero-enter-2 mt-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#C7D8CE] flex items-center justify-center gap-2.5">
+          <span>TANGGUH</span>
+          <span class="text-[#D97706]">•</span>
+          <span>PEDULI</span>
+          <span class="text-[#D97706]">•</span>
+          <span>SOLIDARITAS</span>
+        </p>
 
-        <!-- Tombol CTA Utama (Gaya Kapsul Hitam, Teks Kuning, Ikon Panah) -->
-        <div class="hero-enter-3 mt-7 sm:mt-9 flex justify-center">
-          <a href="#kegiatan" class="btn-arrow-slide inline-flex items-center gap-2.5 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-7 py-3.5 rounded-full transition shadow-[0_10px_24px_rgba(10,10,10,0.22)]">
+        <!-- Tombol CTA Utama (Solid Amber #D97706 + Soft Amber Glow) -->
+        <div class="hero-enter-3 mt-8 sm:mt-10 flex justify-center">
+          <a href="#kegiatan" class="btn-arrow-slide hero-cta-amber inline-flex items-center gap-2.5 font-bold text-sm sm:text-base px-8 py-3.5">
             <span>Jelajahi Kegiatan</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
         </div>
       </div>
 
-      <!-- Garis Bawah Minimalis + Micro-Detail Koordinat Khatulistiwa + Smooth Bounce Arrow -->
-      <div class="pt-4 border-t border-inkBlack/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-inkBlack/80">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
-          <span>KHATULISTIWA</span>
-          <span class="opacity-40">•</span>
-          <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] text-inkBlack/70">0°00'00" N • 109°20'00" E</span>
-        </div>
-        <a href="#sejarah" aria-label="Gulir ke Sejarah" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-inkBlack/10 transition">
-          <i data-lucide="arrow-down" class="w-4 h-4 animate-smooth-bounce"></i>
+      <!-- Indikator Ikon Mouse "Scroll Down" di Bagian Bawah Hero -->
+      <div class="pb-4 flex flex-col items-center justify-center">
+        <a href="#sejarah" aria-label="Scroll Down ke Sejarah" class="group inline-flex flex-col items-center gap-2 text-[#C7D8CE]/80 hover:text-[#F7F5EE] transition">
+          <span class="w-6 h-10 rounded-full border-2 border-[#F7F5EE]/45 group-hover:border-[#D97706] flex justify-center pt-2 transition">
+            <span class="mouse-wheel-dot w-1 h-2 rounded-full bg-[#D97706]"></span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.24em]">Scroll Down</span>
         </a>
-        <span>SALAM LESTARI</span>
       </div>
+    </div>
+
+    <!-- Pembatas Siluet Pegunungan Tipis di Bawah Hero (Transisi Halus ke Section Sejarah #F7F5EE) -->
+    <div class="mountain-divider absolute bottom-0 left-0 right-0 z-10" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,62 L180,34 L350,56 L540,22 L730,52 L920,20 L1110,50 L1290,28 L1440,52 L1440,90 L0,90 Z" fill="#F7F5EE" opacity="0.25" />
+        <path d="M0,74 L220,42 L410,66 L610,30 L810,62 L1010,26 L1200,58 L1360,38 L1440,58 L1440,90 L0,90 Z" fill="#F7F5EE" />
+      </svg>
     </div>
   </section>
 
@@ -259,9 +281,26 @@
     </div>
   </div>
 
-  <!-- ==================== 3. BAGIAN "SEJARAH" (LATAR PUTIH LEMBUT) ==================== -->
-  <section id="sejarah" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- ==================== 3. BAGIAN "SEJARAH" (WARM CREAM -> SOFT SAGE + TOPOGRAFI) ==================== -->
+  <section id="sejarah" class="relative section-sejarah-bg pt-16 sm:pt-24 pb-20 sm:pb-28 overflow-hidden">
+    <!-- Pola Garis Topografi Samar (Inline SVG) -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.06] z-0" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 700">
+        <g fill="none" stroke="#0F2419" stroke-width="1.4">
+          <path d="M-60,110 C180,35 380,190 610,120 C840,50 1010,175 1260,95" />
+          <path d="M-40,210 C200,130 410,275 640,210 C870,145 1030,260 1270,185" />
+          <path d="M-50,320 C190,245 400,385 650,315 C890,245 1040,360 1280,290" />
+          <path d="M-30,435 C210,365 420,495 670,425 C900,360 1060,465 1270,400" />
+          <path d="M-40,555 C210,485 430,605 690,540 C920,480 1070,575 1280,520" />
+          <ellipse cx="220" cy="180" rx="150" ry="70" transform="rotate(-10 220 180)" />
+          <ellipse cx="220" cy="180" rx="95" ry="42" transform="rotate(-10 220 180)" />
+          <ellipse cx="980" cy="490" rx="170" ry="80" transform="rotate(8 980 490)" />
+          <ellipse cx="980" cy="490" rx="108" ry="48" transform="rotate(8 980 490)" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Deretan Foto Animasi Kanan ke Kiri (Terus Bergerak + Bisa Digulir Manual) -->
       <div id="sejarahStripViewport" class="sejarah-strip-viewport reveal">
@@ -270,19 +309,19 @@
         </div>
       </div>
 
-      <!-- Judul Besar + Deskripsi Sejarah & Tombol Pil Kuning Matahari Kanan -->
+      <!-- Judul Besar + Deskripsi Sejarah & Tombol Modern Amber -->
       <div class="mt-10 sm:mt-12 reveal">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack mb-4">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-[#0F2419]/10 border border-[#0F2419]/15 text-xs font-extrabold uppercase tracking-widest text-[#0F2419] mb-4">
           Berdiri Sejak 15 Februari 2010
         </span>
-        <h2 class="font-display text-4xl sm:text-6xl text-inkBlack tracking-tight">
+        <h2 class="font-display text-4xl sm:text-6xl text-[#0F2419] tracking-tight">
           Sejarah
         </h2>
         <div class="mt-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <p class="max-w-2xl text-base sm:text-xl text-inkBlack/85 leading-relaxed font-medium">
-            Sispala Specta (Siswa Pecinta Alam Khatulistiwa) merupakan organisasi ekstrakurikuler kepecintaalaman di <strong>SMA Negeri 6 Pontianak</strong> yang resmi berdiri pada <strong>15 Februari 2010</strong>.
+          <p class="max-w-2xl text-base sm:text-xl text-[#0F2419]/80 leading-relaxed font-medium">
+            Sispala Specta (Siswa Pecinta Alam Khatulistiwa) merupakan organisasi ekstrakurikuler kepecintaalaman di <strong class="text-[#0F2419]">SMA Negeri 6 Pontianak</strong> yang resmi berdiri pada <strong class="text-[#0F2419]">15 Februari 2010</strong>.
           </p>
-          <button type="button" onclick="openSejarahModal()" class="btn-arrow-slide inline-flex items-center justify-center gap-2 bg-brandYellow hover:bg-brandYellowDark text-inkBlack border-2 border-inkBlack font-bold text-sm sm:text-base px-8 py-4 rounded-full transition shrink-0 shadow-[3px_3px_0_#0A0A0A] hover:shadow-[5px_5px_0_#0A0A0A] cursor-pointer">
+          <button type="button" onclick="openSejarahModal()" class="btn-arrow-slide expedition-btn-amber inline-flex items-center justify-center gap-2 font-bold text-sm sm:text-base px-8 py-4 shrink-0 cursor-pointer">
             <span>Lihat sejarah kami</span>
             <i data-lucide="layers" class="w-4 h-4"></i>
           </button>
@@ -291,107 +330,146 @@
     </div>
   </section>
 
-  <!-- ==================== 4. MEKANISME ORGANISASI (TAHAP 1, 2, 3) ==================== -->
-  <section id="mekanisme" class="bg-white py-16 sm:py-24 border-b border-inkBlack/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Pembatas Siluet Pegunungan (Transisi Sejarah Terang -> Mekanisme Gelap) -->
+  <div class="mountain-divider bg-[#EBF1EA]" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,62 L140,34 L270,54 L430,18 L610,50 L790,14 L960,46 L1130,22 L1290,48 L1440,26 L1440,90 L0,90 Z" fill="#1B3B2B" opacity="0.35" />
+      <path d="M0,74 L190,42 L340,64 L520,26 L700,58 L880,22 L1060,56 L1240,30 L1440,54 L1440,90 L0,90 Z" fill="#0F2419" />
+    </svg>
+  </div>
+
+  <!-- ==================== 4. MEKANISME ORGANISASI (DEEP FOREST GREEN + GLASSMORPHISM) ==================== -->
+  <section id="mekanisme" class="relative section-mekanisme-bg py-16 sm:py-24 overflow-hidden">
+    <!-- Pola Garis Topografi Samar (Inline SVG) -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.065] z-0" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 720">
+        <g fill="none" stroke="#E2F5E9" stroke-width="1.3">
+          <path d="M-80,130 C160,55 340,205 560,135 C780,65 960,195 1260,115" />
+          <path d="M-60,245 C180,170 370,310 600,240 C830,175 990,295 1270,220" />
+          <path d="M-50,365 C200,290 390,425 630,355 C860,290 1020,405 1280,335" />
+          <path d="M-40,490 C210,415 410,545 660,475 C890,410 1040,515 1280,455" />
+          <path d="M-30,610 C220,540 430,655 680,590 C910,530 1060,625 1290,570" />
+          <ellipse cx="1010" cy="180" rx="155" ry="74" transform="rotate(12 1010 180)" />
+          <ellipse cx="1010" cy="180" rx="96" ry="44" transform="rotate(12 1010 180)" />
+          <ellipse cx="180" cy="540" rx="160" ry="76" transform="rotate(-14 180 540)" />
+          <ellipse cx="180" cy="540" rx="98" ry="45" transform="rotate(-14 180 540)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Ambient Radial Glows (Hijau Zamrud & Amber Khatulistiwa) -->
+    <div class="ambient-orb ambient-orb-emerald -top-24 -left-24 w-80 h-80 sm:w-[420px] sm:h-[420px]" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-amber -bottom-28 -right-24 w-80 h-80 sm:w-[440px] sm:h-[440px]" aria-hidden="true"></div>
+
+    <!-- Partikel Cahaya Kunang-Kunang / Bara Api Unggun -->
+    <div class="firefly-layer" aria-hidden="true">
+      <span class="firefly" style="left: 12%; bottom: 18%; animation-delay: 0s; animation-duration: 9s;"></span>
+      <span class="firefly" style="left: 28%; bottom: 10%; animation-delay: 2.2s; animation-duration: 11s;"></span>
+      <span class="firefly" style="left: 48%; bottom: 22%; animation-delay: 4.1s; animation-duration: 8.5s;"></span>
+      <span class="firefly" style="left: 67%; bottom: 14%; animation-delay: 1.4s; animation-duration: 10.5s;"></span>
+      <span class="firefly" style="left: 84%; bottom: 20%; animation-delay: 3.3s; animation-duration: 9.5s;"></span>
+      <span class="firefly" style="left: 91%; bottom: 32%; animation-delay: 5.2s; animation-duration: 12s;"></span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Header Editorial -->
       <div class="reveal">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-brandYellow border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack mb-4">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-[#D97706]/20 border border-[#D97706]/40 text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-4">
           Alur Resmi Organisasi
         </span>
-        <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
+        <h2 class="font-display text-4xl sm:text-5xl text-white tracking-tight">
           Mekanisme Organisasi
         </h2>
       </div>
 
-      <!-- 3 Kartu Kolom Editorial (Kecil saat Awal, Memanjang ke Bawah saat Ditekan) -->
+      <!-- 3 Kartu Kolom Glassmorphism (Kecil saat Awal, Memanjang ke Bawah saat Ditekan) -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12 items-start">
 
         <!-- TAHAP 1 -->
-        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-100 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-100 card-interactive expedition-glass-card p-6 sm:p-7 cursor-pointer select-none">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandGreen border border-inkBlack text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
                 TAHAP 1
               </div>
-              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+              <h3 class="font-display text-xl sm:text-2xl text-white mt-4 leading-snug">
                 LATIHAN SEBELUM PENGUKUHAN
               </h3>
             </div>
-            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/30 flex items-center justify-center shrink-0 text-inkBlack">
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center shrink-0 text-white/85">
               <i data-lucide="chevron-down" class="w-5 h-5"></i>
             </span>
           </div>
           <div class="tahap-body">
             <div>
-              <p class="mt-4 text-sm text-inkBlack/80 leading-relaxed">
+              <p class="mt-4 text-sm text-emerald-50/75 leading-relaxed">
                 Pembekalan materi dasar kepecintaalaman serta pemantapan fisik dan mental di lingkungan SMA Negeri 6 Pontianak Timur sebagai syarat menuju pelantikan.
               </p>
-              <ul class="mt-5 pt-5 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+              <ul class="mt-5 pt-5 border-t border-white/12 space-y-2.5 text-sm font-semibold text-white/90">
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Latihan Fisik, Mental & Kedisiplinan</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Navigasi Darat (Peta & Kompas)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>P3K Lapangan & Teknik Survival</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandGreenDark"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Pengenalan Kode Etik Pencinta Alam</span>
                 </li>
               </ul>
-              <div class="mt-6 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+              <div class="mt-6 pt-4 border-t border-white/12 text-xs font-extrabold uppercase tracking-wider text-emerald-300/75">
                 Wajib Calon Anggota
               </div>
             </div>
           </div>
         </div>
 
-        <!-- TAHAP 2 (Sorotan Hijau Logo) -->
-        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-200 card-interactive bg-brandGreen border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+        <!-- TAHAP 2 (Sorotan Glassmorphism Aksen Amber Khatulistiwa) -->
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-200 card-interactive expedition-glass-card-highlight p-6 sm:p-7 cursor-pointer select-none">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkBlack text-brandYellow text-xs font-extrabold uppercase tracking-wider">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D97706]/25 border border-[#D97706]/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
                 TAHAP 2
               </div>
-              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+              <h3 class="font-display text-xl sm:text-2xl text-white mt-4 leading-snug">
                 PENGUKUHAN
               </h3>
             </div>
-            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/40 flex items-center justify-center shrink-0 text-inkBlack">
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-amber-400/30 bg-amber-400/10 flex items-center justify-center shrink-0 text-amber-300">
               <i data-lucide="chevron-down" class="w-5 h-5"></i>
             </span>
           </div>
           <div class="tahap-body">
             <div>
-              <p class="mt-4 text-sm text-inkBlack/85 leading-relaxed font-medium">
+              <p class="mt-4 text-sm text-emerald-50/80 leading-relaxed font-medium">
                 Pelantikan resmi di alam terbuka sebagai momen sakral pengesahan keanggotaan penuh dalam keluarga besar SPECTA SMA Negeri 6 Pontianak Timur.
               </p>
-              <ul class="mt-5 pt-5 border-t border-inkBlack/20 space-y-2.5 text-sm font-bold text-inkBlack">
+              <ul class="mt-5 pt-5 border-t border-white/12 space-y-2.5 text-sm font-semibold text-white/95">
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-amber-400"></i>
                   <span>Aplikasi Langsung Materi di Alam Terbuka</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-amber-400"></i>
                   <span>Manajemen Camp & Kerja Sama Regu</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-amber-400"></i>
                   <span>Pengucapan Janji & Penyematan Atribut</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-amber-400"></i>
                   <span>Resmi Menjadi Anggota Penuh SPECTA</span>
                 </li>
               </ul>
-              <div class="mt-6 pt-4 border-t border-inkBlack/20 text-xs font-extrabold uppercase tracking-wider text-inkBlack">
+              <div class="mt-6 pt-4 border-t border-white/12 text-xs font-extrabold uppercase tracking-wider text-amber-300">
                 Pelantikan Resmi Anggota
               </div>
             </div>
@@ -399,44 +477,44 @@
         </div>
 
         <!-- TAHAP 3 -->
-        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-300 card-interactive bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-7 cursor-pointer select-none">
+        <div onclick="toggleTahapCard(this)" role="button" tabindex="0" class="tahap-card reveal delay-300 card-interactive expedition-glass-card p-6 sm:p-7 cursor-pointer select-none">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white border border-inkBlack text-xs font-extrabold uppercase tracking-wider">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
                 TAHAP 3
               </div>
-              <h3 class="font-display text-xl sm:text-2xl text-inkBlack mt-4 leading-snug">
+              <h3 class="font-display text-xl sm:text-2xl text-white mt-4 leading-snug">
                 AKSI & EKSPEDISI
               </h3>
             </div>
-            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-inkBlack/30 flex items-center justify-center shrink-0 text-inkBlack">
+            <span class="tahap-chevron mt-1 w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center shrink-0 text-white/85">
               <i data-lucide="chevron-down" class="w-5 h-5"></i>
             </span>
           </div>
           <div class="tahap-body">
             <div>
-              <p class="mt-4 text-sm text-inkBlack/80 leading-relaxed">
+              <p class="mt-4 text-sm text-emerald-50/75 leading-relaxed">
                 Kegiatan lanjutan bagi anggota yang telah dikukuhkan untuk berkontribusi nyata bagi alam Kalimantan Barat dan masyarakat sekitar.
               </p>
-              <ul class="mt-5 pt-5 border-t border-inkBlack/15 space-y-2.5 text-sm font-semibold text-inkBlack">
+              <ul class="mt-5 pt-5 border-t border-white/12 space-y-2.5 text-sm font-semibold text-white/90">
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Jelajah Alam & Gunung Kalimantan Barat</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Konservasi & Penanaman Pohon</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Aksi Bersih Lingkungan & Sekolah</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-brandRed"></i>
+                  <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
                   <span>Pengabdian Sosial & Kesiapsiagaan</span>
                 </li>
               </ul>
-              <div class="mt-6 pt-4 border-t border-inkBlack/15 text-xs font-extrabold uppercase tracking-wider text-inkBlack/60">
+              <div class="mt-6 pt-4 border-t border-white/12 text-xs font-extrabold uppercase tracking-wider text-emerald-300/75">
                 Program Anggota Resmi
               </div>
             </div>
@@ -447,16 +525,24 @@
     </div>
   </section>
 
-  <!-- ==================== 5. AKSI SPECTA ==================== -->
-  <section id="kegiatan" class="bg-softBg py-16 sm:py-24 border-b border-inkBlack/15">
+  <!-- Pembatas Siluet Pegunungan (Transisi Mekanisme Gelap -> Aksi SPECTA Terang) -->
+  <div class="mountain-divider bg-[#1B3B2B]" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,56 L170,28 L330,52 L510,16 L690,48 L880,18 L1060,46 L1240,24 L1440,50 L1440,90 L0,90 Z" fill="#EEF3EE" opacity="0.32" />
+      <path d="M0,70 L210,36 L390,62 L580,26 L770,58 L970,22 L1160,54 L1320,34 L1440,56 L1440,90 L0,90 Z" fill="#EEF3EE" />
+    </svg>
+  </div>
+
+  <!-- ==================== 5. AKSI SPECTA (PALE MIST / SAGE MUDA) ==================== -->
+  <section id="kegiatan" class="section-galeri-bg py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Judul Showcase Kegiatan -->
       <div class="reveal">
-        <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-tight">
+        <h2 class="font-display text-4xl sm:text-5xl text-[#0F2419] tracking-tight">
           Aksi SPECTA
         </h2>
-        <p class="mt-2 text-inkBlack/75 text-base">
+        <p class="mt-2 text-[#0F2419]/75 text-base">
           Dokumentasi kegiatan unggulan kami. Geser ke kanan/kiri atau klik kartu untuk melihat detail.
         </p>
       </div>
@@ -464,7 +550,7 @@
       <!-- Baris Horizontal Aksi SPECTA + Tombol Panah di Sisi Kiri & Kanan -->
       <div class="relative mt-10">
         <!-- Tombol Kiri -->
-        <button type="button" onclick="scrollGaleriBy(-1)" aria-label="Geser Kiri" class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-inkBlack hover:text-brandYellow border-2 border-inkBlack text-inkBlack flex items-center justify-center shadow-lg transition cursor-pointer">
+        <button type="button" onclick="scrollGaleriBy(-1)" aria-label="Geser Kiri" class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white/95 hover:bg-[#0F2419] hover:text-amber-400 border border-[#0F2419]/15 text-[#0F2419] flex items-center justify-center shadow-[0_12px_32px_rgba(15,36,25,0.12)] transition cursor-pointer">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
 
@@ -474,7 +560,7 @@
         </div>
 
         <!-- Tombol Kanan -->
-        <button type="button" onclick="scrollGaleriBy(1)" aria-label="Geser Kanan" class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-inkBlack hover:text-brandYellow border-2 border-inkBlack text-inkBlack flex items-center justify-center shadow-lg transition cursor-pointer">
+        <button type="button" onclick="scrollGaleriBy(1)" aria-label="Geser Kanan" class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white/95 hover:bg-[#0F2419] hover:text-amber-400 border border-[#0F2419]/15 text-[#0F2419] flex items-center justify-center shadow-[0_12px_32px_rgba(15,36,25,0.12)] transition cursor-pointer">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
@@ -507,9 +593,31 @@
     </div>
   </section>
 
-  <!-- ==================== 7. HUBUNGI KAMI & MEDIA SOSIAL (LOGO SISPALA KIRI + LOGO SOSMED KANAN) ==================== -->
-  <section id="kontak" class="bg-white py-16 sm:py-24 border-b border-inkBlack/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Pembatas Siluet Pegunungan (Transisi Banner -> Hubungi Kami Dark Moss) -->
+  <div class="mountain-divider bg-[#0A0A0A]" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,58 L160,30 L320,54 L500,20 L690,50 L870,18 L1060,48 L1250,24 L1440,52 L1440,90 L0,90 Z" fill="#1B3B2B" opacity="0.35" />
+      <path d="M0,72 L200,40 L380,64 L570,28 L760,60 L960,24 L1150,56 L1330,34 L1440,58 L1440,90 L0,90 Z" fill="#0B1711" />
+    </svg>
+  </div>
+
+  <!-- ==================== 7. HUBUNGI KAMI & MEDIA SOSIAL (DARK MOSS + AMBER ACCENTS + AMBIENT GLOW) ==================== -->
+  <section id="kontak" class="relative section-kontak-bg py-16 sm:py-24 border-b border-white/10 overflow-hidden">
+    <!-- Ambient Radial Glows (Hijau Zamrud & Amber Khatulistiwa) -->
+    <div class="ambient-orb ambient-orb-emerald -top-28 -right-24 w-80 h-80 sm:w-[420px] sm:h-[420px]" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-amber -bottom-28 -left-24 w-80 h-80 sm:w-[440px] sm:h-[440px]" aria-hidden="true"></div>
+
+    <!-- Partikel Cahaya Kunang-Kunang / Bara Api Unggun -->
+    <div class="firefly-layer" aria-hidden="true">
+      <span class="firefly" style="left: 10%; bottom: 16%; animation-delay: 0.6s; animation-duration: 10s;"></span>
+      <span class="firefly" style="left: 25%; bottom: 24%; animation-delay: 2.8s; animation-duration: 9s;"></span>
+      <span class="firefly" style="left: 44%; bottom: 12%; animation-delay: 1.5s; animation-duration: 11.5s;"></span>
+      <span class="firefly" style="left: 63%; bottom: 20%; animation-delay: 4.2s; animation-duration: 8.8s;"></span>
+      <span class="firefly" style="left: 80%; bottom: 14%; animation-delay: 2.0s; animation-duration: 10.2s;"></span>
+      <span class="firefly" style="left: 92%; bottom: 28%; animation-delay: 5.0s; animation-duration: 11s;"></span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
@@ -524,14 +632,14 @@
               onerror="this.style.display='none';"
             />
           </div>
-          <span class="slide-from-left delay-100 mt-4 inline-block px-4 py-1.5 rounded-full bg-brandYellow border border-inkBlack text-xs font-extrabold uppercase tracking-widest text-inkBlack">
+          <span class="slide-from-left delay-100 mt-4 inline-block px-4 py-1.5 rounded-full bg-[#D97706]/20 border border-[#D97706]/40 text-xs font-extrabold uppercase tracking-widest text-amber-300">
             Info & Media Sosial
           </span>
-          <h2 class="slide-from-left delay-200 font-display text-4xl sm:text-5xl text-inkBlack tracking-tight mt-3">
+          <h2 class="slide-from-left delay-200 font-display text-4xl sm:text-5xl text-white tracking-tight mt-3">
             Hubungi Kami
           </h2>
-          <p class="slide-from-left delay-300 mt-3 text-inkBlack/75 text-base max-w-md">
-            Klik salah satu logo media sosial di sebelah kanan untuk melihat keterangan dan terhubung langsung dengan <strong>SPECTA SMA Negeri 6 Pontianak</strong>.
+          <p class="slide-from-left delay-300 mt-3 text-white/75 text-base max-w-md">
+            Klik salah satu logo media sosial di sebelah kanan untuk melihat keterangan dan terhubung langsung dengan <strong class="text-amber-300">SPECTA SMA Negeri 6 Pontianak</strong>.
           </p>
         </div>
 
@@ -541,31 +649,31 @@
             <!-- Dirender melalui JavaScript (Maksimal 4: 2 Atas, 2 Bawah) -->
           </div>
 
-          <!-- Panel Keterangan Animasi (Muncul saat Logo Ditekan) -->
+          <!-- Panel Keterangan Animasi (Muncul saat Logo Ditekan — Dark Glassmorphism) -->
           <div id="contactDetailContainer" class="mt-8 hidden w-full max-w-xl">
-            <div id="contactDetailCard" class="contact-detail-animate bg-softBg border-2 border-inkBlack rounded-3xl p-6 sm:p-8 text-left shadow-[6px_6px_0_#0A0A0A]">
+            <div id="contactDetailCard" class="contact-detail-animate expedition-glass-card p-6 sm:p-8 text-left">
               <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-3.5">
-                  <div id="cdIconWrap" class="w-14 h-14 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div id="cdIconWrap" class="w-14 h-14 flex items-center justify-center shrink-0 overflow-hidden text-amber-400">
                     <i id="cdIcon" data-lucide="instagram" class="w-8 h-8"></i>
                   </div>
                   <div>
-                    <p id="cdLabel" class="text-xs font-extrabold uppercase tracking-widest text-inkBlack/60">Instagram</p>
-                    <h3 id="cdValue" class="font-display text-xl sm:text-2xl text-inkBlack break-all">@specta.sman6ptk</h3>
+                    <p id="cdLabel" class="text-xs font-extrabold uppercase tracking-widest text-amber-300/85">Instagram</p>
+                    <h3 id="cdValue" class="font-display text-xl sm:text-2xl text-white break-all">@specta.sman6ptk</h3>
                   </div>
                 </div>
-                <button type="button" onclick="closeContactDetail()" aria-label="Tutup" class="p-2 rounded-full hover:bg-inkBlack/10 text-inkBlack transition">
+                <button type="button" onclick="closeContactDetail()" aria-label="Tutup" class="p-2 rounded-full hover:bg-white/10 text-white/80 transition">
                   <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
               </div>
-              <p id="cdDesc" class="mt-4 text-sm sm:text-base text-inkBlack/80 leading-relaxed"></p>
-              <div class="mt-6 pt-5 border-t border-inkBlack/15 flex flex-wrap items-center gap-3">
-                <a id="cdLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-arrow-slide inline-flex items-center gap-2 bg-inkBlack hover:bg-neutral-800 text-brandYellow font-bold text-sm px-6 py-3 rounded-full transition">
+              <p id="cdDesc" class="mt-4 text-sm sm:text-base text-white/75 leading-relaxed"></p>
+              <div class="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center gap-3">
+                <a id="cdLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-arrow-slide expedition-btn-amber inline-flex items-center gap-2 font-bold text-sm px-6 py-3">
                   <span id="cdLinkText">Kunjungi</span>
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </a>
-                <button id="cdCopyBtn" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-brandYellow text-inkBlack border-2 border-inkBlack font-bold text-sm px-5 py-2.5 rounded-full transition">
-                  <i data-lucide="copy" class="w-4 h-4"></i>
+                <button id="cdCopyBtn" type="button" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold text-sm px-5 py-2.5 rounded-[16px] transition">
+                  <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
                   <span>Salin</span>
                 </button>
               </div>
@@ -577,8 +685,8 @@
     </div>
   </section>
 
-  <!-- ==================== 8. MODERN EDITORIAL DARK FOOTER ==================== -->
-  <footer class="relative bg-inkBlack text-white overflow-hidden footer-grid-pattern">
+  <!-- ==================== 8. MODERN EDITORIAL DARK FOOTER (DARK MOSS + AMBER ACCENTS) ==================== -->
+  <footer class="relative section-footer-bg text-white overflow-hidden footer-grid-pattern">
     <!-- Ambient Logo-Tinted Glows -->
     <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full footer-glow-green"></div>
     <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full footer-glow-yellow"></div>
@@ -586,7 +694,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
 
       <!-- Main 2-Column Footer Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12 items-start">
 
         <!-- Kolom 1: Identitas Brand & Logo (7 Kolom) -->
         <div class="lg:col-span-7 space-y-5">
@@ -603,25 +711,25 @@
             </div>
             <div>
               <p class="font-display text-2xl tracking-tight text-white leading-none">SPECTA</p>
-              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brandYellow mt-1">15 Februari 2010</p>
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D97706] mt-1">15 Februari 2010</p>
             </div>
           </a>
         </div>
 
         <!-- Kolom 2: Basecamp & Kontak Ringkas (5 Kolom) -->
         <div class="lg:col-span-5">
-          <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-brandYellow mb-4">Basecamp</h4>
-          <div class="space-y-3 text-sm text-white/70">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#D97706] mb-4">Basecamp</h4>
+          <div class="space-y-3 text-sm text-white/75">
             <p class="flex items-start gap-2.5">
-              <i data-lucide="map-pin" class="w-4 h-4 text-brandGreen shrink-0 mt-0.5"></i>
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#D97706] shrink-0 mt-0.5"></i>
               <span>Jl. Tani, Tanjung Hulu, Pontianak Timur, Kalimantan Barat</span>
             </p>
             <p class="flex items-center gap-2.5">
-              <i data-lucide="phone" class="w-4 h-4 text-brandYellow shrink-0"></i>
+              <i data-lucide="phone" class="w-4 h-4 text-[#D97706] shrink-0"></i>
               <span data-cms-text="whatsapp">+62 812-3456-7890</span>
             </p>
             <p class="flex items-center gap-2.5">
-              <i data-lucide="mail" class="w-4 h-4 text-brandRed shrink-0"></i>
+              <i data-lucide="mail" class="w-4 h-4 text-[#D97706] shrink-0"></i>
               <span data-cms-text="email" class="break-all">specta.sman6ptk@gmail.com</span>
             </p>
           </div>
@@ -631,7 +739,7 @@
 
       <!-- Bottom Bar -->
       <div class="pt-7 flex items-center justify-center sm:justify-between text-xs text-white/55">
-        <span>&copy; 2026 <strong class="text-white">SPECTA</strong> — Sispala SMA Negeri 6 Pontianak Timur.</span>
+        <span>&copy; 2026 <strong class="text-amber-300">SPECTA</strong> — Sispala SMA Negeri 6 Pontianak Timur.</span>
       </div>
     </div>
   </footer>
@@ -981,7 +1089,7 @@
       // Duplikasi 2x agar loop animasi kanan-ke-kiri mulus tanpa putus
       const items = [...photos, ...photos];
       track.innerHTML = items.map((item, i) => `
-        <div class="w-[290px] sm:w-[420px] aspect-[4/3] bg-white border-2 border-inkBlack rounded-2xl overflow-hidden shrink-0 shadow-[4px_4px_0_#0A0A0A] select-none">
+        <div class="w-[290px] sm:w-[420px] aspect-[4/3] bg-white border border-[#0F2419]/12 rounded-[18px] overflow-hidden shrink-0 shadow-[0_12px_32px_rgba(15,36,25,0.08)] select-none">
           <img
             src="${item.src}"
             alt="Dokumentasi Sejarah SPECTA ${i + 1}"
@@ -1052,11 +1160,11 @@
       galeriData.forEach((item, index) => {
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'reveal visible card-interactive group text-left bg-inkBlack text-white border-2 border-inkBlack rounded-3xl overflow-hidden flex flex-col justify-between shrink-0 w-[82vw] sm:w-[340px] lg:w-[380px] select-none focus:outline-none focus:ring-2 focus:ring-brandGreen';
-        const fallback = item.fallback || 'https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA';
+        card.className = 'reveal visible card-interactive group text-left bg-[#0F2419] text-white border border-[#0F2419]/12 rounded-[20px] shadow-[0_12px_32px_rgba(15,36,25,0.12)] overflow-hidden flex flex-col justify-between shrink-0 w-[82vw] sm:w-[340px] lg:w-[380px] select-none focus:outline-none focus:ring-2 focus:ring-emerald-500';
+        const fallback = item.fallback || 'https://placehold.co/800x600/0F2419/22C55E?text=AKSI+SPECTA';
         card.innerHTML = `
-          <div class="p-3 bg-inkBlack border-b border-white/15">
-            <div class="aspect-[4/3] overflow-hidden border border-white/20 rounded-xl bg-neutral-900">
+          <div class="p-3 bg-[#0F2419] border-b border-white/10">
+            <div class="aspect-[4/3] overflow-hidden border border-white/12 rounded-[14px] bg-[#0B1711]">
               <img
                 src="${item.img}"
                 alt="${item.judul}"
@@ -1068,7 +1176,7 @@
             </div>
           </div>
           <div class="p-6">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-brandYellow">${item.kategori}</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">${item.kategori}</span>
             <h3 class="font-display text-xl text-white mt-1">${item.judul}</h3>
             <p class="mt-2 text-sm text-white/75 leading-relaxed">${item.caption}</p>
           </div>
@@ -1214,17 +1322,17 @@
         btn.type = 'button';
         btn.setAttribute('data-contact-idx', idx);
         btn.setAttribute('aria-label', item.label || item.shortName);
-        btn.className = 'slide-from-left contact-logo-btn flex flex-col items-center justify-center gap-2 text-inkBlack cursor-pointer p-2';
+        btn.className = 'slide-from-left contact-logo-btn flex flex-col items-center justify-center gap-2 text-white/90 cursor-pointer p-2';
         btn.style.transitionDelay = `${120 + idx * 120}ms`;
         if (activeContactIndex === idx) btn.classList.add('active');
 
         const visualHtml = item.customLogo
           ? `<img src="${item.customLogo}" alt="${item.label}" class="w-24 h-24 sm:w-28 sm:h-28 object-contain" />`
-          : `<i data-lucide="${item.icon || 'globe'}" class="w-20 h-20 sm:w-24 sm:h-24 text-inkBlack"></i>`;
+          : `<i data-lucide="${item.icon || 'globe'}" class="w-20 h-20 sm:w-24 sm:h-24 text-amber-400"></i>`;
 
         btn.innerHTML = `
           ${visualHtml}
-          <span class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-inkBlack mt-1">${item.shortName || item.label}</span>
+          <span class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white/90 mt-1">${item.shortName || item.label}</span>
         `;
         btn.addEventListener('click', () => selectContactLogo(idx));
         grid.appendChild(btn);
