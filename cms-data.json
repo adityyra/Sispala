@@ -1,0 +1,216 @@
+{
+  "logo": "images/uploads/logo-web.webp",
+  "images": {
+    "hero1": "images/uploads/halaman-hero1.jpg",
+    "hero2": "images/uploads/halaman-hero2.jpg",
+    "hero3": "images/uploads/halaman-hero3.jpg",
+    "misi1": "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
+    "misi2": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80",
+    "banner": "images/uploads/halaman-banner.jpg"
+  },
+  "imagePositions": {
+    "hero1": "50% 50%",
+    "hero2": "50% 50%",
+    "hero3": "50% 50%",
+    "banner": "50% 88%"
+  },
+  "letterPhotos": {
+    "S": {
+      "src": "images/uploads/teks-specta-S.jpg",
+      "pos": "50% 50%"
+    },
+    "P": {
+      "src": "images/uploads/teks-specta-P.jpg",
+      "pos": "50% 50%"
+    },
+    "E": {
+      "src": "images/uploads/teks-specta-E.jpg",
+      "pos": "50% 50%"
+    },
+    "C": {
+      "src": "images/uploads/teks-specta-C.jpg",
+      "pos": "50% 100%"
+    },
+    "T": {
+      "src": "images/uploads/teks-specta-T.jpg",
+      "pos": "50% 100%"
+    },
+    "A": {
+      "src": "images/uploads/teks-specta-A.jpg",
+      "pos": "50% 89%"
+    }
+  },
+  "sejarahStripPhotos": [
+    {
+      "src": "images/uploads/sejarah-atas-1.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-2.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-3.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-4.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/sejarah-atas-7.jpg",
+      "pos": "50% 50%"
+    }
+  ],
+  "sejarahModalPhotos": [
+    {
+      "src": "images/uploads/lihat-sejarah-1.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-2.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-3.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-4.jpg",
+      "pos": "50% 100%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-7.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-8.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-9.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "src": "images/uploads/lihat-sejarah-10.jpg",
+      "pos": "50% 50%"
+    }
+  ],
+  "contact": {
+    "instagram": "@specta.sman6ptk",
+    "whatsapp": "+62 812-3456-7890",
+    "tiktok": "@specta.sman6ptk",
+    "email": "specta.sman6ptk@gmail.com",
+    "jadwal": "Jumat & Sabtu • 15.00 – 17.30 WIB"
+  },
+  "socials": [
+    {
+      "id": "soc-1796777180347",
+      "shortName": "Intagram",
+      "label": "INSTAGRAM",
+      "value": "@sispala_specta_sman6",
+      "url": "https://www.instagram.com/sispala_specta_sman6?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==",
+      "linkText": "Instagram Resmi Specta",
+      "desc": "mmmm",
+      "icon": "globe",
+      "customLogo": "images/uploads/sosmed-1.webp"
+    }
+  ],
+  "gallery": [
+    {
+      "img": "images/uploads/aksi-1.jpg",
+      "pos": "48% 50%",
+      "kategori": "Pertemuan Pertama",
+      "judul": "Agenda Pertama",
+      "caption": "Pembinaan kebugaran fisik, pembacaan kompas, dan orientasi medan bagi calon anggota sebelum pengukuhan.",
+      "fallback": "https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA",
+      "subPhotos": [
+        {
+          "src": "images/uploads/aksi-1-keliling-1.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-1-keliling-2.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-1-keliling-3.jpg",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "img": "images/uploads/aksi-2.jpg",
+      "pos": "51% 52%",
+      "kategori": "Anniversary Specta",
+      "judul": "15 Tahun Sispala Specta",
+      "caption": "Momen sakral pelantikan di alam terbuka dan penyematan atribut resmi keluarga besar SPECTA.",
+      "fallback": "https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA",
+      "subPhotos": [
+        {
+          "src": "images/uploads/aksi-2-keliling-1.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-2-keliling-2.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-2-keliling-3.jpg",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "img": "images/uploads/aksi-3.jpg",
+      "kategori": "Kegiatan Eksternal",
+      "judul": "Panjat Tebing",
+      "caption": "Panjat Tebing dengan sispala lain",
+      "fallback": "https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA",
+      "subPhotos": [
+        {
+          "src": "images/uploads/aksi-3-keliling-1.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-3-keliling-2.jpg",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "img": "images/uploads/aksi-4.jpg",
+      "pos": "50% 51%",
+      "kategori": "Pengenalan Specta Di MPLS",
+      "judul": "Specta MPLS",
+      "caption": "jdhufcchehchhddd",
+      "fallback": "https://placehold.co/800x600/0A0A0A/15B830?text=AKSI+SPECTA",
+      "subPhotos": [
+        {
+          "src": "images/uploads/aksi-4-keliling-1.jpg",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "images/uploads/aksi-4-keliling-2.jpg",
+          "pos": "50% 50%"
+        }
+      ]
+    }
+  ]
+}
