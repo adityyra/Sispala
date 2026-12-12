@@ -113,6 +113,1182 @@ header#navbar.scrolled {
   animation: mouseWheelScroll 1.8s ease-in-out infinite;
 }
 
+/* ---------- Animated Expedition Team (5 Hikers) — One-Way Uniform Formation Loop ---------- */
+@keyframes hikerWalkOneWay {
+  0%   { left: -10%; bottom: 14px; opacity: 0.96; }
+  10%  { left: 2%;   bottom: 18px; }
+  20%  { left: 14%;  bottom: 28px; }
+  30%  { left: 26%;  bottom: 22px; }
+  40%  { left: 38%;  bottom: 34px; }
+  50%  { left: 50%;  bottom: 26px; }
+  60%  { left: 62%;  bottom: 38px; }
+  70%  { left: 74%;  bottom: 28px; }
+  80%  { left: 86%;  bottom: 34px; }
+  90%  { left: 98%;  bottom: 22px; }
+  100% { left: 110%; bottom: 14px; opacity: 0.96; }
+}
+
+@keyframes hikerStepBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes hikerLegFront {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes hikerLegBack {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes hikerPoleSwing {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+
+.hero-hiker-wrap {
+  position: absolute;
+  bottom: 14px;
+  left: -10%;
+  z-index: 20;
+  pointer-events: none;
+  animation: hikerWalkOneWay 60s linear infinite;
+  will-change: left, bottom;
+}
+/* Formasi Rapi & Agak Berdekatan (Desktop 60s): Dimas -> Adella -> Rehan -> Shafa -> Acan */
+.hiker-slot-1 { animation-delay: -30s; }
+.hiker-slot-2 { animation-delay: -27s; }
+.hiker-slot-3 { animation-delay: -24s; }
+.hiker-slot-4 { animation-delay: -21s; }
+.hiker-slot-5 { animation-delay: -18s; }
+.hero-hiker-svg {
+  width: 28px;
+  height: 32px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.48));
+  animation: hikerStepBob 1.35s ease-in-out infinite;
+}
+
+/* Sorot Lampu Headlamp (Menyala Halus di Mode Malam) */
+.hiker-headlamp-beam {
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  pointer-events: none;
+}
+#beranda.summit-night-mode .hiker-headlamp-beam {
+  opacity: 0.74;
+}
+
+/* Efek Flash Kamera Otomatis (Topik 3 — Foto Aesthetic, durasi 0.3s) */
+@keyframes cameraFlashBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+.hiker-camera-flash {
+  position: absolute;
+  top: 2px;
+  left: 55%;
+  width: 78px;
+  height: 78px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(254, 243, 199, 0.65) 38%, rgba(255, 255, 255, 0) 74%);
+  z-index: 30;
+}
+.hiker-camera-flash.is-flashing {
+  animation: cameraFlashBurst 0.32s ease-out forwards;
+}
+
+/* ---------- Hero Hiker Speech Bubbles (Dark Glassmorphism, Straight Horizontal, Typing Dots & Float) ---------- */
+@keyframes hikerBubbleFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+@keyframes hikerTypingDot {
+  0%, 80%, 100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2.5px);
+  }
+}
+
+.hiker-speech-bubble {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(11, 36, 24, 0.85);
+  color: #F7F5EE;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 14px;
+  padding: 6px 11px;
+  width: max-content;
+  max-width: 215px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  line-height: 1.32;
+  z-index: 25;
+}
+
+.hiker-speech-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(11, 36, 24, 0.88);
+}
+
+.hiker-speech-bubble.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  animation: hikerBubbleFloat 2.4s ease-in-out 0.35s infinite;
+}
+
+.hiker-bubble-name {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F59E0B;
+  margin-bottom: 2px;
+}
+
+.hiker-bubble-text {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #F7F5EE;
+  white-space: normal;
+}
+
+.hiker-typing-dots {
+  display: none;
+  align-items: center;
+  gap: 3.5px;
+  height: 15px;
+  padding-top: 2px;
+}
+
+.hiker-speech-bubble.is-typing .hiker-typing-dots {
+  display: inline-flex;
+}
+
+.hiker-speech-bubble.is-typing .hiker-bubble-text {
+  display: none;
+}
+
+.hiker-typing-dots span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 9999px;
+  background: #F59E0B;
+  animation: hikerTypingDot 0.9s ease-in-out infinite;
+}
+.hiker-typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.hiker-typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@media (max-width: 639px) {
+  .hero-hiker-wrap {
+    animation-duration: 42s;
+  }
+  .hiker-slot-1 { animation-delay: -21s; }
+  .hiker-slot-2 { animation-delay: -18.9s; }
+  .hiker-slot-3 { animation-delay: -16.8s; }
+  .hiker-slot-4 { animation-delay: -14.7s; }
+  .hiker-slot-5 { animation-delay: -12.6s; }
+  .hero-celestial-sun {
+    width: 56px;
+    height: 56px;
+    top: 13%;
+    right: 12%;
+  }
+  .hero-celestial-moon {
+    width: 42px;
+    height: 42px;
+    top: 13%;
+    right: 13%;
+  }
+  .hiker-speech-bubble {
+    max-width: 158px;
+    padding: 5px 8px;
+    border-radius: 12px;
+  }
+  .hiker-bubble-name {
+    font-size: 8.5px;
+  }
+  .hiker-bubble-text {
+    font-size: 9.8px;
+  }
+}
+.hiker-leg-front {
+  transform-origin: 14px 20px;
+  animation: hikerLegFront 1.35s ease-in-out infinite;
+}
+.hiker-leg-back {
+  transform-origin: 14px 20px;
+  animation: hikerLegBack 1.35s ease-in-out infinite;
+}
+.hiker-pole {
+  transform-origin: 17px 14px;
+  animation: hikerPoleSwing 1.35s ease-in-out infinite;
+}
+
+/* ---------- Hero Atmosphere: Kabut Tipis, Burung Melintas, Bintang & Mode Malam (Summit Attack) ---------- */
+@keyframes heroMistDrift {
+  0% { transform: translateX(-8%); }
+  50% { transform: translateX(8%); }
+  100% { transform: translateX(-8%); }
+}
+
+@keyframes heroBirdFly {
+  0% {
+    left: -8%;
+    transform: translateY(0px) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-10px) scale(1);
+    opacity: 0.48;
+  }
+  90% {
+    opacity: 0.38;
+  }
+  100% {
+    left: 108%;
+    transform: translateY(-4px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes heroStarTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+
+/* ---------- Hero Atmosphere: Mode Siang (Default) <-> Mode Malam (Matahari Terbit/Terbenam & Bulan Sabit) ---------- */
+.hero-day-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 18%, rgba(253, 230, 138, 0.16) 0%, rgba(34, 197, 94, 0.12) 38%, rgba(15, 36, 25, 0) 75%),
+              linear-gradient(180deg, rgba(24, 68, 46, 0.35) 0%, rgba(28, 76, 52, 0.22) 55%, rgba(217, 119, 6, 0.14) 100%);
+  opacity: 1;
+  transition: opacity 1.2s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+#beranda.summit-night-mode .hero-day-overlay {
+  opacity: 0;
+}
+
+.hero-night-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(4, 14, 18, 0.78) 0%, rgba(5, 16, 12, 0.68) 60%, rgba(8, 22, 16, 0.54) 100%);
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+#beranda.summit-night-mode .hero-night-overlay {
+  opacity: 1;
+}
+
+/* Siluet Matahari (Terbit Melengkung di Mode Siang, Terbenam ke Balik Bukit di Mode Malam) */
+.hero-celestial-sun {
+  position: absolute;
+  top: 15%;
+  right: 16%;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.92;
+  transform: translate(0, 0) scale(1);
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease-in-out;
+}
+#beranda.summit-night-mode .hero-celestial-sun {
+  opacity: 0;
+  transform: translate(-52px, 210px) scale(0.62);
+}
+
+/* Siluet Bulan Sabit (Turun ke Balik Bukit di Mode Siang, Naik Halus di Mode Malam) */
+.hero-celestial-moon {
+  position: absolute;
+  top: 15%;
+  right: 17%;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transform: translate(44px, 195px) rotate(-18deg) scale(0.65);
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease-in-out;
+}
+#beranda.summit-night-mode .hero-celestial-moon {
+  opacity: 0.92;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+
+/* Ikon Toggle Matahari / Bulan (Putar & Skala Halus ~0.5s) */
+.atmosphere-icon-sun,
+.atmosphere-icon-moon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.atmosphere-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.atmosphere-icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.45);
+}
+#beranda.summit-night-mode .atmosphere-icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.45);
+}
+#beranda.summit-night-mode .atmosphere-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.hero-stars-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+#beranda.summit-night-mode .hero-stars-layer {
+  opacity: 1;
+}
+.hero-star {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: #FEF3C7;
+  box-shadow: 0 0 6px 1px rgba(254, 243, 199, 0.65);
+  animation: heroStarTwinkle 3.4s ease-in-out infinite;
+}
+
+.hero-mist-layer {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 42px;
+  height: 110px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(90deg, rgba(226, 245, 233, 0) 0%, rgba(226, 245, 233, 0.08) 25%, rgba(226, 245, 233, 0.13) 50%, rgba(226, 245, 233, 0.07) 75%, rgba(226, 245, 233, 0) 100%);
+  filter: blur(14px);
+  animation: heroMistDrift 22s ease-in-out infinite;
+  transition: opacity 1.2s ease-in-out;
+}
+#beranda.summit-night-mode .hero-mist-layer {
+  opacity: 0.45;
+}
+
+.hero-bird {
+  position: absolute;
+  left: -8%;
+  pointer-events: none;
+  z-index: 4;
+  animation: heroBirdFly 26s linear infinite;
+  transition: opacity 1.2s ease-in-out;
+}
+#beranda.summit-night-mode .hero-bird {
+  opacity: 0.08;
+}
+
+.hero-firefly-layer {
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+#beranda.summit-night-mode .hero-firefly-layer {
+  opacity: 1;
+}
+#beranda.summit-night-mode .hero-firefly-layer .firefly {
+  box-shadow: 0 0 14px 4px rgba(245, 158, 11, 0.9);
+  background: #FDE68A;
+}
+
+@keyframes treeSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
+}
+.mountain-tree-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSway 6.5s ease-in-out infinite;
+}
+.mountain-tree-sway-alt {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSway 8s ease-in-out infinite reverse;
+}
+
+/* ---------- Ocean Wave Divider & Pendaki Menancapkan Bendera 2010 (Below Sejarah) ---------- */
+@keyframes oceanWaveSlide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-22px); }
+}
+@keyframes oceanWaveSlideAlt {
+  0%, 100% { transform: translateX(-18px); }
+  50% { transform: translateX(6px); }
+}
+.ocean-wave-back {
+  animation: oceanWaveSlide 7.5s ease-in-out infinite;
+}
+.ocean-wave-mid {
+  animation: oceanWaveSlideAlt 6s ease-in-out infinite;
+}
+.ocean-wave-front {
+  animation: oceanWaveSlide 8.5s ease-in-out infinite reverse;
+}
+
+/* ---------- Lanskap Pantai Ekspedisi (Bawah Sejarah): Kelapa, Camar, Perahu, Ikan, Gelembung & Botol Pesan ---------- */
+@keyframes rahmatillahPulseDot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7); }
+  50% { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(217, 119, 6, 0); }
+}
+.rahmatillah-pulse-dot {
+  animation: rahmatillahPulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes palmFrondSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.6deg); }
+}
+.palm-frond-sway {
+  animation: palmFrondSway 5.5s ease-in-out infinite;
+}
+.palm-frond-alt {
+  animation-delay: -2.2s;
+  animation-duration: 6.4s;
+}
+
+@keyframes beachSunPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.beach-sun-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beachSunPulse 5.2s ease-in-out infinite;
+}
+
+@keyframes beachSailboatGlide {
+  0% { transform: translateX(-180px); opacity: 0; }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.85; }
+  100% { transform: translateX(260px); opacity: 0; }
+}
+.beach-sailboat-glide {
+  animation: beachSailboatGlide 36s linear infinite;
+}
+
+@keyframes beachSeagullGlide {
+  0% { left: 105%; transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.65; }
+  50% { transform: translateY(-7px); opacity: 0.75; }
+  90% { opacity: 0.55; }
+  100% { left: 42%; transform: translateY(-2px); opacity: 0; }
+}
+.beach-seagull-glide {
+  position: absolute;
+  left: 105%;
+  animation: beachSeagullGlide 24s linear infinite;
+}
+
+@keyframes beachSeaweedSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+.beach-seaweed-sway {
+  animation: beachSeaweedSway 4.8s ease-in-out infinite;
+}
+
+@keyframes beachFishSwim {
+  0% { transform: translateX(-160px); opacity: 0; }
+  15% { opacity: 0.45; }
+  85% { opacity: 0.45; }
+  100% { transform: translateX(220px); opacity: 0; }
+}
+.beach-fish-swim {
+  animation: beachFishSwim 18s linear infinite;
+}
+
+@keyframes beachBubbleRise {
+  0% { transform: translateY(0) scale(0.75); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: translateY(-48px) scale(1.25); opacity: 0; }
+}
+.beach-bubble-rise {
+  animation: beachBubbleRise 4.6s ease-out infinite;
+}
+
+/* Pak Rahmat Melambai Saat Hover / Klik */
+@keyframes rahmatWaveHand {
+  0%, 100% { transform: rotate(98deg); }
+  50% { transform: rotate(122deg); }
+}
+.rahmat-wave-arm {
+  transform-origin: 29px 37px;
+  transition: transform 0.35s ease;
+}
+.sejarah-hiker-trigger:hover .rahmat-wave-arm,
+.sejarah-hiker-trigger:focus-visible .rahmat-wave-arm,
+.sejarah-hiker-trigger.is-open .rahmat-wave-arm {
+  animation: rahmatWaveHand 0.95s ease-in-out infinite;
+}
+
+/* Perenang Berenang Kanan <-> Kiri Loop di Laut & Orang Main Kano */
+@keyframes rehanSwimMove {
+  0% { transform: translate(920px, 148px) scaleX(-1); }
+  48% { transform: translate(670px, 151px) scaleX(-1); }
+  50% { transform: translate(670px, 151px) scaleX(1); }
+  98% { transform: translate(920px, 148px) scaleX(1); }
+  100% { transform: translate(920px, 148px) scaleX(-1); }
+}
+@keyframes rehanSwimStroke {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(22deg); }
+}
+.rehan-swim-loop {
+  animation: rehanSwimMove 14s linear infinite;
+}
+.rehan-swim-arm {
+  animation: rehanSwimStroke 1.3s ease-in-out infinite;
+}
+
+@keyframes canoeGlideBob {
+  0%, 100% { transform: translate(1010px, 128px) rotate(-1.5deg); }
+  50% { transform: translate(1065px, 125px) rotate(2deg); }
+}
+@keyframes canoePaddleRock {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+.canoe-glide-bob {
+  animation: canoeGlideBob 11s ease-in-out infinite;
+}
+.canoe-paddle-rock {
+  animation: canoePaddleRock 1.8s ease-in-out infinite;
+}
+
+@keyframes flagWave2010 {
+  0% {
+    transform: rotate(-1.2deg) skewY(-1.8deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(1.6deg) skewY(2.2deg) scaleX(0.97);
+  }
+  100% {
+    transform: rotate(-0.6deg) skewY(-1.2deg) scaleX(1.02);
+  }
+}
+
+@keyframes hikerWaveArm {
+  0%, 100% {
+    transform: rotate(102deg);
+  }
+  50% {
+    transform: rotate(124deg);
+  }
+}
+
+@keyframes sejarahParticleFloat {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(26px, -28px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.sejarah-flag-leaf {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flagWave2010 3.5s ease-in-out infinite alternate;
+}
+
+.sejarah-flag-assembly {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sejarah-hiker1-group {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.sejarah-hiker-2 {
+  transition: opacity 0.35s ease;
+}
+
+.sejarah-hiker1-wave-arm {
+  transform-origin: 77px 45px;
+  transition: transform 0.35s ease;
+}
+
+.sejarah-sunrise-glow {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.55) 0%, rgba(251, 191, 36, 0.25) 45%, rgba(217, 119, 6, 0) 72%);
+  filter: blur(12px);
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sejarah-float-particle {
+  opacity: 0;
+}
+
+/* Hover & Focus States (CSS Only) */
+.sejarah-hiker-trigger:hover .sejarah-hiker1-group,
+.sejarah-hiker-trigger:focus-visible .sejarah-hiker1-group {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 7px rgba(217, 119, 6, 0.45));
+}
+
+.sejarah-hiker-trigger:hover .sejarah-hiker-2,
+.sejarah-hiker-trigger:focus-visible .sejarah-hiker-2 {
+  opacity: 0.65;
+}
+
+.sejarah-hiker-trigger:hover .sejarah-flag-assembly,
+.sejarah-hiker-trigger:focus-visible .sejarah-flag-assembly {
+  transform: translateY(-4px);
+}
+
+.sejarah-hiker-trigger:hover .sejarah-flag-leaf,
+.sejarah-hiker-trigger:focus-visible .sejarah-flag-leaf {
+  animation-duration: 1.5s;
+}
+
+.sejarah-hiker-trigger:hover .sejarah-hiker1-wave-arm,
+.sejarah-hiker-trigger:focus-visible .sejarah-hiker1-wave-arm {
+  animation: hikerWaveArm 1.1s ease-in-out infinite;
+}
+
+.sejarah-hiker-trigger:hover .sejarah-sunrise-glow,
+.sejarah-hiker-trigger:focus-visible .sejarah-sunrise-glow {
+  opacity: 0.9;
+  transform: scale(1.18);
+}
+
+.sejarah-hiker-trigger:hover .sejarah-float-particle,
+.sejarah-hiker-trigger:focus-visible .sejarah-float-particle {
+  animation: sejarahParticleFloat 2.2s ease-out infinite;
+}
+.sejarah-float-particle.p1 { animation-delay: 0s; }
+.sejarah-float-particle.p2 { animation-delay: 0.35s; animation-duration: 2.5s; }
+.sejarah-float-particle.p3 { animation-delay: 0.7s; animation-duration: 2.3s; }
+.sejarah-float-particle.p4 { animation-delay: 1.05s; animation-duration: 2.6s; }
+.sejarah-float-particle.p5 { animation-delay: 1.4s; animation-duration: 2.4s; }
+
+.sejarah-hiker-tooltip {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sejarah-hiker-trigger:hover .sejarah-hiker-tooltip,
+.sejarah-hiker-trigger:focus-visible .sejarah-hiker-tooltip,
+.sejarah-hiker-trigger.is-open .sejarah-hiker-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes windBlowLeft {
+  0% {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(-140px);
+    opacity: 0;
+  }
+}
+.wind-streak {
+  animation: windBlowLeft 4.8s ease-in-out infinite;
+}
+
+/* ---------- Tali Karmantel & Karabiner Pendulum Animation (#kegiatan / Aksi SPECTA) ---------- */
+@keyframes karmantelPendulum {
+  0% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(4deg);
+  }
+}
+
+.karmantel-pendulum {
+  transform-origin: top center;
+  animation: karmantelPendulum 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* ---------- Camping Scene Animations (#mekanisme: Api Unggun, Asap, Bara & Pendaki) ---------- */
+@keyframes campfireFlickerOuter {
+  0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+  25% { transform: scaleY(1.12) scaleX(0.94) skewX(-3deg); }
+  50% { transform: scaleY(0.92) scaleX(1.06) skewX(3deg); }
+  75% { transform: scaleY(1.08) scaleX(0.96) skewX(-2deg); }
+}
+
+@keyframes campfireFlickerInner {
+  0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); opacity: 0.95; }
+  30% { transform: scaleY(0.88) scaleX(1.08) skewX(4deg); opacity: 1; }
+  65% { transform: scaleY(1.14) scaleX(0.92) skewX(-4deg); opacity: 0.88; }
+}
+
+@keyframes campfireGlowPulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes campfireSmokeRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.65);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.24;
+  }
+  60% {
+    transform: translateY(-38px) translateX(7px) scale(1.35);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translateY(-78px) translateX(-5px) scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes campfireSparkRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-54px) translateX(9px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes camperGentleSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+.campfire-flame-outer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: campfireFlickerOuter 1.35s ease-in-out infinite;
+}
+.campfire-flame-mid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: campfireFlickerInner 1.05s ease-in-out infinite;
+}
+.campfire-flame-inner {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: campfireFlickerOuter 0.85s ease-in-out infinite reverse;
+}
+.flame-delay {
+  animation-delay: -0.45s;
+}
+
+.campfire-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: campfireGlowPulse 2.4s ease-in-out infinite;
+}
+.campfire-glow-delay {
+  animation-delay: -1.1s;
+}
+
+.campfire-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: campfireSmokeRise 4.2s ease-out infinite;
+}
+.campfire-smoke.smoke-1 { animation-delay: 0s; animation-duration: 4.0s; }
+.campfire-smoke.smoke-2 { animation-delay: 1.4s; animation-duration: 4.6s; }
+.campfire-smoke.smoke-3 { animation-delay: 2.7s; animation-duration: 4.3s; }
+
+.campfire-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: campfireSparkRise 2.8s ease-out infinite;
+}
+.campfire-spark.spark-1 { animation-delay: 0.2s; animation-duration: 2.6s; }
+.campfire-spark.spark-2 { animation-delay: 1.5s; animation-duration: 3.1s; }
+.campfire-spark.spark-3 { animation-delay: 0.8s; animation-duration: 2.9s; }
+.campfire-spark.spark-4 { animation-delay: 2.0s; animation-duration: 3.3s; }
+.campfire-spark.spark-5 { animation-delay: 2.6s; animation-duration: 2.7s; }
+
+/* Focus Dimming, Trail Connector & Sinkronisasi Camp (#mekanisme) */
+@keyframes trailDashFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.trail-connector-path {
+  animation: trailDashFlow 2.2s linear infinite;
+  transition: stroke 0.35s ease, filter 0.35s ease;
+}
+.trail-connector-arrow {
+  transition: stroke 0.35s ease;
+}
+.trail-connector.is-lit .trail-connector-path,
+.trail-connector.is-lit .trail-connector-arrow {
+  stroke: #F59E0B;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.75));
+}
+
+#mekanismeCardsGrid .tahap-card {
+  transition: opacity 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+}
+#mekanismeCardsGrid.has-active-tahap .tahap-card:not(.open) {
+  opacity: 0.65;
+}
+#mekanismeCardsGrid .tahap-card.open {
+  opacity: 1;
+  border-color: rgba(217, 119, 6, 0.72);
+  box-shadow: 0 0 26px rgba(217, 119, 6, 0.22);
+}
+
+/* Sinkronisasi Camp Kiri (Tahap 1 / Hover Tenda Kiri) & Kanan (Tahap 2-3 / Hover Tenda Kanan) */
+.tent-inner-glow-left,
+.tent-inner-glow-right {
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+#mekanisme.camp-left-boost .tent-inner-glow-left,
+#mekanisme.camp-left-hover .tent-inner-glow-left {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.85));
+}
+#mekanisme.camp-left-boost .camp-group-1 .campfire-glow {
+  filter: brightness(1.35);
+}
+#mekanisme.camp-right-boost .tent-inner-glow-right,
+#mekanisme.camp-right-hover .tent-inner-glow-right {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85));
+}
+#mekanisme.camp-right-boost .camp-group-2 .campfire-glow {
+  filter: brightness(1.35);
+}
+
+/* Api Unggun Burst Saat Diklik (Easter Egg) */
+@keyframes campfireBurstScale {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  70% { transform: scale(1.1); }
+}
+.campfire-unit.campfire-burst .campfire-flame-outer,
+.campfire-unit.campfire-burst .campfire-flame-mid,
+.campfire-unit.campfire-burst .campfire-flame-inner {
+  animation: campfireBurstScale 0.95s ease-out 1;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9));
+}
+.campfire-unit.campfire-burst .campfire-spark {
+  animation-duration: 0.9s;
+}
+
+/* Tooltip Easter Egg Tenda & Api Unggun */
+.camp-easter-tooltip,
+.camp-fire-tooltip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.camp-fire-tooltip {
+  transform: translateX(-50%) translateY(6px);
+}
+.camp-easter-trigger:hover .camp-easter-tooltip,
+.camp-easter-trigger:focus-visible .camp-easter-tooltip,
+.camp-easter-trigger.is-open .camp-easter-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+.camp-fire-trigger.is-open .camp-fire-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Transisi Halus Kunang-Kunang Interaktif Desktop */
+#mekanisme .firefly-layer .firefly {
+  transition: margin-left 0.45s ease-out, margin-top 0.45s ease-out;
+}
+
+.camper-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: camperGentleSway 4.8s ease-in-out infinite;
+}
+.camper-sway-alt {
+  animation-delay: -2.2s;
+  animation-duration: 5.4s;
+}
+
+/* ---------- Tahap Card Silhouettes (#mekanisme) ---------- */
+.tahap-card-silhouette {
+  opacity: 0.18;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.tahap-card:hover .tahap-card-silhouette,
+.tahap-card:focus-visible .tahap-card-silhouette {
+  opacity: 0.38;
+  transform: translateY(-2px);
+}
+
+/* ---------- Hubungi Kami SMAN 6 Backdrop Animations (#kontak) ---------- */
+@keyframes kontakFlagWave {
+  0% { transform: rotate(-1.5deg) skewY(-2deg); }
+  50% { transform: rotate(1.8deg) skewY(2.2deg); }
+  100% { transform: rotate(-0.8deg) skewY(-1.2deg); }
+}
+
+@keyframes smansixHeartBreathing {
+  0%, 100% { opacity: 0.52; transform: scale(0.95); }
+  50% { opacity: 0.95; transform: scale(1.1); }
+}
+
+@keyframes kontakLampBreathing {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.kontak-flag-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: kontakFlagWave 4s ease-in-out infinite alternate;
+}
+
+.smansix-heart-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smansixHeartBreathing 3.6s ease-in-out infinite;
+}
+
+.smansix-heart-pulse {
+  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.45));
+}
+
+.kontak-lamp-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kontakLampBreathing 3.2s ease-in-out infinite;
+}
+
+/* ---------- Hubungi Kami: Efek Lampu Senter (Flashlight), Sorot Anggota & Easter Egg Ruang BK ---------- */
+.kontak-flashlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    circle 200px at var(--fx, -300px) var(--fy, -300px),
+    rgba(254, 243, 199, 0.18) 0%,
+    rgba(217, 119, 6, 0.11) 42%,
+    rgba(11, 23, 17, 0) 76%
+  );
+}
+#kontak.flashlight-active .kontak-flashlight-layer {
+  opacity: 1;
+}
+
+.kontak-member {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.28s ease, filter 0.3s ease;
+}
+.kontak-member:hover,
+.kontak-member.is-lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.72));
+}
+.kontak-member:hover .member-body,
+.kontak-member.is-lit .member-body {
+  fill: #2A523B;
+  stroke: #2A523B;
+}
+
+.kontak-member-badge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+  transform: translate(-50%, -100%) translateY(-6px);
+  opacity: 0;
+  background: rgba(11, 36, 24, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  border-radius: 9px;
+  padding: 3px 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+  text-align: center;
+}
+.kontak-member-badge::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(11, 36, 24, 0.72);
+}
+.kontak-member-badge.is-visible {
+  opacity: 0.88;
+  transform: translate(-50%, -100%) translateY(-10px);
+}
+
+/* Easter Egg Pintu & Jendela Ruang BK */
+.bk-door-trigger {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+.bk-door-trigger:hover {
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+.bk-door-trigger:hover rect {
+  stroke-opacity: 0.85;
+}
+
+.bk-window-glow {
+  transition: fill 0.45s ease, opacity 0.45s ease, filter 0.45s ease;
+}
+#kontak.bk-peek-active .bk-window-glow {
+  fill: #FDE68A;
+  opacity: 0.82;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+}
+
+.bk-peeker {
+  transform: translateY(22px);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+#kontak.bk-peek-active .bk-peeker {
+  transform: translateY(0px);
+  opacity: 1;
+}
+
+/* Easter Egg Black Hole: Monumen "I ♥ SMANSIX" Terhisap & Hilang */
+.smansix-monument-trigger {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.smansix-blackhole {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0);
+}
+.smansix-monument-content {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes blackHoleOpenAndCollapse {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  25% { opacity: 1; transform: scale(1.25) rotate(160deg); }
+  75% { opacity: 1; transform: scale(1.05) rotate(520deg); }
+  100% { opacity: 0; transform: scale(0) rotate(720deg); }
+}
+
+@keyframes smansixSuckIntoVoid {
+  0% { transform: scale(1) rotate(0deg) skewX(0deg); opacity: 1; }
+  30% { transform: scale(0.92) rotate(45deg) skewX(10deg); opacity: 0.95; }
+  70% { transform: scale(0.28) rotate(380deg) skewX(24deg); opacity: 0.6; }
+  100% { transform: scale(0) rotate(680deg) skewX(30deg); opacity: 0; }
+}
+
+.smansix-monument-trigger.is-sucked {
+  pointer-events: none;
+}
+.smansix-monument-trigger.is-sucked .smansix-blackhole {
+  animation: blackHoleOpenAndCollapse 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.smansix-monument-trigger.is-sucked .smansix-monument-content {
+  animation: smansixSuckIntoVoid 1.25s cubic-bezier(0.55, 0.05, 0.75, 0.2) 0.15s forwards;
+}
+@media (max-width: 639px) {
+  .hero-hiker-svg {
+    width: 20px;
+    height: 24px;
+  }
+}
+
 /* ---------- Scroll Reveal Animations ---------- */
 .reveal {
   opacity: 0;
@@ -411,6 +1587,123 @@ header#navbar.scrolled {
 }
 .contact-detail-animate {
   animation: detailPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------- Aksi SPECTA: Modern Editorial Tent Arch & Offset Dashed Frame ---------- */
+.aksi-editorial-card {
+  position: relative;
+  z-index: 1;
+  background-color: #132A1E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(19, 42, 30, 0.14);
+  overflow: visible;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aksi-editorial-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px dashed rgba(19, 42, 30, 0.35);
+  border-radius: 20px;
+  background: transparent;
+  transform: translate(7px, 8px) rotate(1.5deg);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.36s ease;
+  pointer-events: none;
+}
+
+.aksi-editorial-card:hover {
+  z-index: 5;
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(19, 42, 30, 0.22);
+}
+
+.aksi-editorial-card:hover::before {
+  transform: translate(5px, 6px) rotate(0.6deg);
+  border-color: rgba(19, 42, 30, 0.5);
+}
+
+.aksi-arch-wrap {
+  position: relative;
+  padding: 16px 16px 0 16px;
+}
+
+.aksi-arch-frame {
+  position: relative;
+  aspect-ratio: 4 / 3.55;
+  border-radius: 160px 160px 14px 14px;
+  overflow: hidden;
+  background: #0B1912;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aksi-editorial-card:hover .aksi-card-img {
+  transform: scale(1.04);
+}
+
+.aksi-floating-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: #D97706;
+  color: #132A1E;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(19, 42, 30, 0.28);
+  transition: box-shadow 0.35s ease, transform 0.35s ease, background-color 0.3s ease;
+}
+
+.aksi-editorial-card:hover .aksi-floating-badge {
+  background-color: #E5840E;
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.48);
+  transform: translate(-50%, 46%);
+}
+
+.aksi-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: rgba(19, 42, 30, 0.2);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.3s ease;
+}
+
+.aksi-carousel-dot.is-active {
+  width: 24px;
+  background-color: #D97706;
+}
+
+@media (max-width: 639px) {
+  .aksi-editorial-card::before {
+    transform: translate(5px, 6px) rotate(1.2deg);
+  }
+  .aksi-arch-wrap {
+    padding: 13px 13px 0 13px;
+  }
+  .aksi-arch-frame {
+    border-radius: 130px 130px 12px 12px;
+  }
+  .aksi-floating-badge {
+    font-size: 9.5px;
+    padding: 5px 12px;
+  }
 }
 
 /* ---------- Aksi SPECTA Overlay (Foto Kiri + Orbit Foto Kecil Terpisah dari Panel Penjelasan Kanan) ---------- */
@@ -882,6 +2175,561 @@ header#navbar.scrolled {
   background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0) 70%);
 }
 
+/* ---------- Cinematic CTA Banner Micro-Interactions (#ctaBanner) ---------- */
+@keyframes ctaBannerSlowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes ctaArrowGentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.cta-banner-img {
+  opacity: 0.48;
+  animation: ctaBannerSlowZoom 18s ease-in-out infinite alternate;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.cta-banner-overlay {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.cta-banner-section.is-cta-hovered .cta-banner-img,
+.cta-banner-section:has(.cta-banner-btn:hover) .cta-banner-img {
+  opacity: 0.64;
+}
+
+.cta-banner-section.is-cta-hovered .cta-banner-overlay,
+.cta-banner-section:has(.cta-banner-btn:hover) .cta-banner-overlay {
+  opacity: 0.68;
+}
+
+.cta-banner-btn {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-color 0.3s ease;
+}
+.cta-banner-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45), 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+.cta-arrow-bounce {
+  animation: ctaArrowGentleBounce 1.8s ease-in-out infinite;
+}
+.cta-banner-btn:hover .cta-arrow-bounce {
+  animation-duration: 0.72s;
+}
+
+/* ---------- Hubungi Kami: Toggle Logo Bertumpuk (SPECTA <-> SMANSIX), Transisi Kabut & Mode Siang ---------- */
+.kontak-logo-stack {
+  position: relative;
+  cursor: pointer;
+}
+.kontak-stack-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, z-index 0s linear 0.15s;
+}
+.kontak-stack-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Default (Mode Malam): SPECTA di depan, SMANSIX mengintip di belakang kanan-bawah */
+.kontak-stack-specta {
+  z-index: 20;
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+.kontak-stack-smansix {
+  z-index: 10;
+  opacity: 0.72;
+  transform: translate(26px, 14px) rotate(10deg) scale(0.84);
+}
+.kontak-logo-stack:hover .kontak-stack-smansix {
+  opacity: 0.92;
+  transform: translate(38px, 18px) rotate(14deg) scale(0.88);
+}
+
+/* Mode Siang: SMANSIX di depan, SPECTA pindah ke belakang */
+#kontak.kontak-day-mode .kontak-stack-smansix {
+  z-index: 20;
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+#kontak.kontak-day-mode .kontak-stack-specta {
+  z-index: 10;
+  opacity: 0.72;
+  transform: translate(26px, 14px) rotate(10deg) scale(0.84);
+}
+#kontak.kontak-day-mode .kontak-logo-stack:hover .kontak-stack-specta {
+  opacity: 0.92;
+  transform: translate(38px, 18px) rotate(14deg) scale(0.88);
+}
+
+.kontak-stack-tooltip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.kontak-logo-stack:hover .kontak-stack-tooltip,
+.kontak-logo-stack:focus-visible .kontak-stack-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lapisan Transisi Awan Kabut (Kanan & Kiri Masuk ke Tengah) */
+.kontak-fog-wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.fog-cloud-left,
+.fog-cloud-right {
+  position: absolute;
+  top: -10%;
+  width: 78%;
+  height: 120%;
+  filter: blur(18px);
+  will-change: transform, opacity;
+  transition: transform 0.6s cubic-bezier(0.35, 0, 0.2, 1), opacity 0.75s ease;
+}
+.fog-cloud-left {
+  left: -10%;
+  transform: translateX(-110%);
+}
+.fog-cloud-right {
+  right: -10%;
+  transform: translateX(110%);
+}
+.kontak-fog-wipe.is-fog-in {
+  opacity: 1;
+}
+.kontak-fog-wipe.is-fog-in .fog-cloud-left {
+  transform: translateX(6%);
+}
+.kontak-fog-wipe.is-fog-in .fog-cloud-right {
+  transform: translateX(-6%);
+}
+.kontak-fog-wipe.is-fog-out {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.kontak-fog-wipe.is-fog-out .fog-cloud-left {
+  transform: translateX(-65%) scale(1.08);
+  transition: transform 0.8s ease-out;
+}
+.kontak-fog-wipe.is-fog-out .fog-cloud-right {
+  transform: translateX(65%) scale(1.08);
+  transition: transform 0.8s ease-out;
+}
+
+/* Palet Mode Siang SMANSIX pada #kontak (Tetap Kontras & Mudah Dibaca) */
+#kontak {
+  transition: background 0.5s ease;
+}
+#kontak.kontak-day-mode {
+  background: linear-gradient(180deg, #CFE3E6 0%, #E3EFE9 52%, #EEF4EE 100%);
+}
+#kontak.kontak-day-mode .kontak-heading {
+  color: #0F2419;
+}
+#kontak.kontak-day-mode .kontak-desc {
+  color: rgba(15, 36, 25, 0.82);
+}
+#kontak.kontak-day-mode .kontak-desc strong {
+  color: #B45309;
+}
+#kontak.kontak-day-mode .kontak-badge-pill {
+  background: rgba(15, 36, 25, 0.1);
+  border-color: rgba(15, 36, 25, 0.2);
+  color: #0F2419;
+}
+#kontak.kontak-day-mode .firefly-layer,
+#kontak.kontak-day-mode .kontak-flashlight-layer {
+  opacity: 0 !important;
+}
+#kontak.kontak-day-mode #contactLogosGrid span {
+  color: #0F2419;
+}
+
+/* Pertukaran Aktor Malam (SPECTA) <-> Aktor Siang (SMANSIX) + Bangunan Terang Kena Sinar Matahari */
+.kontak-day-actors {
+  display: none;
+}
+#kontak.kontak-day-mode .kontak-night-actors {
+  display: none;
+}
+#kontak.kontak-day-mode .kontak-day-actors {
+  display: block;
+}
+
+#kontak.kontak-day-mode .school-building-layer {
+  opacity: 0.96;
+}
+#kontak.kontak-day-mode .school-roof {
+  fill: #9A4E32;
+  filter: drop-shadow(0 -2px 6px rgba(253, 230, 138, 0.45));
+}
+#kontak.kontak-day-mode .school-roof-seng {
+  opacity: 0.72;
+}
+#kontak.kontak-day-mode .school-roof-ridge {
+  stroke: #FDE68A;
+  stroke-opacity: 0.7;
+}
+#kontak.kontak-day-mode .school-wall {
+  fill: #DCE7DF;
+}
+#kontak.kontak-day-mode .school-lisplang {
+  fill: #7C3F28;
+}
+#kontak.kontak-day-mode .school-corridor {
+  fill: #BFD2C6;
+  opacity: 0.72;
+}
+#kontak.kontak-day-mode .school-pillars {
+  fill: #F3F7F4;
+}
+#kontak.kontak-day-mode .school-windows {
+  fill: #7DD3FC;
+  opacity: 0.65;
+}
+#kontak.kontak-day-mode .school-trees {
+  fill: #2B6B46;
+}
+#kontak.kontak-day-mode .school-field {
+  fill: #9CBAA6;
+}
+
+/* Animasi Bola Basket Memantul & Melambung di Mode Siang */
+@keyframes dayBasketballArc {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-22px, -24px); }
+  50% { transform: translate(-44px, -6px); }
+  75% { transform: translate(-20px, -14px); }
+}
+.day-basketball-bounce {
+  animation: dayBasketballArc 2.6s ease-in-out infinite;
+}
+
+/* ---------- Section Daftar Anggota Baru (#daftar): Pixel Art 16-bit, Kompas, Grain & Progress ---------- */
+.daftar-paper-grain {
+  background-image: radial-gradient(rgba(19, 42, 30, 0.08) 1px, transparent 0);
+  background-size: 16px 16px;
+  opacity: 0.35;
+}
+
+@keyframes daftarCompassSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.daftar-compass-spin {
+  animation: daftarCompassSpin 65s linear infinite;
+}
+
+@keyframes daftarLiveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+.daftar-live-dot {
+  animation: daftarLiveDotPulse 1.8s ease-in-out infinite;
+}
+
+/* Animasi Idle 2-Step Retro Pixel Art */
+@keyframes pixelIdleStep {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+.pixel-idle-bounce {
+  animation: pixelIdleStep 1.2s steps(2, end) infinite;
+}
+.pixel-idle-alt {
+  animation-delay: -0.6s;
+}
+
+/* Animasi Melompat Senang Saat Progres Form 100% & Selebrasi Saat Selesai Mendaftar */
+@keyframes pixelHappyJump {
+  0%, 100% { transform: translateY(0px); }
+  45% { transform: translateY(-14px); }
+}
+@keyframes pixelCelebrateJump {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  35% { transform: translateY(-20px) rotate(-3deg); }
+  70% { transform: translateY(-6px) rotate(3deg); }
+}
+@keyframes pixelStarsPop {
+  0%, 100% { opacity: 0.25; transform: translateY(4px) scale(0.85); }
+  50% { opacity: 1; transform: translateY(-8px) scale(1.15); }
+}
+
+.pixel-celebrate-stars {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+#daftarPixelStage.is-form-complete .pixel-idle-bounce {
+  animation: pixelHappyJump 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.pixel-mouth-happy {
+  display: none;
+}
+#daftarPixelStage.is-celebrating .pixel-mouth-normal {
+  display: none;
+}
+#daftarPixelStage.is-celebrating .pixel-mouth-happy {
+  display: inline;
+}
+
+#daftarPixelStage.is-celebrating .pixel-idle-bounce {
+  animation: pixelCelebrateJump 0.58s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+#daftarPixelStage.is-celebrating .pixel-celebrate-stars {
+  opacity: 1;
+  animation: pixelStarsPop 1.1s ease-in-out infinite;
+}
+
+@keyframes daftarSideClimb {
+  0%, 100% { transform: translateY(16px); }
+  50% { transform: translateY(-22px); }
+}
+.daftar-side-climber {
+  animation: daftarSideClimb 5.5s ease-in-out infinite;
+}
+
+.daftar-submit-btn {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+}
+.daftar-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(217, 119, 6, 0.42);
+}
+
+/* ---------- Modal Surat Amplop 3D Terbuka + Kertas Meluncur Keluar dari Pak Rahmat ---------- */
+#rahmatLetterModal {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  background: rgba(6, 16, 11, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+#rahmatLetterModal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rahmat-envelope-scene {
+  position: relative;
+  perspective: 1000px;
+  padding-top: 28px;
+  padding-bottom: 22px;
+}
+
+/* Saku Belakang Amplop */
+.rahmat-env-back {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 0;
+  height: 210px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #D9C8AA 0%, #C8B38E 100%);
+  border: 2px solid rgba(217, 119, 6, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  z-index: 1;
+  transform: scale(0.86);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+#rahmatLetterModal.active .rahmat-env-back {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.rahmat-tap-open-hint {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#rahmatLetterModal.active:not(.is-letter-out) .rahmat-tap-open-hint {
+  opacity: 1;
+}
+#rahmatLetterModal.is-letter-out .rahmat-tap-open-hint {
+  opacity: 0;
+}
+
+/* Tahap 1 (.is-half-open): Tutup Segitiga Atas Amplop Terbuka 3D & Kertas Keluar Setengah */
+.rahmat-env-top-flap {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 104px;
+  height: 106px;
+  background: linear-gradient(180deg, #E8DAC1 0%, #D7C4A3 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, z-index 0s linear 0.28s;
+}
+#rahmatLetterModal.is-half-open .rahmat-env-top-flap {
+  transform: rotateX(180deg);
+  z-index: 2;
+}
+
+.rahmat-wax-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #16803C;
+  border: 2px solid #FDE68A;
+  color: #FAF6EE;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Kertas Surat: Tertutup -> Keluar Setengah Rapi di Dalam Saku (.is-half-open) -> Penuh di Tengah (.is-letter-out) */
+.rahmat-letter-paper {
+  transform: translateY(80px) scale(0.86);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+#rahmatLetterModal.is-half-open .rahmat-letter-paper {
+  transform: translateY(-24px) scale(0.93);
+  opacity: 1;
+}
+#rahmatLetterModal.is-letter-out .rahmat-letter-paper {
+  transform: translateY(0px) scale(1);
+  opacity: 1;
+}
+
+/* Lipatan Saku Depan Amplop (Rapi Menutupi Bagian Bawah Kertas Tanpa Bocor) */
+.rahmat-env-front-pocket {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 0;
+  height: 152px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, #E5D6BC 0%, #D4C09D 100%);
+  clip-path: polygon(0 0, 50% 38%, 100% 0, 100% 100%, 0 100%);
+  border-bottom: 2px solid rgba(217, 119, 6, 0.5);
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0);
+  transition: transform 0.65s cubic-bezier(0.55, 0.05, 0.65, 0.25), opacity 0.45s ease;
+}
+#rahmatLetterModal.active .rahmat-env-front-pocket {
+  opacity: 0.96;
+}
+
+/* Tahap 2 (.is-letter-out): Seluruh Amplop Jatuh ke Bawah Meninggalkan Isi Surat */
+#rahmatLetterModal.is-letter-out .rahmat-env-back,
+#rahmatLetterModal.is-letter-out .rahmat-env-top-flap,
+#rahmatLetterModal.is-letter-out .rahmat-env-front-pocket {
+  transform: translateY(280px) rotate(5deg);
+  opacity: 0;
+  transition: transform 0.68s cubic-bezier(0.55, 0.05, 0.7, 0.25), opacity 0.55s ease;
+}
+
+/* Animasi Mengobrol Halus Siswa Depan Kelas (Mode Siang) */
+@keyframes dayStudentChatNod {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.8px); }
+}
+.day-student-chat {
+  animation: dayStudentChatNod 2.6s ease-in-out infinite;
+}
+.day-student-chat-alt {
+  animation-delay: -1.1s;
+  animation-duration: 3.1s;
+}
+
+/* Dialog Percakapan Kecil & Pudar di Halaman Sekolah (#kontak) */
+.kontak-scene-dialog {
+  position: absolute;
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  z-index: 22;
+  background: rgba(11, 36, 24, 0.68);
+  color: rgba(247, 245, 238, 0.82);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.kontak-scene-dialog.is-visible {
+  opacity: 0.78;
+  transform: translateX(-50%) translateY(0);
+}
+#kontak.kontak-day-mode .kontak-scene-dialog {
+  background: rgba(15, 36, 25, 0.62);
+  color: rgba(247, 245, 238, 0.88);
+}
+
+/* Panorama Scrollable Halaman Sekolah di Mobile/Android (#kontak) */
+.kontak-school-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.kontak-school-scroll::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .kontak-school-scroll {
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Mobile Touch & Viewport Compatibility */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+#galeriGrid {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+#galeriGrid > * {
+  scroll-snap-align: start;
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-card,
@@ -890,7 +2738,45 @@ header#navbar.scrolled {
   .animate-ken-burns,
   .ambient-orb-emerald,
   .ambient-orb-amber,
-  .firefly {
+  .firefly,
+  .sejarah-flag-leaf,
+  .rahmatillah-pulse-dot,
+  .palm-frond-sway,
+  .beach-sun-pulse,
+  .beach-sailboat-glide,
+  .beach-seagull-glide,
+  .beach-seaweed-sway,
+  .beach-fish-swim,
+  .beach-bubble-rise,
+  .bottle-bobbing,
+  .rahmat-wave-arm,
+  .rehan-swim-loop,
+  .rehan-swim-arm,
+  .canoe-glide-bob,
+  .canoe-paddle-rock,
+  .sejarah-hiker1-wave-arm,
+  .sejarah-float-particle,
+  .karmantel-pendulum,
+  .cta-banner-img,
+  .cta-arrow-bounce,
+  .campfire-flame-outer,
+  .campfire-flame-mid,
+  .campfire-flame-inner,
+  .campfire-glow,
+  .campfire-smoke,
+  .campfire-spark,
+  .camper-sway,
+  .kontak-flag-wave,
+  .smansix-heart-glow,
+  .kontak-lamp-pulse,
+  .hero-hiker-wrap,
+  .hero-hiker-svg,
+  .hero-mist-layer,
+  .hero-bird,
+  .hero-star,
+  .hiker-leg-front,
+  .hiker-leg-back,
+  .hiker-pole {
     animation: none !important;
   }
   .reveal,
